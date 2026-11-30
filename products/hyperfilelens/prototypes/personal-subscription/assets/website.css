@@ -925,7 +925,7 @@ mjx-container > svg {
 }
 .plan-grid[data-v-e178a701] {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 .plan-card[data-v-e178a701] {

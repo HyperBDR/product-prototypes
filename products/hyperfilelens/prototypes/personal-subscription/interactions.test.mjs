@@ -36,7 +36,7 @@ test('each website locale keeps the complete homepage and relative checkout link
       assert.ok(homepage.includes(`id="${section}"`), `${language}: ${section}`)
     }
     assert.match(homepage, /<footer>/)
-    assert.equal([...homepage.matchAll(/data-plan="(?:free|plus|pro|max)"/g)].length, 4)
+    assert.deepEqual([...homepage.matchAll(/data-plan="(free|plus|pro|max)"/g)].map(match => match[1]), ['free', 'plus', 'pro'])
     assert.match(homepage, /\.\/index\.html#\/configuration\/account\/subscription\?view=website-entry/)
     assert.match(homepage, /class="plan-demo-link" href="\.\/index\.html#\/configuration\/account\/subscription\?lang=(?:zh|en)"/)
     assert.doesNotMatch(homepage, /127\.0\.0\.1|localhost|src="\//)
@@ -45,8 +45,28 @@ test('each website locale keeps the complete homepage and relative checkout link
 })
 
 test('keeps USD plan and tax arithmetic consistent', () => {
-  assert.equal(runInNewContext(`${model}\nplanPrice({ plan: 'plus', cycle: 'yearly' })`), 58.1)
-  assert.equal(runInNewContext(`${model}\nJSON.stringify(demoCheckoutTaxBreakdown(58.1))`), '{"subtotal":52.82,"tax":5.28}')
+  assert.equal(runInNewContext(`${model}\nplanPrice({ plan: 'plus', cycle: 'yearly' })`), 63.91)
+  assert.equal(runInNewContext(`${model}\nplanPrice({ plan: 'pro', cycle: 'monthly' })`), 24.99)
+  assert.equal(runInNewContext(`${model}\nplanPrice({ plan: 'pro', cycle: 'yearly' })`), 274.89)
+  assert.equal(runInNewContext(`${model}\nplanPrice({ plan: 'max', cycle: 'yearly' })`), 445.70)
+  assert.equal(runInNewContext(`${model}\nJSON.stringify(demoCheckoutTaxBreakdown(274.89))`), '{"subtotal":249.9,"tax":24.99}')
+})
+
+test('keeps payments unconfirmed until reconciliation and preserves orders on a renewal-card change', () => {
+  const result = runInNewContext(`${model}
+    const account = newAccount();
+    const order = createOrder(account, { plan: 'pro', cycle: 'yearly' }, 'purchase');
+    order.paymentMethod = 'card';
+    order.paymentCardLast4 = '4242';
+    submitDemoPayment(account, order, 'awaitingReconciliation');
+    refreshDemoPayment(account, order);
+    const statusBefore = order.status;
+    reconcileDemoPayment(account, order);
+    submitDemoRenewalCard(account.subscription, '8888', 'pending');
+    confirmDemoRenewalCard(account.subscription);
+    JSON.stringify([statusBefore, order.status, order.paymentCardLast4, account.subscription.renewalCardLast4]);
+  `)
+  assert.deepEqual(JSON.parse(result), ['processing', 'paid', '4242', '8888'])
 })
 
 test('recovery stages and the Free storage threshold match the subscription rules', () => {
