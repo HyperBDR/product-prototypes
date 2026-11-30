@@ -52,6 +52,17 @@ test('keeps USD plan and tax arithmetic consistent', () => {
   assert.equal(runInNewContext(`${model}\nJSON.stringify(demoCheckoutTaxBreakdown(274.89))`), '{"subtotal":249.9,"tax":24.99}')
 })
 
+test('all three homepages offer the localized enterprise email link below the personal plans', () => {
+  for (const [language, label] of Object.entries({ en: 'Ask About Enterprise', zh: '咨询企业方案', es: 'Consultar opciones empresariales' })) {
+    const homepage = read(`./website-${language}.html`)
+    const inquiry = homepage.match(/<p class="plan-enterprise">([\s\S]*?)<\/p>/)
+    assert.ok(inquiry, language)
+    assert.ok(inquiry.index > homepage.indexOf('data-plan="pro"'), language)
+    assert.ok(inquiry.index < homepage.indexOf('class="plan-note"'), language)
+    assert.ok(inquiry[1].includes(`href="mailto:oneprolabs@oneprocloud.com">${label}`), language)
+  }
+})
+
 test('keeps payments unconfirmed until reconciliation and preserves orders on a renewal-card change', () => {
   const result = runInNewContext(`${model}
     const account = newAccount();
