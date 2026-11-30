@@ -34,28 +34,28 @@ test('deletion removes only the target token and cannot be toggled back',()=>{co
 test('bulk disable changes only currently enabled, unexpired tokens',()=>{const {store}=modelSetup();assert.equal(store.disable([1,2,3,4],referenceNow),2);assert.equal(store.find(1).s,'disabled');assert.equal(store.find(2).s,'disabled');assert.equal(store.find(3).s,'disabled');assert.equal(store.find(4).s,'active');});
 test('new tokens store only a masked prefix and use GMT+08 timestamps',()=>{const {store}=modelSetup();const raw='hbd_pat_'+'a'.repeat(64),t=store.create({n:'Agent',d:'demo',days:30},raw,referenceNow);assert.equal(t.c,'2026-11-17 12:00:00');assert.equal(t.e,'2026-12-17 12:00:00');assert.equal(t.p,raw.slice(0,13)+'...');assert.ok(!JSON.stringify(store.records).includes(raw));assert.throws(()=>store.create({n:'',d:'',days:30},raw,referenceNow));assert.throws(()=>store.create({n:'demo',d:'',days:0},raw,referenceNow));});
 function uiSetup(access=false,beforeStartup=''){
- const handlers={},nodes=new Map();let document;
+ const handlers={},nodes=new Map(),copied=[];let document;
  function element(id){if(!nodes.has(id))nodes.set(id,{id,hidden:['create','created','confirm','toast','auditDetail','tokenMoreMenu','promptTokenDropdown','promptTokenNoMatch','promptTokenClear'].includes(id),value:id==='days'?'30':'',textContent:'',innerHTML:'',disabled:false,isConnected:true,dataset:{},style:{},attributes:{},setAttribute(name,value){this.attributes[name]=String(value);},classList:{values:new Set(),toggle(name,force){const on=force===undefined?!this.values.has(name):force;on?this.values.add(name):this.values.delete(name);return on;},contains(name){return this.values.has(name);}},focus(){document.activeElement=this;},click(){if(this.onclick)this.onclick({});},querySelector(){return element('confirmationCancel');},querySelectorAll(){return[];},getClientRects(){return[{}];}});return nodes.get(id);}
  const fake={querySelector:()=>({querySelector:()=>element('fake'),querySelectorAll:()=>[],innerHTML:'',textContent:''}),querySelectorAll:()=>[]};document={getElementById:element,querySelector:()=>fake,querySelectorAll:()=>[],documentElement:{},body:{style:{}},activeElement:null,addEventListener(type,fn){const previous=handlers[type];handlers[type]=previous?e=>{previous(e);fn(e);}:fn;}};
- const context=vm.createContext({window:{__TEST__:true,addEventListener(){},AGENT_MESSAGES:{zh:{statuses:{active:'active',disabled:'disabled',expired:'expired'},confirmDisableAllLead:'{n}',confirmDisableLead:'{name}',confirmEnableLead:'{name}',confirmDeleteLead:'{name}',confirmDisableBody:'body',confirmEnableBody:'body',confirmDisableNote:'note',confirmEnableNote:'note',confirmDeleteBody:'body',confirmDeleteNote:'danger',confirmCreateLead:'policy',confirmCreateBody:'body',confirmCreateNote:'note',name:'Name',expiry:'Expiration',expiryAt:'Expiration',actions:{enable:'enable',disable:'disable',delete:'delete',cannotEnable:'cannotEnable'},count:(n,a)=>String(n)},en:{statuses:{active:'active',disabled:'disabled',expired:'expired'},confirmDisableAllLead:'{n}',confirmDisableLead:'{name}',confirmEnableLead:'{name}',confirmDeleteLead:'{name}',confirmDisableBody:'body',confirmEnableBody:'body',confirmDisableNote:'note',confirmEnableNote:'note',confirmDeleteBody:'body',confirmDeleteNote:'danger',confirmCreateLead:'policy',confirmCreateBody:'body',confirmCreateNote:'note',name:'Name',expiry:'Expiration',expiryAt:'Expiration',actions:{enable:'enable',disable:'disable',delete:'delete',cannotEnable:'cannotEnable'},count:(n,a)=>String(n)}},AgentI18n:{language:'zh',t:(k)=>k,toggle(){}}},document,Date:class extends Date{constructor(...args){super(...(args.length?args:[referenceNow]));}static now(){return referenceNow;}},Uint8Array,crypto:{getRandomValues(arr){arr.fill(13);return arr;}},navigator:{clipboard:{writeText:async()=>{}}},setTimeout(){return 1;},clearTimeout(){},setInterval(){}});
+ const context=vm.createContext({window:{__TEST__:true,addEventListener(){},AGENT_MESSAGES:{zh:{statuses:{active:'active',disabled:'disabled',expired:'expired'},confirmDisableAllLead:'{n}',confirmDisableLead:'{name}',confirmEnableLead:'{name}',confirmDeleteLead:'{name}',confirmDisableBody:'body',confirmEnableBody:'body',confirmDisableNote:'note',confirmEnableNote:'note',confirmDeleteBody:'body',confirmDeleteNote:'danger',confirmCreateLead:'policy',confirmCreateBody:'body',confirmCreateNote:'note',name:'Name',expiry:'Expiration',expiryAt:'Expiration',actions:{enable:'enable',disable:'disable',delete:'delete',cannotEnable:'cannotEnable'},count:(n,a)=>String(n)},en:{statuses:{active:'active',disabled:'disabled',expired:'expired'},confirmDisableAllLead:'{n}',confirmDisableLead:'{name}',confirmEnableLead:'{name}',confirmDeleteLead:'{name}',confirmDisableBody:'body',confirmEnableBody:'body',confirmDisableNote:'note',confirmEnableNote:'note',confirmDeleteBody:'body',confirmDeleteNote:'danger',confirmCreateLead:'policy',confirmCreateBody:'body',confirmCreateNote:'note',name:'Name',expiry:'Expiration',expiryAt:'Expiration',actions:{enable:'enable',disable:'disable',delete:'delete',cannotEnable:'cannotEnable'},count:(n,a)=>String(n)}},AgentI18n:{language:'zh',t:(k)=>k,toggle(){}}},document,Date:class extends Date{constructor(...args){super(...(args.length?args:[referenceNow]));}static now(){return referenceNow;}},Uint8Array,crypto:{getRandomValues(arr){arr.fill(13);return arr;}},navigator:{clipboard:{writeText:async value=>{copied.push(value);}}},setTimeout(){return 1;},clearTimeout(){},setInterval(){}});
  const dictionary=vm.createContext({window:{}});vm.runInContext(readFileSync(path.join(dir,'translations.js'),'utf8'),dictionary);for(const language of ['zh','en'])context.window.AGENT_MESSAGES[language].list=dictionary.window.AGENT_MESSAGES[language].list;
  vm.runInContext(script.replace('const store=new TokenStore(),$=id=>document.getElementById(id);','const store=new TokenStore(),$=id=>document.getElementById(id);'+beforeStartup),context);if(access)vm.runInContext(readFileSync(path.join(dir,'translations.js'),'utf8'),context);
  const click=(attr,id)=>handlers.click({target:{closest(selector){if(selector===attr)return{id,disabled:false,dataset:attr==='[data-prompt-token]'?{promptToken:id}:attr==='[data-token-page]'?{tokenPage:id}:attr==='[data-audit-page]'?{auditPage:id}:attr==='[data-audit-detail]'?{auditDetail:id}:attr==='[data-close]'?{close:id}:attr==='[data-toggle]'?{toggle:id}:{delete:id}};return null;}}});
  const selectToken=(id,checked)=>handlers.change({target:{closest:selector=>selector==='[data-token-select]'?{checked,dataset:{tokenSelect:String(id)}}:null}});
- return{element,context,click,selectToken,dispatchClick:target=>handlers.click({target}),key:e=>handlers.keydown({...e,preventDefault(){}})};
+ return{element,context,click,selectToken,copyPrompt:()=>{handlers.click({target:{closest:s=>s==='#copyPrompt'?element('copyPrompt'):null}});return copied.at(-1);},dispatchClick:target=>handlers.click({target}),key:e=>handlers.keydown({...e,preventDefault(){}})};
 }
 test('disable and delete require confirmation; cancel does not mutate rows',()=>{const {element,click}=uiSetup();const before=element('rows').innerHTML;click('[data-toggle]',1);assert.equal(element('confirm').hidden,false);assert.match(element('confirmCopy').innerHTML,/production-cli/);assert.equal(element('rows').innerHTML,before);click('[data-close]','confirm');assert.equal(element('rows').innerHTML,before);element('confirmOk').onclick();assert.equal(element('rows').innerHTML,before);click('[data-toggle]',1);element('confirmOk').onclick();assert.match(element('rows').innerHTML,/<td class="disabled">/);const after=element('rows').innerHTML;click('[data-delete]',1);assert.match(element('confirmCopy').innerHTML,/danger/);assert.equal(element('rows').innerHTML,after);element('confirmOk').onclick();assert.ok(!element('rows').innerHTML.includes('production-cli'));});
 test('create confirmation previews policy, cancellation preserves draft, and raw token is cleared on closing',()=>{const {element,click,key}=uiSetup();element('new').onclick();element('name').value='Agent';element('desc').value='description';element('days').value='30';const before=element('rows').innerHTML;element('submit').onclick();assert.match(element('confirmCopy').innerHTML,/30 天/);assert.match(element('confirmCopy').innerHTML,/2026-12-17 12:00:00/);key({key:'Escape'});assert.equal(element('confirm').hidden,true);assert.equal(element('create').hidden,false);assert.equal(element('name').value,'Agent');assert.equal(element('rows').innerHTML,before);element('submit').onclick();element('confirmOk').onclick();assert.equal(element('created').hidden,false);const raw=element('outToken').textContent;assert.ok(raw.startsWith('sl_agent_'));assert.equal(raw.length,73);assert.ok(!element('rows').innerHTML.includes(raw));click('[data-close]','created');assert.equal(element('outToken').textContent,'');});
-test('bulk disable cancellation and empty-list rendering are safe',()=>{const {element,click}=uiSetup();const before=element('rows').innerHTML;element('all').onclick();assert.match(element('confirmCopy').innerHTML,/2/);click('[data-close]','confirm');assert.equal(element('rows').innerHTML,before);for(const id of [1,2,3,4]){click('[data-delete]',id);element('confirmOk').onclick();}assert.match(element('rows').innerHTML,/暂无符合条件的令牌/);assert.equal(element('all').disabled,true);});
+test('bulk disable cancellation and empty-list rendering are safe',()=>{const {element,click}=uiSetup();const before=element('rows').innerHTML;element('all').onclick();assert.match(element('confirmCopy').innerHTML,/2/);click('[data-close]','confirm');assert.equal(element('rows').innerHTML,before);for(const id of [1,2,3,4]){click('[data-delete]',id);element('confirmOk').onclick();}assert.match(element('rows').innerHTML,/暂无符合条件的接口密钥/);assert.equal(element('all').disabled,true);});
 
 test('token table omits the recent-use column',()=>{assert.doesNotMatch(html,/最近使用/);assert.doesNotMatch(html.slice(html.indexOf('function renderTokens()'),html.indexOf('function renderTokenLanguage()')),/\bt\.u\b/);});
 
 test('bilingual assets and language sources are wired',()=>{assert.match(html,/translations\.js/);assert.match(html,/i18n\.js/);assert.ok(existsSync(path.join(dir,'translations.js')));assert.ok(existsSync(path.join(dir,'i18n.js')));const messages=readFileSync(path.join(dir,'translations.js'),'utf8');assert.match(messages,/Global Settings/);assert.match(messages,/language:/);assert.match(messages,/Agent Integration/);assert.match(messages,/全局设置/);});
-test('English copy covers confirmation and token action vocabulary',()=>{const messages=readFileSync(path.join(dir,'translations.js'),'utf8');for(const text of ['Confirm Access Token Creation','Confirm Disable Token','Confirm Enable Token','Confirm Delete Token','Enable','Disable','Delete','Token shown only once'])assert.ok(messages.includes(text),text);});
+test('English copy covers confirmation and token action vocabulary',()=>{const messages=readFileSync(path.join(dir,'translations.js'),'utf8');for(const text of ['Confirm ApiKey Creation','Confirm Disable ApiKey','Confirm Enable ApiKey','Confirm Delete ApiKey','Enable','Disable','Delete','ApiKey shown only once'])assert.ok(messages.includes(text),text);});
 
 test('agent integration is a first-level module with separate submenu pages',()=>{assert.match(html,/class="agent-side"/);assert.match(html,/id="navAgent"/);assert.match(html,/id="navTokens"/);assert.match(html,/id="navAudit"/);assert.match(html,/id="agentPage"/);assert.match(html,/id="tokenPage"/);assert.match(html,/#token-management/);assert.doesNotMatch(html,/id="pageTab"/);assert.doesNotMatch(html,/class="tabs"/);});
 
-test('agent page can select a token and generate an installation prompt',()=>{assert.match(html,/id="promptToken"/);assert.match(html,/id="generatePrompt"/);assert.match(html,/npx hyperbdr-agent-kit install/);assert.match(html,/--api-key/);assert.match(html,/令牌编号/);assert.match(html,/promptCopied/);});
+test('agent page can select a token and generate an installation prompt',()=>{assert.match(html,/id="promptToken"/);assert.match(html,/id="generatePrompt"/);assert.match(html,/npx hyperbdr-agent-kit install/);assert.match(html,/--api-key/);assert.match(html,/接口密钥编号/);assert.match(html,/promptCopied/);});
 
 
 test('single-column pages use full-width containers without horizontal overflow',()=>{assert.match(html,/body\{min-width:0;/);assert.match(html,/\.token-card\{width:100%/);});
@@ -63,7 +63,7 @@ test('single-column pages use full-width containers without horizontal overflow'
 
 test('access audit has exactly the requested eight columns and detail drawer',()=>{
  const header=html.match(/<table class="audit-table">[\s\S]*?<thead>([\s\S]*?)<\/thead>/)[1];
- assert.deepEqual([...header.matchAll(/<th>(.*?)<\/th>/g)].map(m=>m[1]),['访问时间','使用令牌','来源 IP','请求方法','请求接口','状态码','耗时','操作']);
+ assert.deepEqual([...header.matchAll(/<th>(.*?)<\/th>/g)].map(m=>m[1]),['访问时间','使用接口密钥','来源 IP','请求方法','请求接口','状态码','耗时','操作']);
  for(const id of ['auditToken','auditResult','auditSearch','auditRows','auditPrev','auditNext'])assert.ok(html.includes(`id="${id}"`));
  assert.match(html,/audit-drawer-mask/);assert.match(html,/data-audit-detail/);assert.match(html,/colspan="8"/);assert.doesNotMatch(html,/id="auditAction"/);
 });
@@ -107,9 +107,9 @@ test('list layout matches newmuse toolbars and inset custom tables',()=>{
 });
 
 test('clipboard success waits for the write and failures use an error message',async()=>{
- const body=script.match(/async function copyText\(value,success\)\{([^\n]*)/)[0];
+ const body=script.slice(script.indexOf('async function copyText(value,success){'),script.indexOf("$('copyToken').onclick="));
  const events=[];let finish;
- const context=vm.createContext({navigator:{clipboard:{writeText:()=>new Promise(resolve=>{finish=resolve;})}},toast:(...args)=>events.push(args),msg:()=> 'copy failed'});
+ const context=vm.createContext({document:{activeElement:null},navigator:{clipboard:{writeText:()=>new Promise(resolve=>{finish=resolve;})}},toast:(...args)=>events.push(args),msg:()=> 'copy failed'});
  vm.runInContext(body+';globalThis.copy=copyText;',context);
  const copying=context.copy('mock-secret','copied');assert.equal(events.length,0);finish();await copying;assert.equal(events[0][0],'copied');
  context.navigator.clipboard.writeText=async()=>{throw new Error('denied')};await context.copy('mock-secret','copied');assert.equal(events[1][1],'error');
@@ -168,14 +168,14 @@ test('audit details match the operation log drawer structure and retain audit fa
  const drawer=html.slice(html.indexOf('<div id="auditDetail"'),html.indexOf('<div id="confirm"'));
  assert.doesNotMatch(drawer,/<footer/);assert.doesNotMatch(html,/class="related-events"|class="event-top"/);
  const {click,element}=uiSetup(true);click('[data-audit-detail]','access-02');
- assert.match(element('auditDetailCopy').innerHTML,/audit-info-section/);assert.match(element('auditDetailCopy').innerHTML,/访问令牌信息/);assert.match(element('auditDetailCopy').innerHTML,/恢复任务执行失败/);assert.match(element('auditDetailCopy').innerHTML,/状态码与访问结果/);
+ assert.match(element('auditDetailCopy').innerHTML,/audit-info-section/);assert.match(element('auditDetailCopy').innerHTML,/接口密钥信息/);assert.match(element('auditDetailCopy').innerHTML,/恢复任务执行失败/);assert.match(element('auditDetailCopy').innerHTML,/状态码与访问结果/);
  click('[data-close]','auditDetail');click('[data-audit-detail]','access-06');assert.match(element('auditDetailCopy').innerHTML,/detail-value-status unknown/);assert.doesNotMatch(element('auditDetailCopy').innerHTML,/sl_agent_|undefined/);
 });
 
 test('creation and explanatory copy consistently call the credential an access token',()=>{
  const messages=readFileSync(path.join(dir,'translations.js'),'utf8');assert.doesNotMatch(html+messages,/CLI Access Token/);
  const c=vm.createContext({window:{}});vm.runInContext(messages,c);const {zh,en}=c.window.AGENT_MESSAGES;
- for(const key of ['create','createToken','createTitle','newPrompt']){assert.equal(zh[key],'创建访问令牌');assert.equal(en[key],'Create Access Token');}
+ for(const key of ['create','createToken','createTitle','newPrompt']){assert.equal(zh[key],'创建接口密钥');assert.equal(en[key],'Create ApiKey');}
  assert.equal(zh.access.overview,'概览');assert.equal(en.access.overview,'Dashboard');
  assert.deepEqual(Object.keys(zh.access).sort(),Object.keys(en.access).sort());
 });
@@ -206,7 +206,7 @@ test('choosing a token is explicit and searching retains the committed selection
 
 test('invalidated selections return to empty instead of silently selecting the next token',()=>{
  const {element,click}=uiSetup(true);element('promptToken').onfocus();click('[data-prompt-token]',1);element('generatePrompt').onclick();click('[data-toggle]',1);element('confirmOk').onclick();assert.equal(element('promptToken').value,'');assert.equal(element('generatePrompt').disabled,true);assert.doesNotMatch(element('promptOutput').innerHTML,/npx hyperbdr/);
- click('[data-toggle]',2);element('confirmOk').onclick();element('promptToken').onfocus();assert.equal(element('promptTokenNoMatch').textContent,'暂无已启用令牌');assert.equal(element('promptTokenOptions').innerHTML,'');
+ click('[data-toggle]',2);element('confirmOk').onclick();element('promptToken').onfocus();assert.equal(element('promptTokenNoMatch').textContent,'暂无已启用接口密钥');assert.equal(element('promptTokenOptions').innerHTML,'');
 });
 
 test('agent-flow creation selects the new token but does not auto-generate and canceled intent is cleared',()=>{
@@ -216,14 +216,14 @@ test('agent-flow creation selects the new token but does not auto-generate and c
 
 
 test('reopening, searching and reselecting never disable a valid committed token or discard its prompt',()=>{
- const {element,click}=uiSetup(true),input=element('promptToken');input.onfocus();click('[data-prompt-token]',1);element('generatePrompt').onclick();const original=element('promptOutput').innerHTML;
+ const {element,click,copyPrompt}=uiSetup(true),input=element('promptToken');input.onfocus();click('[data-prompt-token]',1);element('generatePrompt').onclick();const original=element('promptOutput').innerHTML;
  input.onfocus();assert.equal(element('generatePrompt').disabled,false);assert.equal(element('promptOutput').innerHTML,original);
  input.value='stag';input.oninput();assert.equal(element('generatePrompt').disabled,false);assert.equal(element('promptOutput').innerHTML,original);
  // Generating while a different token is only being searched still uses the committed token.
- element('generatePrompt').onclick();assert.match(element('promptOutput').innerHTML,/--api-key sl_agent_xrJlWsp/);assert.doesNotMatch(element('promptOutput').innerHTML,/--api-key sl_agent_8vJq/);
+ element('generatePrompt').onclick();assert.match(element('promptOutput').innerHTML,/--api-key sl_agent_xrJl\.\.\./);assert.doesNotMatch(element('promptOutput').innerHTML,/--api-key sl_agent_8vJq/);assert.match(copyPrompt(),/--api-key sl_agent_xrJlWsp/);
  input.onkeydown({key:'Escape',preventDefault(){}});assert.match(input.value,/production-cli/);click('[data-prompt-token]',1);assert.equal(element('promptOutput').innerHTML,original);assert.equal(element('generatePrompt').disabled,false);
  // Committing a different valid option changes the token, but not button availability.
- input.onfocus();input.value='stag';input.oninput();click('[data-prompt-token]',2);assert.equal(element('generatePrompt').disabled,false);assert.doesNotMatch(element('promptOutput').innerHTML,/npx hyperbdr/);element('generatePrompt').onclick();assert.match(element('promptOutput').innerHTML,/--api-key sl_agent_8vJq/);
+ input.onfocus();input.value='stag';input.oninput();click('[data-prompt-token]',2);assert.equal(element('generatePrompt').disabled,false);assert.doesNotMatch(element('promptOutput').innerHTML,/npx hyperbdr/);element('generatePrompt').onclick();assert.match(element('promptOutput').innerHTML,/--api-key sl_agent_8vJq\.\.\./);assert.match(copyPrompt(),/--api-key sl_agent_8vJqQ4d/);
  element('promptTokenClear').onclick();assert.equal(element('generatePrompt').disabled,true);assert.doesNotMatch(element('promptOutput').innerHTML,/npx hyperbdr/);
 });
 
@@ -265,9 +265,9 @@ test('English Never Expires and finite expiry creation retain their distinct pol
 });
 
 test('startup selects the first eligible token in list order and prepares its localized prompt without a generation event',()=>{
- const first=uiSetup(true);assert.match(first.element('promptToken').value,/production-cli/);assert.equal(first.element('generatePrompt').disabled,false);assert.match(first.element('promptOutput').innerHTML,/npx hyperbdr-agent-kit install/);assert.match(first.element('copyPrompt').dataset.prompt,/--api-key sl_agent_xrJlWsp/);
+ const first=uiSetup(true);assert.match(first.element('promptToken').value,/production-cli/);assert.equal(first.element('generatePrompt').disabled,false);assert.match(first.element('promptOutput').innerHTML,/npx hyperbdr-agent-kit install/);assert.match(first.copyPrompt(),/--api-key sl_agent_xrJlWsp/);
  assert.doesNotMatch(first.element('auditRows').innerHTML,/生成了 HyperBDR/);
- const reordered=uiSetup(true,'store.records.reverse();');assert.match(reordered.element('promptToken').value,/staging-agent/);assert.match(reordered.element('copyPrompt').dataset.prompt,/--api-key sl_agent_8vJq/);
+ const reordered=uiSetup(true,'store.records.reverse();');assert.match(reordered.element('promptToken').value,/staging-agent/);assert.match(reordered.copyPrompt(),/--api-key sl_agent_8vJq/);
  const skip=uiSetup(true,"store.records[0].s='disabled';");assert.match(skip.element('promptToken').value,/staging-agent/);
 });
 
@@ -454,9 +454,9 @@ test('saved language preferences and manual switching continue to work with an E
 test('thumbnail is standalone, entirely English and shows the current ready-to-use default state',()=>{
  const svg=readFileSync(path.join(dir,'thumbnail.svg'),'utf8');
  assert.doesNotMatch(svg,/[\u3400-\u9fff]/);
- for(const label of ['Agent Integration','Token Management','Audit Logs','Generate Agent Setup Prompt','production-cli','Installation Prompt','How to use your agent','Install &amp; Connect'])assert.ok(svg.includes(label),label);
+ for(const label of ['Agent Integration','ApiKey','Audit Logs','Generate Agent Setup Prompt','production-cli','Installation Prompt','How to use your agent','Install &amp; Connect'])assert.ok(svg.includes(label),label);
  assert.match(svg,/>01<\/text>/);assert.match(svg,/>02<\/text>/);assert.match(svg,/>03<\/text>/);
- assert.match(svg,/first enabled token is selected/);assert.match(svg,/data:image\/png;base64,/);assert.doesNotMatch(svg,/(?:href|src)="(?:https?:|\/)/);
+ assert.match(svg,/first enabled ApiKey is selected/);assert.match(svg,/data:image\/png;base64,/);assert.doesNotMatch(svg,/(?:href|src)="(?:https?:|\/)/);
  assert.doesNotMatch(svg,/Please Select|disabled state/);
 });
 
@@ -470,4 +470,83 @@ test('usage section titles are semantic h3 headings with 14px bold type and 22px
 test('usage headings use the requested 16px H2 and 14px H3 hierarchy',()=>{
  assert.match(html,/\.agent-usage h2\{margin:0 0 8px;font:700 16px\/24px var\(--font\)/);
  assert.match(html,/\.agent-usage-section-label\{margin:0;font:700 14px\/22px var\(--font\)/);
+});
+
+
+test('installation prompt masks the key on screen but copies the complete key in Chinese and English',async()=>{
+ const ui=uiSetup(true),raw='sl_agent_xrJlWspW6A0aXishXP0OkCXUsJqogPdBFUd6JULEi1U';
+ for(const lang of ['zh','en']){
+  ui.context.window.AgentI18n.language=lang;ui.element('generatePrompt').onclick();
+  const output=ui.element('promptOutput').innerHTML;assert.match(output,/--api-key sl_agent_xrJl\.\.\./);assert.doesNotMatch(output,new RegExp(raw));assert.doesNotMatch(output,/data-prompt=/);
+  const copied=ui.copyPrompt();assert.ok(copied.includes('--api-key '+raw));assert.doesNotMatch(copied,/sl_agent_xrJl\.\.\./);
+  assert.match(copied,lang==='en'?/Install and configure/:/请在本机安装并配置/);
+ }
+ assert.doesNotMatch(script,/dataset\.prompt(?:\W|$)/);
+});
+
+test('clearing, disabling and deleting the selected key invalidate the private copy payload',()=>{
+ for(const action of ['clear','disable','delete']){
+  const ui=uiSetup(true);assert.match(ui.copyPrompt(),/--api-key sl_agent_xrJlWsp/);
+  const writes=[];ui.context.navigator.clipboard.writeText=async value=>{writes.push(value);};
+  if(action==='clear')ui.element('promptTokenClear').onclick();else{ui.click(action==='disable'?'[data-toggle]':'[data-delete]',1);ui.element('confirmOk').onclick();}
+  ui.copyPrompt();assert.equal(writes.length,0);assert.doesNotMatch(ui.element('promptOutput').innerHTML,/--api-key/);
+ }
+});
+
+test('newly generated keys use a masked display and a full-value clipboard payload',()=>{
+ const ui=uiSetup(true);ui.element('newPromptToken').onclick();ui.element('name').value='New ApiKey';ui.element('submit').onclick();ui.element('confirmOk').onclick();
+ const raw=ui.element('outToken').textContent;ui.click('[data-close]','created');ui.element('generatePrompt').onclick();
+ assert.match(ui.element('promptOutput').innerHTML,/--api-key sl_agent_0d0d\.\.\./);assert.ok(!ui.element('promptOutput').innerHTML.includes(raw));assert.ok(ui.copyPrompt().includes('--api-key '+raw));
+});
+
+test('masked-only records do not silently copy an unusable truncated key',()=>{
+ const ui=uiSetup(true,"store.records[0].raw='';");assert.match(ui.element('promptOutput').innerHTML,/sl_agent_xrJl\.\.\./);assert.match(ui.element('promptOutput').innerHTML,/id="copyPrompt"[^>]*disabled/);
+ const writes=[];ui.context.navigator.clipboard.writeText=async value=>writes.push(value);ui.copyPrompt();assert.equal(writes.length,0);
+});
+
+test('management navigation uses ApiKey in English and the requested Chinese name without changing routes',()=>{
+ const c=vm.createContext({window:{}});vm.runInContext(readFileSync(path.join(dir,'translations.js'),'utf8'),c);
+ for(const [lang,name] of [['zh','接口密钥'],['en','ApiKey']]){const m=c.window.AGENT_MESSAGES[lang];assert.equal(m.tokenPage,name);assert.equal(m.tokenManagement,name);assert.equal(m.navSide[5],name);}
+ assert.match(html,/id="navTokens"[^>]*href="#token-management">接口密钥<\/a>/);
+ assert.doesNotMatch(html+readFileSync(path.join(dir,'translations.js'),'utf8')+readFileSync(path.join(dir,'thumbnail.svg'),'utf8'),/接口密钥管理|Token Management/);
+});
+
+
+test('clipboard fallback copies the full installation prompt and removes its temporary field',async()=>{
+ const ui=uiSetup(true);ui.context.navigator.clipboard.writeText=async()=>{throw Error('not available');};
+ let selected=false,removed=false,appended=false,commandValue;const field={value:'',style:{},setAttribute(){},select(){selected=true;},remove(){removed=true;}};
+ ui.context.document.createElement=tag=>{assert.equal(tag,'textarea');return field;};ui.context.document.body.appendChild=()=>{appended=true;};ui.context.document.execCommand=command=>{assert.equal(command,'copy');commandValue=field.value;return true;};
+ ui.dispatchClick({closest:s=>s==='#copyPrompt'?ui.element('copyPrompt'):null});await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(selected,true);assert.equal(appended,true);assert.equal(removed,true);assert.match(commandValue,/--api-key sl_agent_xrJlWspW6A0aXishXP0OkCXUsJqogPdBFUd6JULEi1U/);assert.equal(ui.element('toast').dataset.type,'success');
+ assert.doesNotMatch(ui.element('promptOutput').innerHTML,/sl_agent_xrJlWsp/);
+});
+
+test('failed clipboard fallback still removes temporary secret text and reports an error',async()=>{
+ const ui=uiSetup(true);ui.context.navigator.clipboard.writeText=async()=>{throw Error('denied');};let removed=false;
+ const field={value:'',style:{},setAttribute(){},select(){},remove(){removed=true;}};ui.context.document.createElement=()=>field;ui.context.document.body.appendChild=()=>{};ui.context.document.execCommand=()=>false;
+ ui.dispatchClick({closest:s=>s==='#copyPrompt'?ui.element('copyPrompt'):null});await new Promise(resolve=>setImmediate(resolve));assert.equal(removed,true);assert.equal(ui.element('toast').dataset.type,'error');
+});
+
+
+test('English credential terminology consistently uses ApiKey without changing internal field names',()=>{
+ const c=vm.createContext({window:{}});vm.runInContext(readFileSync(path.join(dir,'translations.js'),'utf8'),c);
+ const {en,zh}=c.window.AGENT_MESSAGES;
+ assert.equal(en.createTitle,'Create ApiKey');assert.equal(en.tokenPage,'ApiKey');assert.equal(en.access.headers[1],'ApiKey');assert.equal(en.access.credential,'ApiKey Information');
+ const values=value=>typeof value==='string'?[value]:value&&typeof value==='object'?Object.values(value).flatMap(values):[];
+ for(const value of values(en)){assert.doesNotMatch(value,/\baccess token\b|\btoken\b|\btokens\b/i);assert.doesNotMatch(value,/\bAPIKey\b/);}
+ assert.equal(zh.createTitle,'创建接口密钥');assert.equal(zh.tokenPage,'接口密钥');
+ assert.match(html,/access_token_id/);assert.match(html,/#token-management/);assert.match(html,/service URL and ApiKey/);
+ const svg=readFileSync(path.join(dir,'thumbnail.svg'),'utf8');assert.match(svg,/>\+ Create ApiKey<\/text>/);assert.doesNotMatch(svg,/Access Token|access token|APIKey/);
+});
+
+
+test('Chinese credential terminology consistently uses interface key throughout all three pages',()=>{
+ const c=vm.createContext({window:{}});vm.runInContext(readFileSync(path.join(dir,'translations.js'),'utf8'),c);
+ const zh=c.window.AGENT_MESSAGES.zh;
+ assert.equal(zh.createTitle,'创建接口密钥');assert.equal(zh.name,'接口密钥名称');assert.equal(zh.promptToken,'接口密钥编号');assert.equal(zh.headers[1],'接口密钥');assert.equal(zh.access.credential,'接口密钥信息');assert.equal(zh.access.headers[1],'使用接口密钥');
+ const values=value=>typeof value==='string'?[value]:value&&typeof value==='object'?Object.values(value).flatMap(values):[];
+ for(const value of values(zh))assert.doesNotMatch(value,/令牌/);
+ assert.doesNotMatch(html,/令牌/);assert.match(html,/传入服务地址与接口密钥/);assert.match(html,/不要把接口密钥提交到版本库/);
+ assert.match(html,/access_token_id/);assert.match(html,/#token-management/);
+ const ui=uiSetup(true);assert.match(ui.element('promptOutput').innerHTML,/接口密钥/);assert.match(ui.copyPrompt(),/接口密钥/);
 });

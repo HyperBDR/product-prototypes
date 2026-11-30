@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="thumbnail-title thumbnail-description">
   <title id="thumbnail-title">HyperBDR Agent Integration</title>
-  <desc id="thumbnail-description">English Agent Integration page. The first enabled token is selected and its installation prompt is ready. The usage guide includes steps 01, 02 and 03, four scenario tabs, and the Install and Connect card.</desc>
+  <desc id="thumbnail-description">English Agent Integration page. The first enabled ApiKey is selected and its installation prompt is ready. The usage guide includes steps 01, 02 and 03, four scenario tabs, and the Install and Connect card.</desc>
   <defs>
     <filter id="card-shadow" x="-10%" y="-15%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity=".08"/></filter>
     <style>
@@ -18,22 +18,22 @@
   <path d="M99.5 32v328" stroke="#d9d9d9"/>
   <text class="side" x="10" y="51">Agent Integration</text>
   <rect x="5" y="60" width="89" height="25" rx="2" fill="#457ab0"/><text class="side" x="12" y="76" style="fill:#fff">Agent Integration</text>
-  <text class="side" x="12" y="103">Token Management</text><text class="side" x="12" y="130">Audit Logs</text>
+  <text class="side" x="12" y="103">ApiKey</text><text class="side" x="12" y="130">Audit Logs</text>
   <text x="110" y="49" style="font-size:11px;fill:#262626">Agent Integration</text>
   <rect x="110" y="58" width="518" height="148" rx="4" fill="#fff" filter="url(#card-shadow)"/>
   <text class="title" x="122" y="76">Generate Agent Setup Prompt</text>
-  <text class="help" x="122" y="88">Select or create a token to generate an installation prompt</text>
-  <text class="label" x="122" y="103">Token ID</text>
+  <text class="help" x="122" y="88">Select or create an ApiKey to generate an installation prompt</text>
+  <text class="label" x="122" y="103">ApiKey ID</text>
   <rect x="122.5" y="109.5" width="235" height="20" rx="2" fill="#fff" stroke="#d0d0d0"/>
   <text x="130" y="123" style="font-size:8px">production-cli · sl_agent_xrJl...</text><path d="m343 118 3 3 3-3" fill="none" stroke="#bfbfbf"/>
-  <rect x="365.5" y="109.5" width="115" height="20" rx="2" fill="#fff" stroke="#d9d9d9"/><text class="button" x="423" y="123">+ Create Access Token</text>
+  <rect x="365.5" y="109.5" width="115" height="20" rx="2" fill="#fff" stroke="#d9d9d9"/><text class="button" x="423" y="123">+ Create ApiKey</text>
   <rect x="488" y="109" width="128" height="21" rx="2" fill="#457ab0"/><text class="button" x="552" y="123" style="fill:#fff">Generate Prompt</text>
   <text class="label" x="122" y="142">Installation Prompt</text>
   <rect x="122.5" y="148.5" width="493" height="36" rx="2" fill="#fff" stroke="#d9d9d9"/>
   <text x="130" y="160" style="font-size:7.5px;fill:#262626">Install and configure the HyperBDR agent integration on this machine:</text>
-  <text x="130" y="174" style="font-size:7px;fill:#262626">npx hyperbdr-agent-kit install --url https://hyperbdr.com --api-key ...</text>
+  <text x="130" y="174" style="font-size:7px;fill:#262626">npx hyperbdr-agent-kit install --url https://hyperbdr.com --api-key sl_agent_xrJl...</text>
   <rect x="576.5" y="164.5" width="31" height="15" rx="2" fill="#fff" stroke="#d9d9d9"/><text class="button" x="592" y="175">Copy</text>
-  <rect x="122.5" y="190.5" width="493" height="10" rx="2" fill="#fffaf0" stroke="#f09024" stroke-width=".5"/><text class="help" x="128" y="198">Use the complete access token only in a trusted agent session.</text>
+  <rect x="122.5" y="190.5" width="493" height="10" rx="2" fill="#fffaf0" stroke="#f09024" stroke-width=".5"/><text class="help" x="128" y="198">Use the complete ApiKey only in a trusted agent session.</text>
   <rect x="110" y="214" width="518" height="140" rx="4" fill="#fff" filter="url(#card-shadow)"/>
   <text class="title" x="122" y="230">How to use your agent</text>
   <rect x="122.5" y="238.5" width="493" height="30" rx="2" fill="#fafafa" stroke="#e3e3e3"/>
