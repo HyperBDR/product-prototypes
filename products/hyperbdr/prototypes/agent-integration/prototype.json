@@ -1,13 +1,13 @@
 {
   "id": "agent-integration",
   "name": "HyperBDR Agent Integration",
-  "description": "HyperBDR agent integration prototype featuring agent setup prompt generation, access token management, and access audit logs.",
+  "description": "HyperBDR agent integration prototype featuring agent setup prompt generation, ApiKey management, and access audit logs.",
   "status": "draft",
   "owner": "",
   "tags": [
     "agent",
     "skills",
-    "cli-token",
+    "cli-ApiKey",
     "settings",
     "hyperbdr"
   ],
