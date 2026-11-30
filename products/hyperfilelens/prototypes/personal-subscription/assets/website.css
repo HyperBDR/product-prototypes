@@ -983,8 +983,29 @@ mjx-container > svg {
   text-align: center;
 }
 .plan-note[data-v-e178a701] {
-  margin-top: 18px;
+  margin-top: 8px;
   text-align: center;
+}
+.plan-enterprise {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 8px;
+  margin-block-start: 16px;
+  color: var(--hfl-muted);
+  font-size: 14px;
+  text-align: center;
+}
+.plan-enterprise .text-link {
+  min-height: 44px;
+  color: var(--hfl-blue-dark);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+.plan-enterprise .text-link:hover,
+.plan-enterprise .text-link:focus-visible {
+  text-decoration: underline;
 }
 @media (max-width: 960px) {
 .plan-grid[data-v-e178a701] {
