@@ -14,6 +14,19 @@ test('both prototype entries parse as standalone scripts', () => {
   assert.doesNotThrow(() => new Script(restore))
 })
 
+test('saving the same scheduled plan and cycle does not create another record', () => {
+  const result = runInNewContext(`${model}
+    const account = newAccount();
+    settle(account, createOrder(account, { plan: 'plus', cycle: 'monthly' }, 'purchase'), 'paid');
+    const choice = { plan: 'plus', cycle: 'yearly' };
+    const saved = setScheduledChange(account, choice);
+    const duplicate = setScheduledChange(account, { ...choice });
+    JSON.stringify({ saved, duplicate, status: account.subscriptionEvents
+      .filter(event => event.action === 'subscriptionPlanChange').map(event => event.status) });
+  `)
+  assert.deepEqual(JSON.parse(result), { saved: true, duplicate: false, status: ['scheduled'] })
+})
+
 test('opens the full localized homepage by default without replacing console deep links', () => {
   function destination(hash, language = 'en-US', search = '') {
     const redirects = []
