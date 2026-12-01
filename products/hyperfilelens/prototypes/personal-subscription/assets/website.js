@@ -23,7 +23,9 @@ function updatePlans() {
     params.set('session', session.value);
     params.set('cycle', cycle);
     card.link.setAttribute('href', `${route}?${params}`);
-    card.link.textContent = session.value === 'paid' && card.plan === 'plus' && cycle === 'monthly'
+    const isCurrent = (session.value === 'free' && card.plan === 'free')
+      || (session.value === 'paid' && card.plan === 'plus' && cycle === 'monthly');
+    card.link.textContent = isCurrent
       ? pricing.dataset.currentLabel : card.link.dataset.defaultLabel;
   }
 }
