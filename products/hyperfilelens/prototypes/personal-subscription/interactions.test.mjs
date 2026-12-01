@@ -52,6 +52,19 @@ test('keeps USD plan and tax arithmetic consistent', () => {
   assert.equal(runInNewContext(`${model}\nJSON.stringify(demoCheckoutTaxBreakdown(274.89))`), '{"subtotal":249.9,"tax":24.99}')
 })
 
+test('defaults to inline checkout and keeps wallet payments simulated', () => {
+  assert.match(checkout, /const checkoutLayout = ref\('inline'\)/)
+  assert.match(checkout, /<legend>\$\{escapeHtml\(t\('checkoutLayoutCompare'\)\)\}<\/legend>/)
+  assert.doesNotMatch(checkout, /bc-checkout-layout-picker|js\.stripe\.com|__stripe-preview/)
+  const result = runInNewContext(`${model}
+    const account = newAccount();
+    const order = createOrder(account, { plan: 'pro', cycle: 'yearly' }, 'purchase');
+    order.autoRenewRequested = false;
+    checkoutAutoRenewal(order, null, 'googlePay');
+  `)
+  assert.equal(result, true)
+})
+
 test('all three homepages offer the localized enterprise email link below the personal plans', () => {
   for (const [language, label] of Object.entries({ en: 'Ask About Enterprise', zh: '咨询企业方案', es: 'Consultar opciones empresariales' })) {
     const homepage = read(`./website-${language}.html`)
