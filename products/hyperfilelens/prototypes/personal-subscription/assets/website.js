@@ -1,12 +1,10 @@
 const pricing = document.getElementById('personal-plans');
-const session = pricing.querySelector('select');
 const cycleInputs = [...pricing.querySelectorAll('input[name="website-plan-cycle"]')];
 const cards = [...pricing.querySelectorAll('[data-plan]')].map(card => {
   const price = card.querySelector('.plan-price');
   const billing = card.querySelector('.plan-billing');
-  const link = card.querySelector(':scope > a');
   return {
-    plan: card.dataset.plan, price, billing, link,
+    price, billing,
     yearlyPrice: price.innerHTML, yearlyBilling: billing.innerHTML,
     monthlyPrice: card.querySelector('template[data-monthly="price"]').innerHTML,
     monthlyBilling: card.querySelector('template[data-monthly="billing"]').innerHTML,
@@ -18,15 +16,6 @@ function updatePlans() {
   for (const card of cards) {
     card.price.innerHTML = cycle === 'yearly' ? card.yearlyPrice : card.monthlyPrice;
     card.billing.innerHTML = cycle === 'yearly' ? card.yearlyBilling : card.monthlyBilling;
-    const [route, query] = card.link.getAttribute('href').split('?');
-    const params = new URLSearchParams(query);
-    params.set('session', session.value);
-    params.set('cycle', cycle);
-    card.link.setAttribute('href', `${route}?${params}`);
-    const isCurrent = (session.value === 'free' && card.plan === 'free')
-      || (session.value === 'paid' && card.plan === 'plus' && cycle === 'monthly');
-    card.link.textContent = isCurrent
-      ? pricing.dataset.currentLabel : card.link.dataset.defaultLabel;
   }
 }
 pricing.addEventListener('change', updatePlans);

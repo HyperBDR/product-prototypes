@@ -51,7 +51,7 @@ test('each website locale keeps the complete homepage and relative checkout link
     assert.match(homepage, /<footer>/)
     assert.deepEqual([...homepage.matchAll(/data-plan="(free|plus|pro|max)"/g)].map(match => match[1]), ['free', 'plus', 'pro'])
     assert.match(homepage, /\.\/index\.html#\/configuration\/account\/subscription\?view=website-entry/)
-    assert.match(homepage, /class="plan-demo-link" href="\.\/index\.html#\/configuration\/account\/subscription\?lang=(?:zh|en)"/)
+    assert.doesNotMatch(homepage, /plan-demo-tools|data-current-label|[?&]session=/)
     assert.doesNotMatch(homepage, /127\.0\.0\.1|localhost|src="\//)
   }
   assert.doesNotThrow(() => new Script(read('./assets/website.js')))
@@ -65,9 +65,10 @@ test('keeps USD plan and tax arithmetic consistent', () => {
   assert.equal(runInNewContext(`${model}\nJSON.stringify(demoCheckoutTaxBreakdown(274.89))`), '{"subtotal":249.9,"tax":24.99}')
 })
 
-test('defaults to inline checkout and keeps wallet payments simulated', () => {
-  assert.match(checkout, /const checkoutLayout = ref\('inline'\)/)
-  assert.match(checkout, /<legend>\$\{escapeHtml\(t\('checkoutLayoutCompare'\)\)\}<\/legend>/)
+test('uses two-column checkout with a separate simulated payment page', () => {
+  assert.match(checkout, /bc-checkout-grid--historical/)
+  assert.match(checkout, /go\('hosted-preview', order\.id\)/)
+  assert.doesNotMatch(checkout, /checkoutLayoutCompare|const checkoutLayout/)
   assert.doesNotMatch(checkout, /bc-checkout-layout-picker|js\.stripe\.com|__stripe-preview/)
   const result = runInNewContext(`${model}
     const account = newAccount();
@@ -78,10 +79,16 @@ test('defaults to inline checkout and keeps wallet payments simulated', () => {
   assert.equal(result, true)
 })
 
+test('the overview keeps plan, subscription state, and usage in one summary', () => {
+  assert.match(checkout, /overviewSummaryMarkup\(\)/)
+  assert.match(checkout, /overview-plan-actions/)
+  assert.doesNotMatch(checkout, /class="[^"\n]*cockpit-quota/)
+})
+
 test('all three homepages offer the localized enterprise email link below the personal plans', () => {
   for (const [language, label] of Object.entries({ en: 'Ask About Enterprise', zh: '咨询企业方案', es: 'Consultar opciones empresariales' })) {
     const homepage = read(`./website-${language}.html`)
-    const inquiry = homepage.match(/<p class="plan-enterprise">([\s\S]*?)<\/p>/)
+    const inquiry = homepage.match(/<p [^>]*\bclass="plan-enterprise"[^>]*>([\s\S]*?)<\/p>/)
     assert.ok(inquiry, language)
     assert.ok(inquiry.index > homepage.indexOf('data-plan="pro"'), language)
     assert.ok(inquiry.index < homepage.indexOf('class="plan-note"'), language)
