@@ -9,6 +9,30 @@ const checkout = read('./index.html').split('<script>')[1].split('</script>')[0]
 const restore = read('./personal-subscription-recovery.html').split('<script>')[1].split('</script>')[0]
 const model = checkout.slice(0, checkout.indexOf('const copy ='))
 
+test('organization preview deep links fail closed to the permitted landing page', () => {
+  const window = {}
+  runInNewContext(read('./assets/organization-preview.js'), { window })
+  const { allowed } = window.OrganizationPreview
+  assert.equal(allowed('/node/members', 'multiOrgAdmin'), '/node/members')
+  assert.equal(allowed('/node/members', 'multiOrgMember'), '/node/resource-groups')
+  assert.equal(allowed('/node/resources', 'multiOrgMember'), '/node/resources')
+  assert.equal(allowed('/node/resources', 'otherOrgOnlyMember'), '/account/profile')
+  assert.equal(allowed('/account/usage', 'otherOrgOnlyMember'), '/account/usage')
+})
+
+test('a paid renewal preserves cumulative AI usage', () => {
+  const tokens = runInNewContext(`${model}
+    const account = newAccount();
+    const plan = { plan: 'plus', cycle: 'monthly' };
+    settle(account, createOrder(account, plan, 'purchase'), 'paid');
+    account.totalTokens = 24000;
+    account.today = account.subscription.end;
+    settle(account, createOrder(account, plan, 'renewal'), 'paid');
+    account.totalTokens;
+  `)
+  assert.equal(tokens, 24000)
+})
+
 test('both prototype entries parse as standalone scripts', () => {
   assert.doesNotThrow(() => new Script(checkout))
   assert.doesNotThrow(() => new Script(restore))
