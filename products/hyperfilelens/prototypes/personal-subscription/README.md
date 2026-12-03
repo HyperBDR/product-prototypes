@@ -2,7 +2,7 @@
 
 Open `index.html` to start at the full HyperFileLens homepage. Choose **Pricing** and select **Sign In to Get Started** to try the website-to-product flow. For repeat reviews, open `index.html#/overview` directly. The prototype uses native HTML, CSS, and JavaScript and does not require installation, a build, or a backend. Billing, payment, and resource usage are simulated; the page does not collect payment details.
 
-- **Billing Scenarios** demonstrates usage limits, checkout outcomes, scheduled plan changes, and renewal states. **Organization Membership** sets the member, administrator, or account-only scenario. Switch to **Other Organization** in the header and open **Configuration** to review its organization-scoped pages and personal account pages. Switching back preserves the Personal Edition subscription.
+- **Billing Scenarios** demonstrates usage limits, checkout outcomes, scheduled plan changes, and renewal states. **Organization Membership** sets the member, administrator, or account-only scenario. Switch to **Other Organization** in the header and open **Configuration** to review its organization-scoped pages and personal account pages. Switching back to **Personal** preserves the subscription.
 - The checked scenario identifies the starting state loaded for that account, not its current billing status. Use **Reload Scenario** to start over without switching scenarios.
 - Compare monthly and yearly pricing in the plan picker. Yearly is the default for free accounts; paid accounts start on their current billing cycle.
 - Public paid plans are Plus ($5.81 monthly or $63.91 yearly) and Pro ($24.99 monthly or $274.89 yearly). Yearly saves one month’s fees. Max is hidden from new sales; its existing renewal pricing is unchanged.

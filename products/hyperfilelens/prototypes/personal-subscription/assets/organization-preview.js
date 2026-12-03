@@ -9,10 +9,7 @@
         usage: ['Resource Usage', '资源用量'], notifications: ['Notifications', '通知'],
     };
     const glyphs = { organization: 'Building2', members: 'UserRound', groups: 'Users', roles: 'ShieldCheck', resources: 'Layers', quota: 'Gauge', profile: 'UserRound', usage: 'Gauge', notifications: 'Bell' };
-    const scenes = {
-        personalOnlyMember: ['Personal Edition Only', '仅加入个人版'], multiOrgMember: ['Personal Edition and Another Organization', '同时加入其他组织'],
-        otherOrgOnlyMember: ['No Personal Edition Membership', '未加入个人版'], multiOrgAdmin: ['Other Organization · Admin', '其他组织 · 管理员'],
-    };
+    const scenes = ['personalOnlyMember', 'multiOrgMember', 'otherOrgOnlyMember', 'multiOrgAdmin'];
     const store = 'hfl-personal-subscription-organization-context';
     function restore() {
         try {
@@ -60,12 +57,12 @@
     };
 
     function render(root, ctx) {
-        const { zh, scene, personal, path, view, icon, esc, on } = ctx;
+        const { zh, scene, personal, path, view, icon, esc, on, t } = ctx;
         const tr = (english, chinese) => zh ? chinese : english;
         const localized = value => zh ? words[value] || value : value;
         const name = key => labels[key][zh ? 1 : 0];
-        const other = tr('Other Organization', '其他组织');
-        const personalName = tr('Personal Edition', '个人版');
+        const other = t('otherOrganization');
+        const personalName = t('personal');
         const admin = scene === 'multiOrgAdmin';
         const key = Object.keys(paths).find(item => paths[item] === path);
         const glyph = key => {
@@ -87,7 +84,7 @@
         }
 
         const fieldset = root.querySelector('.scenario-profiles');
-        if (fieldset) fieldset.innerHTML = `<legend>${tr('Organization Membership', '组织成员身份')}</legend>${Object.entries(scenes).map(([id, text]) => `<button class="btn" type="button" aria-pressed="${scene === id}" ${handler('click', () => ctx.select(id))}>${esc(text[zh ? 1 : 0])}</button>`).join('')}`;
+        if (fieldset) fieldset.innerHTML = `<legend>${esc(t('demoMembership'))}</legend>${scenes.map(id => `<button class="btn" type="button" aria-pressed="${scene === id}" ${handler('click', () => ctx.select(id))}>${esc(t(id))}</button>`).join('')}`;
         if (!personal) {
             const nav = root.querySelector('.topnav');
             const controls = root.querySelectorAll('.notification-trigger, .account-menu button');
