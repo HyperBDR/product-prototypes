@@ -20,17 +20,36 @@ test('organization preview deep links fail closed to the permitted landing page'
   assert.equal(allowed('/account/usage', 'otherOrgOnlyMember'), '/account/usage')
 })
 
-test('a paid renewal preserves cumulative AI usage', () => {
-  const tokens = runInNewContext(`${model}
+test('a UTC month boundary refreshes yearly AI quota without renewing the plan', () => {
+  const result = runInNewContext(`${model}
     const account = newAccount();
-    const plan = { plan: 'plus', cycle: 'monthly' };
+    const plan = { plan: 'plus', cycle: 'yearly' };
     settle(account, createOrder(account, plan, 'purchase'), 'paid');
+    account.input = 18000;
+    account.output = 6000;
     account.totalTokens = 24000;
-    account.today = account.subscription.end;
-    settle(account, createOrder(account, plan, 'renewal'), 'paid');
-    account.totalTokens;
+    account.storage = 7;
+    advanceAccountDate(account, '2026-11-30');
+    const beforeReset = account.totalTokens;
+    advanceAccountDate(account, nextTokenResetDate(account.today));
+    const { today, input, output, totalTokens, storage, subscription, orders } = account;
+    JSON.stringify({ today, beforeReset, input, output, totalTokens, storage, end: subscription.end, orders: orders.length });
   `)
-  assert.equal(tokens, 24000)
+  assert.deepEqual(JSON.parse(result), {
+    today: '2026-12-01', beforeReset: 24000, input: 0, output: 0, totalTokens: 0, storage: 7, end: '2027-11-11', orders: 1,
+  })
+})
+
+test('same-month plan changes keep usage and monthly renewal uses the new month’s quota', () => {
+  const result = runInNewContext(`${model}
+    const account = newAccount();
+    account.totalTokens = 24000;
+    settle(account, createOrder(account, { plan: 'plus', cycle: 'monthly' }, 'purchase'), 'paid');
+    const afterPlanChange = account.totalTokens;
+    nextRenewal(account, 'paid');
+    JSON.stringify({ afterPlanChange, afterRenewal: account.totalTokens });
+  `)
+  assert.deepEqual(JSON.parse(result), { afterPlanChange: 24000, afterRenewal: 0 })
 })
 
 test('both prototype entries parse as standalone scripts', () => {
