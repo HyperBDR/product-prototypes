@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>HyperFileLens · 个人版套餐与定价分析</title>
-<meta name="description" content="HyperFileLens 个人版的首发价格、配额、竞品分析与备选分档方案。">
+<meta name="description" content="HyperFileLens 个人版的候选价格、配额、竞品参照与上线验证。">
 <style>
 :root{--ink:#14253d;--muted:#495c70;--paper:#f1f5fa;--white:#fff;--line:#dbe4ef;--accent:#085d90;--soft:#e9f6fd;--dark:#10263f;font-size:clamp(15px,.86vw,16.5px);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink);background:var(--paper);line-height:1.62;accent-color:var(--accent)}
 *{box-sizing:border-box}
@@ -76,47 +76,298 @@ footer{border-top:1px solid var(--line);padding:12px 0 24px;color:var(--muted);f
 .decision-point p{margin:0;font-size:.86rem;line-height:1.55}
 .decision-point p b{font-size:1.04rem;font-variant-numeric:tabular-nums}
 .decision-point.risk{border-left-color:#b36b12}.decision-point.gate{border-left-color:var(--pro)}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:19px 0 9px;align-items:stretch}
-.plan{--tone:var(--free);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--tone);border-radius:14px;padding:clamp(16px,1.8vw,24px);min-width:0;box-shadow:0 3px 12px #1724450a}
-.plan.plus{--tone:var(--plus);background:#f7f4ff;border-color:#c9bdf3;border-top-color:var(--tone)}
-.plan.pro{--tone:var(--pro);background:#f5fcfb}
-.plan-top{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between;padding-bottom:11px;border-bottom:1px solid var(--line)}
-.plan h3,.market-card h3{margin:0}.plan h3{font-size:1.25rem}
-.tag{padding:2px 7px;background:#e9edf6;color:#405273;border-radius:5px;font-size:.73rem;font-weight:670}.plus .tag{background:#e9e3ff;color:#43319e}.pro .tag{background:#dcefeb;color:#115f56}
-.plan .plan-price,.plan .plan-billing{min-width:0;margin:12px 0 15px;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;font-variant-numeric:tabular-nums}
-.plan .plan-price{font-size:clamp(1.2rem,1.8vw,1.55rem);font-weight:780;line-height:1.3;letter-spacing:-.035em;white-space:nowrap;color:var(--tone)}
-.plan-price::before,.plan-billing::before{display:block;margin-bottom:4px;color:var(--muted);font-size:.72rem;font-weight:650;letter-spacing:0}
-.plan-price::before{content:"年付"}
-.plan-price small{font-size:.78rem;color:var(--muted);letter-spacing:0;font-weight:520}
-.plan .plan-billing{color:var(--ink);font-size:clamp(.95rem,1.5vw,1.12rem);font-weight:730;line-height:1.5;white-space:nowrap}
-.plan-billing::before{content:"月付"}
-.plan.free .plan-price::before{content:"套餐价格"}
-.plan.free .plan-billing::before{content:"计费方式"}
-.plan-spec{grid-column:1/-1;margin:0}.plan-spec div{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid var(--line);font-size:.88rem;align-items:center}.plan-spec dt{display:flex;align-items:center;gap:7px;color:var(--muted)}.plan-spec svg{width:17px;height:17px;flex:none;color:var(--tone)}.plan-spec dd{margin:0;font-weight:750;white-space:nowrap}.plan-spec sup{margin-left:2px;color:var(--accent)}
+.report-billing-shop{--purple:#6d5ef6;--ink:#1d2129;color:var(--ink);margin:18px 0 12px}
+.report-billing-shop .billing-sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.billing-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid #e5e6ed;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 8px #0f172a05;
+}
+.billing-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+}
+.bundle-popular {
+  font-size: 10px;
+  color: #6553c7;
+  background: #eeeafe;
+  border-radius: 4px;
+  padding: 4px 6px;
+}
+.billing-cycle-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px;
+  background: #f4f3f8;
+  border: 1px solid #e5e3ec;
+  border-radius: 7px;
+  margin: 0 auto 22px;
+  gap: 4px;
+}
+.billing-cycle-picker>label {
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+.billing-cycle-picker input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.billing-cycle-picker label>span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 5px;
+  font-size: 13px;
+  line-height: 1.25;
+  cursor: pointer;
+  border: 1px solid transparent;
+  min-height: 34px;
+}
+.billing-cycle-picker input:checked+span {
+  background: #fff;
+  color: var(--purple);
+  border-color: #ded9fc;
+  box-shadow: 0 1px 4px #3029630a;
+}
+.billing-cycle-picker input:focus-visible+span {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+.billing-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.billing-shop-plan {
+  padding: 24px;
+  box-shadow: none;
+}
+.billing-shop-plan.is-recommended {
+  border-color: #a99df0;
+  box-shadow: 0 0 0 1px #a99df026;
+}
+.billing-shop-plan-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 30px;
+}
+.billing-shop-plan-heading h3 {
+  font-size: 21px;
+  line-height: 1.4;
+}
+.billing-shop-description {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #606875;
+  margin-top: 10px;
+}
+.billing-shop-price {
+  font-size: 29px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.billing-shop-price>span {
+  font-size: 12px;
+  font-weight: 400;
+  color: #606875;
+}
+.billing-shop-interval {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #606875;
+  margin-top: 3px;
+  height: 46px;
+  min-height: 46px;
+  overflow: hidden;
+}
+.billing-shop-interval p {
+  flex: 0 0 20px;
+  margin: 0;
+}
+.billing-shop-core {
+  list-style: none;
+  padding: 0;
+  margin: 19px 0;
+  display: grid;
+  gap: 10px;
+  min-height: 51px;
+}
+.billing-shop-core li {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #505968;
+}
+.billing-shop-core strong {
+  color: #303643;
+  font-weight: 600;
+}
+.billing-shop-plan>.btn {
+  width: 100%;
+  min-height: 40px;
+  cursor: pointer;
+}
+.billing-shop-plan>.btn:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 3px;
+}
+.billing-cycle-name {
+  white-space: nowrap;
+}
+.billing-cycle-picker .yearly-savings-badge {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #e6f5ed;
+  color: #13704d;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.billing-shop-price {
+  color: var(--ink);
+  font-weight: 700;
+}
+.plan-yearly-savings {
+  margin-top: 3px;
+  color: #13704d;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.billing-shop-core {
+  gap: 8px;
+  min-height: 0;
+  padding: 12px;
+  border: 1px solid #e9e9ef;
+  border-radius: 8px;
+  background: #f7f7fa;
+}
+.billing-shop-plan.is-recommended .billing-shop-core {
+  border-color: #e8e3fa;
+  background: #f7f5ff;
+}
+.billing-shop-core strong {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.report-billing-shop .billing-shop-plan-heading h3,.report-billing-shop .billing-shop-description,.report-billing-shop .billing-shop-price{margin-bottom:0}
+.report-billing-shop .billing-shop-plan-heading h3{margin-top:0}
+.report-section .report-billing-shop .billing-shop-core{padding:12px;margin:19px 0}
+.report-section .report-billing-shop .billing-shop-core li+li{margin-top:0}
+.report-billing-shop .billing-shop-plan>.btn{display:flex;align-items:center;justify-content:center;margin-top:auto;padding:4px 12px;border:1px solid #dfe1e8;border-radius:5px;background:#fff;color:var(--ink);font:inherit;font-size:13px;text-decoration:none}
+.report-billing-shop .billing-shop-plan>.btn.primary{background:var(--purple);border-color:var(--purple);color:#fff}
+.report-billing-shop .billing-shop-plan>.btn:hover{border-color:var(--purple);color:var(--purple)}
+.report-billing-shop .billing-shop-plan>.btn.primary:hover{background:#5b4bd9;color:#fff}
+.report-billing-shop .plan-quota-note{display:block;margin-top:3px;color:#606875;font-size:12px;overflow-wrap:anywhere}
+.quota-help{margin:18px 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fafbfe}
+.quota-help h3{margin:0 0 6px}.quota-help>p{margin:0;color:var(--muted);font-size:.87rem}
+.quota-details th[id]{scroll-margin-top:22px;scroll-margin-inline:8px}.quota-details th:target{background:var(--soft);color:var(--accent);box-shadow:inset 0 -3px var(--accent)}
+@media(max-width:630px){.decision .plan-comparison table{table-layout:fixed;width:100%;overflow-wrap:anywhere}}
+.decision .drilldown.quota-details ul{display:block;list-style:disc;padding:0 0 0 1.25rem}.decision .drilldown.quota-details li{padding:0;border:0;background:none}.decision .drilldown.quota-details li+li{padding-top:.4rem}
+@media(max-width:630px){.decision .quota-details table{display:table;min-width:520px}.decision .quota-details thead{display:table-header-group;position:static;width:auto;height:auto;clip-path:none}.decision .quota-details tbody{display:table-row-group}.decision .quota-details tr{display:table-row}.decision .quota-details td{display:table-cell;padding:9px 10px}.decision .quota-details td:not(:first-child)::before{display:none}}
+.market-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:12px 0}
+.market-card{min-width:0;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fafbfe;break-inside:avoid}
+.market-card h4{margin:0 0 8px;font-size:1rem}.market-card p{margin:0;font-size:.86rem}.market-card p+p{padding-top:8px;margin-top:8px;border-top:1px solid var(--line)}
+@media (max-width:1500px){.billing-shop-grid{gap:14px}.billing-shop-plan{padding:20px}.billing-shop-price{font-size:26px}}
+@media (max-width:1279px){.billing-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.billing-shop-price{font-size:28px}.billing-shop-plan>.btn{min-height:44px}}
+@media (max-width:650px){.billing-shop-grid{grid-template-columns:1fr;gap:16px}.billing-shop-plan{padding:22px}.billing-cycle-picker label>span{min-height:40px}}
+@media (max-width:480px){.billing-cycle-picker{grid-template-columns:1fr max-content}}
+@media print{.billing-shop-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.billing-shop-plan{break-inside:avoid}}
 .gateway-note{font-size:.83rem}.visual-title{margin:23px 0 10px}.visual-title h3{margin:0 0 3px}.visual-title p{font-size:.83rem;color:var(--muted);margin:0}.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .chart{margin:0;border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:#fafbff}.chart figcaption{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px}.chart-title{display:inline-flex;align-items:center;gap:6px;font-weight:750}.chart-title svg{color:var(--accent);width:16px;height:16px}.chart-unit{color:var(--muted);font-size:.75rem}.report-section .chart ul{list-style:none;padding:0;margin-top:10px}
 .bar-row{display:grid;grid-template-columns:2.6rem minmax(0,1fr) 5.2rem;align-items:center;gap:8px;font-size:.78rem}.bar-row strong{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.bar-track{display:block;height:8px;border-radius:5px;background:#e4e8f3}.bar-fill{display:block;width:var(--value);height:100%;border-radius:inherit;background:var(--free)}.plus .bar-fill{background:var(--plus)}.pro .bar-fill{background:var(--pro)}
 .drilldown{margin-top:14px;border:1px solid var(--line);border-radius:10px;background:#fafbfe;padding:0 12px 0}.drilldown summary{cursor:pointer;padding:10px 1px;min-height:42px;color:var(--accent);font-weight:700;font-size:.9rem}.drilldown[open]{padding-bottom:12px}.drilldown summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .decision .drilldown ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:10px 0 0}
 .decision .drilldown li{margin:0!important;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:.85rem;line-height:1.6}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0 18px}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0 18px}
 .step-card{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;padding:15px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#fff,#f7f9fd)}
 .step-no{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--soft);color:var(--accent);font-size:.75rem;font-weight:800;font-variant-numeric:tabular-nums}
-.step-card h3{margin:2px 0 6px;font-size:1rem}.step-card p{font-size:.83rem;line-height:1.55;margin:0 0 8px}.step-card .step-check{padding-top:8px;border-top:1px solid var(--line);color:var(--muted)}.step-check strong{color:var(--accent);margin-right:5px}
-.baseline-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0 18px}
-.baseline-card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fafbfe}.baseline-card header{display:flex;justify-content:space-between;align-items:center;padding-bottom:9px;border-bottom:1px solid var(--line)}.baseline-card h3{margin:0;font-size:1rem}.baseline-card header span{font-size:.72rem;color:var(--muted)}.baseline-card>strong{display:block;margin:10px 0;color:var(--dark);font-size:1.18rem;font-variant-numeric:tabular-nums}.baseline-card>strong small{font-size:.75rem;color:var(--muted);font-weight:550}.baseline-card dl{margin:0}.baseline-card dl div{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid #e7ebf3;font-size:.82rem}.baseline-card dt{color:var(--muted)}.baseline-card dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
-.delta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:15px 0}
-.delta-card{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:11px;background:#fafbfe}.delta-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--soft);color:var(--accent);font-size:.77rem;font-weight:800}.delta-card h3{font-size:.96rem;margin:1px 0 4px}.delta-card p{font-size:.83rem;line-height:1.55;margin:0;color:var(--muted)}.delta-card p strong,.delta-card p b{color:var(--ink)}
-.guardrails{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;list-style:none;padding:0!important;margin:14px 0 0!important}.guardrails li{margin:0!important;padding:10px 12px;border-left:3px solid #b9c8db;border-radius:0 8px 8px 0;background:#f7f9fc;font-size:.82rem;line-height:1.55}
-.scenario-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:15px}.scenario-card{padding:14px 15px;border:1px solid var(--line);border-radius:11px;background:#fafbfe}.scenario-card:last-child{grid-column:1/-1}.scenario-card header{display:flex;align-items:center;gap:8px;margin-bottom:7px}.scenario-mark{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:var(--soft);color:var(--accent);font-size:.75rem;font-weight:800}.scenario-card h3{font-size:.94rem;margin:0}.scenario-card p{margin:0 0 7px;font-size:.83rem;line-height:1.55}.scenario-card .accept{padding-top:7px;border-top:1px solid var(--line);margin-bottom:0;color:var(--muted)}.scenario-card .accept strong{color:var(--accent)}
+.step-card h4{margin:2px 0 6px;font-size:1rem}.step-card p{font-size:.83rem;line-height:1.55;margin:0 0 8px}.step-card .step-check{padding-top:8px;border-top:1px solid var(--line);color:var(--muted)}.step-check strong{color:var(--accent);margin-right:5px}
 .decision-note{margin:12px 0 0!important;padding:12px 14px;border-left:3px solid var(--accent);border-radius:0 9px 9px 0;background:var(--soft);font-size:.84rem;line-height:1.58}
-.step-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;list-style:none;padding:0!important;margin:12px 0 0!important;counter-reset:appendix-step}.step-list li{counter-increment:appendix-step;margin:0!important;padding:12px 13px;border:1px solid var(--line);border-radius:9px;background:#fafbfe;font-size:.83rem;line-height:1.55}.step-list li::before{content:"0" counter(appendix-step);display:inline-block;margin-right:8px;color:var(--accent);font-size:.74rem;font-weight:800}
-.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 15px}.feature-card{padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:#fafbfe}.feature-card:last-child{grid-column:1/-1}.feature-card header{display:flex;align-items:center;gap:8px;margin-bottom:6px}.feature-card h4{margin:0;font-size:.91rem;line-height:1.4}.feature-status{padding:2px 7px;border-radius:999px;background:var(--soft);color:var(--accent);font-size:.68rem;font-weight:750;white-space:nowrap}.feature-card p{margin:0;font-size:.8rem;line-height:1.55;color:var(--muted)}.feature-card p strong{color:var(--ink)}
-.steps+p,.steps+p+p{padding:12px 14px;border-left:3px solid var(--accent);border-radius:0 9px 9px 0;background:#f6f8fc;font-size:.84rem;line-height:1.58}
 @media(max-width:1000px){.layout{grid-template-columns:minmax(0,1fr)}.toc{position:static;max-height:none;overflow:visible}.toc ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:1fr}.step-card{grid-template-columns:36px minmax(0,1fr)}}
-@media(max-width:900px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.plan:last-child{grid-column:1/-1}}
-@media(max-width:650px){.hero{padding:27px 0 28px}.hero-inner{grid-template-columns:minmax(0,1fr)}.hero-art{display:none}.toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}.plans,.charts,.decision-summary,.decision .drilldown ul,.baseline-grid,.delta-grid,.guardrails,.scenario-grid,.step-list,.feature-grid{grid-template-columns:minmax(0,1fr)}.scenario-card:last-child{grid-column:auto}.plan:last-child{grid-column:auto}.plan .plan-price{font-size:1.45rem}.plan-spec div{font-size:.85rem}}
-@media print{.hero{background:none;color:var(--ink);padding:0 0 12px;border-bottom:1px solid var(--line)}.brand,.hero p,.meta li{color:var(--ink)}.hero-inner,.layout{display:block}.hero-art{display:none}.plans{grid-template-columns:repeat(3,minmax(0,1fr))}.charts{grid-template-columns:repeat(2,minmax(0,1fr))}.plan,.chart{break-inside:avoid}.bar-fill,.bar-track{print-color-adjust:exact}}
+@media(max-width:650px){.hero{padding:27px 0 28px}.hero-inner{grid-template-columns:minmax(0,1fr)}.hero-art{display:none}.toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}.charts,.decision-summary,.decision .drilldown ul{grid-template-columns:minmax(0,1fr)}}
+@media print{.hero{background:none;color:var(--ink);padding:0 0 12px;border-bottom:1px solid var(--line)}.brand,.hero p,.meta li{color:var(--ink)}.hero-inner,.layout{display:block}.hero-art{display:none}.charts{grid-template-columns:repeat(2,minmax(0,1fr))}.chart{break-inside:avoid}.bar-fill,.bar-track{print-color-adjust:exact}}
+@media screen {
+  :root{--paper:#fff;--line:#e0e3ec;--accent:#503a88;--soft:#f2eefb;--muted:#505969}
+  .hero{background:#f8f7fc;color:var(--ink);border-bottom:1px solid var(--line);padding:42px 0}
+  .hero-inner{grid-template-columns:minmax(0,1fr) minmax(180px,260px);gap:32px}
+  .brand,.brand svg{color:var(--accent)}
+  .hero h1{max-width:none;font-size:clamp(2rem,4.2vw,3.65rem);letter-spacing:-.04em}
+  .hero p{color:var(--muted);max-width:none;line-height:1.6}
+  .hero-art{max-height:152px}
+  .meta{gap:4px 12px;margin-top:16px}
+  .meta li{border:0;border-radius:0;padding:0;color:var(--muted);font-size:.8rem}
+  .meta li+li{border-inline-start:1px solid var(--line);padding-inline-start:12px}
+  .toc{padding:6px 10px 8px 0;border:0;border-inline-end:1px solid var(--line);border-radius:0}
+  .toc a{color:var(--muted);border-inline-start:3px solid transparent;border-radius:0 6px 6px 0}
+  .toc a[aria-current="location"]{border-inline-start-color:var(--accent);color:var(--accent);font-weight:700}
+  .report-section{border-color:transparent;border-radius:0;margin-bottom:0;padding-block:24px 34px}
+  .report-section+.report-section{border-top-color:var(--line);padding-block-start:34px}
+  .section-index{display:block;margin-bottom:5px;color:var(--accent);font-size:.8rem;font-weight:750;letter-spacing:.14em;font-variant-numeric:tabular-nums}
+  .report-section>h2{font-size:clamp(1.48rem,2.4vw,2.08rem);margin-bottom:14px;scroll-margin-top:24px}
+  .report-section>h3,.quota-help>h3{font-size:1.25rem;margin:30px 0 10px}
+  .report-section>p,.report-section>ul,.report-section>ol,.quota-help p,.drilldown>p,.drilldown>ul{font-size:16px;line-height:1.75}
+  .decision-summary{gap:0;background:#f6f3fb;border-block:1px solid #e8e1f4;margin:18px 0 22px}
+  .decision-point{border:0;border-radius:0;background:none;padding:13px 16px}
+  .decision-point+.decision-point{border-inline-start:1px solid #e8e1f4}
+  .decision-point strong{margin-bottom:4px}.decision-point svg{display:none}
+  .decision-point p{font-size:.93rem}
+  .quota-help{margin:28px 0 16px;padding:0;border:0;background:none}
+  .quota-help>p{margin:0 0 12px;color:var(--muted)}
+  .drilldown{margin-top:10px;padding:0 2px;border:0;border-block-start:1px solid var(--line);border-radius:0;background:none}
+  .drilldown summary{display:flex;align-items:center;gap:9px;min-height:44px;padding:10px 4px;font-size:15px;list-style:none}
+  .drilldown summary::-webkit-details-marker{display:none}
+  .drilldown summary::before{content:"";flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);margin-inline-end:4px}
+  .drilldown[open]>summary::before{transform:rotate(45deg)}
+  .drilldown summary:hover{background:var(--soft)}
+  .decision .drilldown>ul{display:block;list-style:disc;padding-inline-start:1.25rem}
+  .decision .drilldown>ul li{padding:3px 0;border:0;border-radius:0;background:none;font-size:inherit}
+  .market-grid{gap:12px;margin:14px 0 18px}
+  .market-card{padding:15px;border:0;border-block-start:2px solid #d9cee9;border-radius:0;background:#f8f7fb}
+  .market-card h4{font-size:16px}.market-card p{font-size:14px;line-height:1.6}
+  .market-card p+p{margin-top:8px;padding:0;border:0}
+  .market-card p+p strong{color:var(--accent)}
+  .table-wrap{border-radius:6px}
+  .report-section table{font-size:14px;font-variant-numeric:tabular-nums}
+  .report-section th,.report-section td{padding-block:11px}
+  .baseline-table td,.baseline-table th:not(:first-child){text-align:end;white-space:nowrap}
+  .validation-heading{display:flex;align-items:baseline;gap:10px}
+  .validation-heading span{font-size:.78rem;color:var(--accent);font-variant-numeric:tabular-nums}
+  .step-card{grid-template-columns:24px minmax(0,1fr);border:0;border-block-start:2px solid #d9cee9;border-radius:0;background:#f8f7fb}
+  .step-card p{font-size:14px;line-height:1.65}
+  .step-no{width:auto;height:auto;align-self:start;background:none}
+  .decision-note{padding:10px 14px;border-radius:0;background:#f6f3fb}
+}
+@media screen and (max-width:1000px){.toc{padding:0 0 12px;border-inline-end:0;border-bottom:1px solid var(--line)}.report-section{padding-block-start:18px}}
+@media screen and (max-width:650px){
+  .hero{padding:28px 0}.hero-inner{grid-template-columns:minmax(0,1fr)}
+  .meta li+li{padding-inline-start:0;border:0}
+  .report-section{padding-block-end:26px}.report-section+.report-section{padding-block-start:25px}
+  .decision-point+.decision-point{border-inline-start:0;border-block-start:1px solid #e8e1f4}
+  .market-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media print{.section-index{display:none}}
 </style>
 </head>
 <body id="top">
@@ -125,72 +376,77 @@ footer{border-top:1px solid var(--line);padding:12px 0 24px;color:var(--muted);f
 <div class="brand"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="6" stroke="currentColor" stroke-width="1.5"/><path d="M8 8v10m10-10v10M8 13h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>HYPERFILELENS · 产品策略报告</div>
 <h1>个人版套餐与定价分析</h1>
 <p>用可恢复的文件备份支撑价格，AI 作为附带权益。Plus 主推，Pro 先小范围验证。</p>
-<ul class="meta" aria-label="报告信息"><li><time datetime="2026-12-28">2026 年 12 月 28 日</time></li><li>v1.4</li><li>个人版 SaaS · 定价评审与测试</li><li>评审稿，非正式报价</li></ul>
-</div><svg class="hero-art" viewBox="0 0 400 212" fill="none" aria-hidden="true"><defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#8e9ece" opacity=".35"/></pattern><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#514db0"/><stop offset="1" stop-color="#262a57"/></linearGradient></defs><rect x="16" y="10" width="370" height="192" rx="26" fill="#182448"/><rect x="16" y="10" width="370" height="192" rx="26" fill="url(#dots)"/><path d="M46 150h61l32-49h91l34-47h94M57 168h89l54-58h94l34-26h36" stroke="#8d95ed" stroke-opacity=".45" stroke-dasharray="4 6"/><circle cx="108" cy="150" r="4" fill="#a7d7f8"/><circle cx="292" cy="110" r="4" fill="#a7d7f8"/><g transform="translate(134 27)"><rect x="5" y="111" width="137" height="44" rx="12" fill="#242f63" stroke="#8993d8"/><rect x="5" y="82" width="137" height="44" rx="12" fill="#363972" stroke="#a09eed"/><rect x="5" y="53" width="137" height="44" rx="12" fill="url(#glass)" stroke="#bab5ff"/><path d="M19 75h34m-34 29h34m-34 29h34" stroke="#c4c6fb" stroke-width="3" stroke-linecap="round"/><circle cx="124" cy="75" r="4" fill="#8bf2cf"/><circle cx="124" cy="104" r="4" fill="#8bf2cf"/><circle cx="124" cy="133" r="4" fill="#8bf2cf"/><path d="M73 3 101 14v18c0 19-12 31-28 38-16-7-28-19-28-38V14L73 3Z" fill="#4a3ca1" stroke="#d5ccff" stroke-width="2"/><path d="m61 35 8 8 16-18" stroke="#e4ddff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="72" cy="69" r="7" stroke="#91b9e8"/><path d="M333 150v16m-8-8h16" stroke="#9bafff" stroke-width="2" stroke-linecap="round"/></svg>
+<ul class="meta" aria-label="报告信息"><li><time datetime="2026-12-29">2026 年 12 月 29 日</time></li><li>v1.8</li><li>个人版 SaaS · 定价评审与测试</li><li>定价建议 · 非线上报价</li></ul>
+</div><svg class="hero-art" viewBox="0 0 280 164" fill="none" aria-hidden="true"><rect x="12" y="24" width="256" height="120" rx="20" fill="#eeebfa"/><g fill="none" stroke="#6d5aab" stroke-width="2" stroke-linejoin="round"><path d="M51 66h24l9 10h35v37H51z" fill="#faf9ff"/><path d="M121 94h26m-7-7 7 7-7 7"/><rect x="159" y="61" width="64" height="54" rx="8" fill="#faf9ff"/><path d="M170 75h41m-41 12h23m1 12 6 6 11-12"/></g><circle cx="237" cy="46" r="4" fill="#8e79d6"/><circle cx="38" cy="123" r="3" fill="#8e79d6"/></svg>
 </div></header>
 <div class="layout shell">
-<nav class="toc" aria-label="报告目录"><strong>报告目录</strong><ol><li><a href="#recommendation">结论与套餐</a></li><li><a href="#market">竞品参照</a></li><li><a href="#validation">上线门槛</a></li><li><a href="#baseline">当前基线</a></li><li><a href="#option-one">建议权益</a></li><li><a href="#recovery">恢复规则</a></li><li><a href="#option-two">备选方案</a></li><li><a href="#sources">来源与口径</a></li></ol></nav>
-<main id="main" tabindex="-1"><section class="report-section decision" aria-labelledby="recommendation"><h2 id="recommendation">结论先看：Plus 主推，Pro 先验证</h2><p>建议沿用现有备份与恢复能力，先验证价格和配额。<strong>存量订阅待核实</strong>；以下是待验证的方案，不是当前线上报价或已批准变更。</p>
-<div class="decision-summary" aria-label="定价决策摘要"><article class="decision-point"><strong><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>建议怎么卖</strong><p><b>Plus $5.99/月 · 100 GB</b><br>作为主推档；Free 保持免费试用。</p></article><article class="decision-point risk"><strong><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2.8 19h18.4L12 3Z"/><path d="M12 9v4m0 3h.01"/></svg>最大不确定性</strong><p><b>Pro $14.99/月 · 500 GB</b><br>购买意愿和实际成本都尚未验证。</p></article><article class="decision-point gate"><strong><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 20 6v5c0 5.1-3.4 8.2-8 10-4.6-1.8-8-4.9-8-10V6l8-3Z"/><path d="m8.5 12 2.3 2.3 4.8-5"/></svg>上线门槛</strong><p><b>先核对计费与配额</b><br>网关扩容验收通过后再展示新额度。</p></article></div>
-<div class="plans"><article class="plan free"><div class="plan-top"><h3>Free</h3><span class="tag">验证备份</span></div><p class="plan-price">免费</p><p class="plan-billing">不收订阅费</p><dl class="plan-spec"><div><dt><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>托管备份</dt><dd>1 GB</dd></div><div><dt><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2Z"/></svg>AI Token / 月</dt><dd>10 万</dd></div><div><dt><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9v9m0-9 8-4.5M12 12 4 7.5"/></svg>公共网关</dt><dd>100 MiB</dd></div></dl></article><article class="plan plus"><div class="plan-top"><h3>Plus</h3><span class="tag">主推套餐</span></div><p class="plan-price">$59.90<small> / 年</small></p><p class="plan-billing">也可 $5.99 / 月</p><dl class="plan-spec"><div><dt><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>托管备份</dt><dd>100 GB</dd></div><div><dt><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2Z"/></svg>AI Token / 月</dt><dd>100 万</dd></div><div><dt><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9v9m0-9 8-4.5M12 12 4 7.5"/></svg>公共网关</dt><dd>500 MiB<sup aria-label="扩容待验收">*</sup></dd></div></dl></article><article class="plan pro"><div class="plan-top"><h3>Pro</h3><span class="tag">小范围测试</span></div><p class="plan-price">$149.90<small> / 年</small></p><p class="plan-billing">也可 $14.99 / 月</p><dl class="plan-spec"><div><dt><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>托管备份</dt><dd>500 GB</dd></div><div><dt><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2Z"/></svg>AI Token / 月</dt><dd>300 万</dd></div><div><dt><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9v9m0-9 8-4.5M12 12 4 7.5"/></svg>公共网关</dt><dd>2 GiB<sup aria-label="扩容待验收">*</sup></dd></div></dl></article></div><p class="gateway-note">* Plus 和 Pro 的网关扩容待验收；如未通过，维持现有的 100 MiB。网关额度不等于备份空间。</p><div class="visual-title"><h3>四个维度，一眼看清档差</h3><p>各图从零起算，长度只在同一指标内比较。</p></div><div class="charts"><figure class="chart"><figcaption><span class="chart-title"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v12H3zM3 11h18m-14 4h4"/></svg>年付价格</span><span class="chart-unit">USD / 年</span></figcaption><ul><li class="bar-row free"><span>Free</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--value:0%"></span></span><strong>免费</strong></li><li class="bar-row plus"><span>Plus</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--value:39.95997331554369%"></span></span><strong>$59.90</strong></li><li class="bar-row pro"><span>Pro</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--value:100%"></span></span><strong>$149.90</strong></li></ul></figure><figure class="chart"><figcaption><span class="chart-title"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>托管备份空间</span><span class="chart-unit">GB</span></figcaption><ul><li class="bar-row free"><span>Free</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--value:0.2%"></span></span><strong>1 GB</strong></li><li class="bar-row plus"><span>Plus</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--value:20%"></span></span><strong>100 GB</strong></li><li class="bar-row pro"><span>Pro</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--value:100%"></span></span><strong>500 GB</strong></li></ul></figure><figure class="chart"><figcaption><span class="chart-title"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2Z"/></svg>每月 AI Token</span><span class="chart-unit">万 Token / 月</span></figcaption><ul><li class="bar-row free"><span>Free</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--value:3.3333333333333335%"></span></span><strong>10 万</strong></li><li class="bar-row plus"><span>Plus</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--value:33.33333333333333%"></span></span><strong>100 万</strong></li><li class="bar-row pro"><span>Pro</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--value:100%"></span></span><strong>300 万</strong></li></ul></figure><figure class="chart"><figcaption><span class="chart-title"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9v9m0-9 8-4.5M12 12 4 7.5"/></svg>公共网关容量</span><span class="chart-unit">扩容待验收</span></figcaption><ul><li class="bar-row free"><span>Free</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--value:4.8828125%"></span></span><strong>100 MiB</strong></li><li class="bar-row plus"><span>Plus</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--value:24.4140625%"></span></span><strong>500 MiB</strong></li><li class="bar-row pro"><span>Pro</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--value:100%"></span></span><strong>2 GiB</strong></li></ul></figure></div>
-<details class="drilldown"><summary>展开定价理由与上线条件</summary><ul>
-<li><strong>价格由备份价值支撑。</strong> Plus 按原价测试，托管空间从 50 GB 提到 100 GB；Pro 的目录基线是 $249.90/年、200 GB，定向测试报价是 $149.90/年、500 GB，不代表已降价。相较 Plus，Pro 年付约 <strong>2.5 倍</strong>、托管容量 <strong>5 倍</strong>；这些比例不是升级价值已成立的证据。两档年付均相当于付 10 个月的月费。</li>
-<li><strong>AI Token 从较低额度起步。</strong> 新购测试方案中，Plus 从当前 200 万调至 100 万，Pro 从 1,000 万调至 300 万；Free 保持 10 万，现有订阅暂不自动缩减权益。月付和年付都按月重置、不结转。用单文件问答、多文件分析和连续追问测量实际消耗；只有真实任务频繁用尽月额度时才考虑增加，不因下调 Token 再下调套餐价格。</li>
-<li><strong>公共网关验收后再承诺。</strong> 500 MiB／2 GiB 是分析数据的当前占用上限目标，不是备份空间、每月流量或单文件大小保证。用相同任务对照现有 100 MiB，确认扩容能让原本受限的分析跑通，且耗时和并发成本可接受。未通过就沿用并明确展示 <strong>100 MiB</strong>，不因此推迟备份套餐。</li>
-<li><strong>Plus 先测，Pro 只做定向验证。</strong> 记录用户是否愿以 $149.90/年真实付费，以及为什么选 HFL 而不是同类备份。还需验证结账后配额、写入与恢复，并按实际净收入核算常态用量和接近满额恢复的成本。任一项未通过，不发布新版 Pro，也不因此下架现行 Pro。</li>
-<li><strong>发布前统一口径。</strong> 核对官网、产品订阅页、后端实际配额和 Stripe 价格；仅修改报告或展示文案不会使新数值生效。<a class="ref" href="#source-1" aria-label="查阅来源 1">[1]</a><a class="ref" href="#source-8" aria-label="查阅来源 8">[8]</a></li>
-</ul></details></section>
-<section class="report-section " aria-labelledby="market"><h2 id="market">竞品参照：区分备份、网盘与存储成本</h2>
-<p><strong>先看同类备份，再看用户有哪些替代选择。</strong> 备份竞品用于比较自动备份与可恢复性的付费价值；国内网盘用于判断容量预期、替代行为和权益表达。国内数字是少数派文章所列渠道与账期的样本，不当作当前结账价。HFL 全部沿用美元定价，不把人民币报价换算成 HFL 价格。<a class="ref" href="#source-10" aria-label="查阅来源 10">[10]</a></p>
-<div class="table-wrap" role="region" aria-label="竞品对比与借鉴数据表" tabindex="0"><table>
-<thead><tr><th scope="col">竞品</th><th scope="col">公开价格、容量及权益</th><th scope="col">对 HyperFileLens 的启示</th></tr></thead>
-<tbody>
-<tr><td data-label="竞品"><strong>IDrive Mini / Personal</strong> <a class="ref" href="#source-4" aria-label="查阅来源 4">[4]</a></td><td data-label="公开价格、容量及权益">Mini <strong>100 GB / 500 GB</strong>，年付月均约 <strong>$0.25 / $0.83</strong>；Personal <strong>5 TB</strong> 年付首年 <strong>$83.92</strong>、续费 <strong>$119.88</strong>，另有 <strong>$11.99/月</strong>；<strong>10 TB</strong> 年付首年 <strong>$125.88</strong>、续费 <strong>$179.88</strong>。</td><td data-label="对 HyperFileLens 的启示">以续费总额为主比较；多设备不是独有卖点。</td></tr>
-<tr><td data-label="竞品"><strong>Backblaze Personal Backup</strong> <a class="ref" href="#source-5" aria-label="查阅来源 5">[5]</a></td><td data-label="公开价格、容量及权益"><strong>$9/月、$99/年或约 $189/两年，按台收费</strong>；Mac / Windows 自动备份，不限容量，含 1 年版本历史。</td><td data-label="对 HyperFileLens 的启示">区分单机不限量与账户共享配额，先讲自动备份和恢复路径。</td></tr>
-<tr><td data-label="竞品"><strong>Synology C2 Backup for Individuals</strong> <a class="ref" href="#source-6" aria-label="查阅来源 6">[6]</a></td><td data-label="公开价格、容量及权益">公开档位 <strong>500 GB / 1 TB / 2 TB</strong>；北美西雅图年付页面截图显示 <strong>$34.99/年起</strong>，未含 VAT。</td><td data-label="对 HyperFileLens 的启示">同一容量支持多台电脑，有文件恢复和整机恢复。HFL 应明确只承诺已验证的文件／目录恢复，不含操作系统。</td></tr>
-<tr><td data-label="竞品"><strong>百度网盘 SVIP</strong> <a class="ref" href="#source-3" aria-label="查阅来源 3">[3]</a><a class="ref" href="#source-10" aria-label="查阅来源 10">[10]</a></td><td data-label="公开价格、容量及权益">文章样本 <strong>5 TB／¥268 连续包年</strong>，作者首购 <strong>¥174</strong>；独立限时扩容截图：<strong>1 TB／1 年 ¥48、2 TB／1 年 ¥88</strong>。</td><td data-label="对 HyperFileLens 的启示">分开记录会员、首购、扩容及销售渠道，不把扩容促销当长期年费。</td></tr>
-<tr><td data-label="竞品"><strong>阿里云盘／夸克网盘</strong> <a class="ref" href="#source-10" aria-label="查阅来源 10">[10]</a></td><td data-label="公开价格、容量及权益">文章样本：阿里云盘超级会员 <strong>8 TB／¥168 连续包年</strong>（单次包年 <strong>¥198</strong>）；夸克 SVIP <strong>8 TB／¥198/年</strong>。</td><td data-label="对 HyperFileLens 的启示">参考用户对容量的预期；区分容量、下载与第三方访问，不按 ¥/TB 定 HFL 价格。</td></tr>
-<tr><td data-label="竞品"><strong>坚果云／123 云盘</strong> <a class="ref" href="#source-10" aria-label="查阅来源 10">[10]</a></td><td data-label="公开价格、容量及权益">文章样本：坚果云个人专业版 <strong>¥199.9/年、42 GB</strong>，高级专业版 <strong>¥399.9/年、96 GB</strong>，容量含年付赠送。123 云盘仓储套餐示例 <strong>50 TB／¥329.9/年</strong>，空间与自用下载流量分别说明。</td><td data-label="对 HyperFileLens 的启示">坚果云也有历史版本和误删恢复，不能把它们当 HFL 独有卖点；借鉴 123 云盘区分空间与下载的表达，购买前讲清恢复传输规则。</td></tr>
-<tr><td data-label="竞品"><strong>Google AI Plus / Pro（美国）</strong> <a class="ref" href="#source-7" aria-label="查阅来源 7">[7]</a></td><td data-label="公开价格、容量及权益">截图：AI Plus <strong>$4.99/月、400 GB</strong>，AI Pro <strong>$19.99/月、5 TB</strong>；Pro 另列 <strong>$199.99/年</strong>。</td><td data-label="对 HyperFileLens 的启示">通用「AI＋存储」有低价对照，且不是主机备份配额；HFL 应解释能对选定备份快照做什么。</td></tr>
-</tbody>
-</table></div>
-<p class="decision-note"><strong>成本参照不混入零售套餐。</strong> Backblaze B2 截图标价 <strong>$6.95/TB/月</strong>，是对象存储费率，不是 Personal Backup 套餐，也不是 HFL 的实际成本。成本评估以 HFL 的实际仓库占用及恢复账单为准。<a class="ref" href="#source-9" aria-label="查阅来源 9">[9]</a></p>
-<p><strong>定价结论：</strong> Plus 的美元价格保留为测试起点。Pro 的 $149.90/年高于上述 IDrive 5 TB 续费和 Backblaze 单机年费，仅有 500 GB 和更多 Token 不足以证明值得升级。优先验证用户是否愿为<strong>指定目录按计划备份、按历史快照恢复目录、源设备离线时恢复到另一台设备</strong>付费，不把这些能力宣称为独有。<a class="ref" href="#source-2" aria-label="查阅来源 2">[2]</a><a class="ref" href="#source-4" aria-label="查阅来源 4 至 6">[4–6]</a></p>
-</section>
-<section class="report-section " aria-labelledby="validation"><h2 id="validation">上线门槛与商业验证</h2>
-<h3 id="subscriber-transition">存量订阅与切换规则（拟议）</h3>
-<ul>
-<li><strong>存量待核实。</strong> 上线前核对生产计费记录与 Stripe，确认是否有受影响的 Plus／Pro 订阅及其当前权益；未核实不按零存量处理。</li>
-<li><strong>先适用于新购。</strong> 获准上线后，新价格、备份容量和 AI Token 先用于新购；现有订阅暂不自动改价或缩减权益。存量续费、升降档是否切换以及何时生效，须在上线前明确。</li>
-<li><strong>超额保护。</strong> 后续如因确认的切换规则导致仓库超额，只拦截新增备份并明确提示超额原因及处理方式；已有快照按现有恢复规则处理，不因配额变化删除数据。</li>
-<li><strong>生产放行条件。</strong> 存量核实、切换规则确认、新购与现有订阅验收均完成后，才切换生产价格或配额。此前可继续定价评审和测试环境验证；#1766 保持开放，直至实施和验收完成。</li>
+<nav class="toc" aria-label="报告目录"><strong>报告目录</strong><ol><li><a href="#recommendation">结论与套餐</a></li><li><a href="#market">竞品参照</a></li><li><a href="#validation">上线门槛</a></li><li><a href="#baseline">当前基线</a></li><li><a href="#sources">来源与口径</a></li></ol></nav>
+<main id="main" tabindex="-1"><section class="report-section decision" aria-labelledby="recommendation"><span class="section-index" aria-hidden="true">01</span><h2 id="recommendation">结论先看：Plus 主推，Pro 先验证</h2><p>建议沿用现有备份与恢复能力，先验证价格和配额。<strong>存量订阅待核实</strong>；以下是待验证的方案，不是当前线上报价或已批准变更。</p>
+<div class="decision-summary" aria-label="定价决策摘要"><article class="decision-point"><strong><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>建议怎么卖</strong><p><b>Plus $5.99/月 · 100 GB</b><br>作为主推档；Free 保持免费试用。</p></article><article class="decision-point risk"><strong><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2.8 19h18.4L12 3Z"/><path d="M12 9v4m0 3h.01"/></svg>最大不确定性</strong><p><b>Pro $14.99/月 · 500 GB</b><br>购买意愿和实际成本都尚未验证。</p></article><article class="decision-point gate"><strong><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 20 6v5c0 5.1-3.4 8.2-8 10-4.6-1.8-8-4.9-8-10V6l8-3Z"/><path d="m8.5 12 2.3 2.3 4.8-5"/></svg>上线门槛</strong><p><b>先核对计费与配额</b><br>确认存量切换规则并完成验收。</p></article></div>
+<p>三档拟沿用相同的基础备份与恢复能力。</p>
+<div class="report-billing-shop">
+<fieldset class="billing-cycle-picker"><legend class="billing-sr">计费周期</legend><label><input type="radio" name="report-plan-cycle" value="monthly"><span><span class="billing-cycle-name">月付</span></span></label><label><input type="radio" name="report-plan-cycle" value="yearly" checked><span><span class="billing-cycle-name">年付</span><small class="yearly-savings-badge">省 2 个月费用</small></span></label></fieldset>
+<div class="billing-shop-grid">
+<article class="billing-card billing-shop-plan is-free">
+<div class="billing-shop-plan-heading"><h3>Free</h3></div>
+<p class="billing-shop-description">体验基础备份和历史恢复。</p>
+<div><div class="billing-shop-price">$0</div><div class="billing-shop-interval"><p>无需支付方式</p></div></div>
+<ul class="billing-shop-core">
+<li>定时备份指定文件夹</li>
+<li>从历史备份恢复单个文件或整个文件夹</li>
+<li>原设备离线时，将已备份的文件恢复到另一台已配置的在线设备</li>
+<li><strong>1 GB</strong> 托管备份空间<span class="plan-quota-note">适合备份少量重要文档，体验历史版本恢复。</span></li>
+<li>每月 <strong>100</strong> AI 积分<span class="plan-quota-note">示例：约 50 次简短问答，或约 10 次多文档分析。</span></li>
 </ul>
-<div class="steps" aria-label="上线验证步骤">
-<article class="step-card"><span class="step-no">01</span><div><h3>先验收基础备份</h3><p>统一官网、产品页和计费目录；免费试用以「成功恢复第一个文件」收尾。</p><p class="step-check"><strong>通过条件</strong>恢复场景通过，订单价格与生效配额一致。</p></div></article>
-<article class="step-card"><span class="step-no">02</span><div><h3>验证 Plus</h3><p>向测试参与者验证 100 GB 和现有备份／恢复流程的购买理由，可先展示不含 AI 的套餐卡。</p><p class="step-check"><strong>通过条件</strong>核实首次恢复、定时备份、30 天后的实际仓库占用及付费转化。转化低时，先区分容量不够、恢复价值没讲清还是年费太高。只有满足生产放行条件，才可小流量推出新版 Plus。</p></div></article>
-<article class="step-card"><span class="step-no">03</span><div><h3>定向测试 Pro</h3><p>面向 100 GB 确实不够用的用户测试 <strong>500 GB／$149.90/年</strong> 的真实付费意愿，记录为何选择 HFL 而不是同类备份。</p><p class="step-check"><strong>通过条件</strong>购买意愿、结账后配额、写入恢复及高用量和集中恢复成本均通过；否则不发布新版 Pro，不因此下架现行 Pro，也不提前上附录增强方案。</p></div></article>
+<a class="btn" href="#plan-details-free">查看试用权益</a>
+</article>
+<article class="billing-card billing-shop-plan is-recommended">
+<div class="billing-shop-plan-heading"><h3>Plus</h3><span class="bundle-popular">推荐</span></div>
+<p class="billing-shop-description">持续保护日常工作目录。</p>
+<div aria-live="polite">
+<div data-plan-cycle="yearly"><div class="billing-shop-price">$4.99<span> / 月（折合）</span></div><div class="billing-shop-interval"><p>每年收取 $59.90</p><p class="plan-yearly-savings">比按月支付省 $11.98</p></div></div>
+<div data-plan-cycle="monthly" hidden><div class="billing-shop-price">$5.99<span> / 月</span></div><div class="billing-shop-interval"><p>每月收取 $5.99</p></div></div>
 </div>
-<p><strong>成本与数据口径。</strong> 按档统计真实占用、对象请求、恢复出流、网关准备和模型成本、支付及支持成本；看中位数和高用量用户，并单独模拟 100 GB／500 GB 仓库的集中恢复。用<strong>扣税和支付手续费后的净收入</strong>算贡献，不把首年优惠、低 AI 消耗或尚不存在的用户基线当作盈利证据。首轮需了解的三个问题是：用户是否第一次就能成功恢复；哪项非 AI 权益让用户愿意付费；某档位在正常使用与灾后集中恢复时是否仍能承受成本。报价无法覆盖预计成本则先调整容量或价格，不用隐藏恢复限制补利润。</p>
-<p><strong>本轮建议：</strong> Free 保持 1 GB；Plus 以原美元价格测试 100 GB；Pro 的 500 GB／$149.90 年付仅定向测试。AI 降至 Plus 100 万、Pro 300 万 Token/月，作为附带权益；网关扩容未验收就沿用 100 MiB，不阻塞备份方案。未来落地需同步官网目录、正式计费后端配额和 Stripe 价格；只改报告、页面文案或后台草稿不会让新数字生效。<a class="ref" href="#source-1" aria-label="查阅来源 1">[1]</a><a class="ref" href="#source-8" aria-label="查阅来源 8">[8]</a></p>
-</section>
-<section class="report-section " aria-labelledby="baseline"><h2 id="baseline">当前基线：现行目录与建议值分开看</h2><p>以下是官网展示与仓库正式计费目录，不代表已登录核验生产结账或付款后配额。<a class="ref" href="#source-1" aria-label="查阅来源 1">[1]</a></p>
-<div class="baseline-grid" aria-label="当前套餐基线"><article class="baseline-card"><header><h3>Free</h3><span>当前目录</span></header><strong>免费</strong><dl><div><dt>年付</dt><dd>免费</dd></div><div><dt>托管空间</dt><dd>1 GB</dd></div><div><dt>AI Token / 月</dt><dd>10 万</dd></div><div><dt>公共网关</dt><dd>100 MiB</dd></div></dl></article><article class="baseline-card"><header><h3>Plus</h3><span>当前目录</span></header><strong>$5.99 <small>/ 月</small></strong><dl><div><dt>年付</dt><dd>$59.90</dd></div><div><dt>托管空间</dt><dd>50 GB</dd></div><div><dt>AI Token / 月</dt><dd>200 万</dd></div><div><dt>公共网关</dt><dd>100 MiB</dd></div></dl></article><article class="baseline-card"><header><h3>Pro</h3><span>当前目录</span></header><strong>$24.99 <small>/ 月</small></strong><dl><div><dt>年付</dt><dd>$249.90</dd></div><div><dt>托管空间</dt><dd>200 GB</dd></div><div><dt>AI Token / 月</dt><dd>1,000 万</dd></div><div><dt>公共网关</dt><dd>100 MiB</dd></div></dl></article></div>
-<p><strong>Free 足够试用，Plus 适合少量重要文件，Pro 对低 AI 用户缺少升级理由。</strong> 现有 Pro 比 Plus 贵 <strong>$190/年</strong>，托管空间多 150 GB，Token 是 5 倍，但公共网关没变，套餐卡也没有说明 Pro 能多保护什么、保留多久或节省多少恢复操作。问题不是单纯「容量偏小」，而是<strong>价格上涨没有对应到用户能感知的备份结果</strong>。</p>
-<p>已有产品文档覆盖定时备份、快照保留、历史文件和目录恢复、预设恢复计划，以及源主机离线时向另一台装有 Agent 的主机恢复文件；Insights 可分析用户选定的备份快照。<strong>这些是已有产品能力，不等于每个个人档都已验证可用。</strong> 不应把文件恢复宣传成整机镜像或裸机恢复。<a class="ref" href="#source-2" aria-label="查阅来源 2">[2]</a></p>
-</section>
-<section class="report-section " aria-labelledby="option-one"><h2 id="option-one">推荐权益：改数字，不改基础能力</h2><div class="delta-grid" aria-label="本次调整重点">
-<article class="delta-card"><span class="delta-icon" aria-hidden="true">$</span><div><h3>价格与仓储</h3><p><strong>Plus</strong> 维持 $5.99/月，托管空间 50 → <b>100 GB</b>。<strong>Pro</strong> $24.99 → <b>$14.99/月</b>，空间 200 → <b>500 GB</b>。</p></div></article>
-<article class="delta-card"><span class="delta-icon" aria-hidden="true">AI</span><div><h3>AI 配额下调</h3><p>Free 保持 <b>10 万</b>；Plus <b>200 万 → 100 万</b>；Pro <b>1,000 万 → 300 万 Token/月</b>。</p></div></article>
-<article class="delta-card"><span class="delta-icon" aria-hidden="true">↗</span><div><h3>网关待验收</h3><p>Free <b>100 MiB</b> 不变；Plus 500 MiB、Pro 2 GiB 通过扩容测试后才对外承诺。</p></div></article>
-<article class="delta-card"><span class="delta-icon" aria-hidden="true">＝</span><div><h3>恢复权益一致</h3><p>三档沿用现有备份、快照与文件恢复能力；不增加设备数、历史天数或 AI 恢复门槛。</p></div></article>
+<ul class="billing-shop-core">
+<li>定时备份指定文件夹</li>
+<li>从历史备份恢复单个文件或整个文件夹</li>
+<li>原设备离线时，将已备份的文件恢复到另一台已配置的在线设备</li>
+<li><strong>100 GB</strong> 托管备份空间<span class="plan-quota-note">适合备份日常工作资料，并为历史版本预留空间。</span></li>
+<li>每月 <strong>1,000</strong> AI 积分<span class="plan-quota-note">示例：约 500 次简短问答，或约 100 次多文档分析。</span></li>
+</ul>
+<a class="btn primary" href="#plan-details-plus">查看 Plus 方案</a>
+</article>
+<article class="billing-card billing-shop-plan">
+<div class="billing-shop-plan-heading"><h3>Pro</h3></div>
+<p class="billing-shop-description">适合备份大型项目，或集中保护同一账户下多台设备的重要目录。</p>
+<div aria-live="polite">
+<div data-plan-cycle="yearly"><div class="billing-shop-price">$12.49<span> / 月（折合）</span></div><div class="billing-shop-interval"><p>每年收取 $149.90</p><p class="plan-yearly-savings">比按月支付省 $29.98</p></div></div>
+<div data-plan-cycle="monthly" hidden><div class="billing-shop-price">$14.99<span> / 月</span></div><div class="billing-shop-interval"><p>每月收取 $14.99</p></div></div>
 </div>
-<details class="drilldown"><summary>展开完整套餐权益矩阵</summary><div class="table-wrap" role="region" aria-label="推荐套餐与权益数据表" tabindex="0"><table>
+<ul class="billing-shop-core">
+<li>定时备份指定文件夹</li>
+<li>从历史备份恢复单个文件或整个文件夹</li>
+<li>原设备离线时，将已备份的文件恢复到另一台已配置的在线设备</li>
+<li><strong>500 GB</strong> 托管备份空间<span class="plan-quota-note">适合备份较大的项目资料，并为历史版本预留空间。</span></li>
+<li>每月 <strong>3,000</strong> AI 积分<span class="plan-quota-note">示例：约 1,500 次简短问答，或约 300 次多文档分析。</span></li>
+</ul>
+<a class="btn" href="#plan-details-pro">查看 Pro 方案</a>
+</article>
+</div>
+</div>
+<div class="quota-help">
+<h3 id="quota-examples">套餐权益详情</h3>
+<p><strong>新购方案变化：</strong>Plus、Pro 的候选方案增加托管备份空间，但月度 AI 额度低于现行目录；存量订阅不自动缩减权益。<a href="#ai-quota-baseline">查看新旧 AI 额度对照</a>。</p>
+<p><strong>购买前须知：</strong>AI 积分（包括年付套餐）按月刷新，未用不结转；可用于分析的资料另有空间限制。跨设备恢复仅限已备份且仍保留的文件，不含整机或操作系统恢复。</p>
+<details class="drilldown quota-details plan-comparison"><summary>对比三档权益</summary>
+<p>下表是候选套餐的权益清单。标为「包含」的能力有现有产品文档依据，拟由三档共同提供，仍须在个人版逐档验收。<a class="ref" href="#source-2" aria-label="查阅来源 2">[2]</a></p>
+<div class="table-wrap" role="region" aria-label="推荐套餐与权益数据表" tabindex="0"><table>
 <thead>
 <tr>
 <th scope="col">用户可见权益</th>
-<th scope="col">Free · 验证备份</th>
-<th scope="col">Plus · 日常保护（主推）</th>
-<th scope="col">Pro · 大容量保护（验收后开放）</th>
+<th scope="col" id="plan-details-free" tabindex="-1">Free · 验证备份</th>
+<th scope="col" id="plan-details-plus" tabindex="-1">Plus · 日常保护（主推）</th>
+<th scope="col" id="plan-details-pro" tabindex="-1">Pro · 大容量保护（验收后开放）</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -202,8 +458,8 @@ footer{border-top:1px solid var(--line);padding:12px 0 24px;color:var(--muted);f
 <tr>
 <td data-label="用户可见权益">托管备份仓库配额</td>
 <td data-label="Free · 验证备份"><strong>1 GB</strong></td>
-<td data-label="Plus · 日常保护（主推）"><strong>100 GB</strong>，按账户共享</td>
-<td data-label="Pro · 大容量保护（验收后开放）"><strong>500 GB</strong>，按账户共享</td>
+<td data-label="Plus · 日常保护（主推）"><strong>100 GB</strong>，同一账户下的设备合计可用</td>
+<td data-label="Pro · 大容量保护（验收后开放）"><strong>500 GB</strong>，同一账户下的设备合计可用</td>
 </tr>
 <tr>
 <td data-label="用户可见权益">典型使用范围</td>
@@ -212,152 +468,169 @@ footer{border-top:1px solid var(--line);padding:12px 0 24px;color:var(--muted);f
 <td data-label="Pro · 大容量保护（验收后开放）">容量较大的项目资料或多组重要目录</td>
 </tr>
 <tr>
-<td data-label="用户可见权益">定时、保留与状态</td>
-<td data-label="Free · 验证备份">使用现有调度、快照保留策略、快照和任务状态</td>
-<td data-label="Plus · 日常保护（主推）">同 Free</td>
-<td data-label="Pro · 大容量保护（验收后开放）">同 Free</td>
+<th scope="row">定时备份指定文件夹</th>
+<td data-label="Free · 验证备份">包含</td>
+<td data-label="Plus · 日常保护（主推）">包含</td>
+<td data-label="Pro · 大容量保护（验收后开放）">包含</td>
 </tr>
 <tr>
-<td data-label="用户可见权益">文件恢复</td>
-<td data-label="Free · 验证备份">从已有快照恢复文件或目录；可恢复到满足条件的替换设备</td>
-<td data-label="Plus · 日常保护（主推）">同 Free</td>
-<td data-label="Pro · 大容量保护（验收后开放）">同 Free</td>
+<th scope="row">按备份策略保留历史快照</th>
+<td data-label="Free · 验证备份">包含</td>
+<td data-label="Plus · 日常保护（主推）">包含</td>
+<td data-label="Pro · 大容量保护（验收后开放）">包含</td>
 </tr>
 <tr>
-<td data-label="用户可见权益">附带 AI</td>
-<td data-label="Free · 验证备份"><strong>10 万 Token/月</strong></td>
-<td data-label="Plus · 日常保护（主推）"><strong>100 万 Token/月</strong></td>
-<td data-label="Pro · 大容量保护（验收后开放）"><strong>300 万 Token/月</strong></td>
+<th scope="row">查看已有快照与任务状态</th>
+<td data-label="Free · 验证备份">包含</td>
+<td data-label="Plus · 日常保护（主推）">包含</td>
+<td data-label="Pro · 大容量保护（验收后开放）">包含</td>
 </tr>
 <tr>
-<td data-label="用户可见权益">公共网关</td>
-<td data-label="Free · 验证备份"><strong>100 MiB</strong></td>
-<td data-label="Plus · 日常保护（主推）"><strong>500 MiB（待验收）</strong></td>
-<td data-label="Pro · 大容量保护（验收后开放）"><strong>2 GiB（待验收）</strong></td>
+<th scope="row">从历史快照恢复单个文件或整个文件夹</th>
+<td data-label="Free · 验证备份">包含</td>
+<td data-label="Plus · 日常保护（主推）">包含</td>
+<td data-label="Pro · 大容量保护（验收后开放）">包含</td>
+</tr>
+<tr>
+<th scope="row">原设备离线时，将已备份的文件恢复到符合条件的另一台设备</th>
+<td data-label="Free · 验证备份">包含</td>
+<td data-label="Plus · 日常保护（主推）">包含</td>
+<td data-label="Pro · 大容量保护（验收后开放）">包含</td>
+</tr>
+<tr>
+<th scope="row">用 AI 对选定备份资料提问或汇总多份文档</th>
+<td data-label="Free · 验证备份">包含</td>
+<td data-label="Plus · 日常保护（主推）">包含</td>
+<td data-label="Pro · 大容量保护（验收后开放）">包含</td>
+</tr>
+<tr>
+<td data-label="用户可见权益">月度 AI 积分</td>
+<td data-label="Free · 验证备份"><strong>100</strong></td>
+<td data-label="Plus · 日常保护（主推）"><strong>1,000</strong></td>
+<td data-label="Pro · 大容量保护（验收后开放）"><strong>3,000</strong></td>
 </tr>
 </tbody></table></div></details>
-<ul class="guardrails">
-<li><strong>不按档承诺设备数或历史天数。</strong> 保留期沿用现有策略，不自动绑定 7／30／90 天；不新增设备上限，也不把接入更多设备写成 Pro 专属权限。</li>
-<li><strong>容量是托管备份仓库使用上限，不是源文件大小或网盘空间。</strong> 对外 GB 表述与实际计量单位一致。同一份源文件保留更多历史可能需要更多仓库空间。</li>
-<li><strong>不新增提醒或演练权益。</strong> 通知沿用现有规则与配置；不把长期未成功、满额主动通知、多设备健康总览和独立文件校验写入套餐承诺。已有恢复计划可指定独立目录并查看任务结果；任务成功不等于逐文件校验，不将其包装成 Pro 专属演练。</li>
-<li><strong>AI 不参与备份或恢复授权。</strong> Token 每月重置、不结转；公共网关是分析侧资源，应单独解释，不算进备份 GB。首版不设 AI 加购；若用户常先撞上网关、Token 却大量剩余，优先改网关或数据准备体验，而非再发 Token。<a class="ref" href="#source-1" aria-label="查阅来源 1">[1]</a><a class="ref" href="#source-2" aria-label="查阅来源 2">[2]</a></li>
+<details class="drilldown quota-details"><summary>查看使用条件与额度示例</summary>
+<p><strong>跨设备恢复条件：</strong>目标设备须安装 Agent、注册到同一控制台并保持在线，还须添加为备份源并保存备份配置，才会出现在恢复目标列表中；不需要先运行备份。只能恢复已备份且仍保留的文件，不含整机或操作系统恢复。<a class="ref" href="#source-2" aria-label="查阅来源 2">[2]</a></p>
+<p><strong>AI 积分用完不影响备份或恢复。</strong> 备份空间按仓库实占计量；对选定备份资料提问和汇总多份文档，共用同一份月度 AI 积分。可用于 AI 分析的资料另有空间限制，详见下方说明。</p>
+<p><strong>支持平台：</strong>现有社区版 Agent 文档列出 Windows、macOS 和 Linux；个人版上线前须核对实际支持的系统与架构。<strong>历史保留：</strong>按备份策略保留，历史版本占用备份空间，不按套餐承诺固定天数。</p>
+<p><strong>积分每月固定发放，消耗按任务实际用量。</strong> 候选换算为 <strong>1 积分 = 1,000 Token</strong>，各档与现行 Token 额度的差异见<a href="#ai-quota-baseline">新旧 AI 额度对照</a>。下表仅为估算，不是实测或服务承诺。</p>
+<div class="table-wrap" role="region" aria-label="三档额度用量算例" tabindex="0"><table>
+<thead><tr><th scope="col">候选套餐</th><th scope="col">备份仓库剩余算例</th><th scope="col">月度积分与任务算例</th></tr></thead>
+<tbody>
+<tr><th scope="row"><strong>Free</strong></th><td>300 MB 重要文档 + 100 MB 历史版本，还剩 600 MB。</td><td><strong>100 积分</strong>：约 50 次简短问答，或约 10 次多文档分析。</td></tr>
+<tr><th scope="row"><strong>Plus</strong></th><td>60 GB 日常工作资料 + 15 GB 历史版本，还剩 25 GB。</td><td><strong>1,000 积分</strong>：约 500 次简短问答，或约 100 次多文档分析。</td></tr>
+<tr><th scope="row"><strong>Pro</strong></th><td>300 GB 项目资料（可来自多台设备）+ 80 GB 历史版本，还剩 120 GB。</td><td><strong>3,000 积分</strong>：约 1,500 次简短问答，或约 300 次多文档分析。</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>多台设备共用一份备份空间。</strong> 以 Plus 候选方案为例，同一账户下两台电脑的备份分别占用 40 GB 和 35 GB，合计占用 75 GB，还剩 25 GB；不是每台电脑各有 100 GB，也不与其他账户共用。</li>
+<li><strong>备份看实占。</strong> 示例中的已用空间包含保留的历史版本；托管备份空间是仓库使用上限，不是源文件大小或网盘空间。仓库超额只限制新增备份，不因配额变化删除已有备份。</li>
+<li><strong>不同 AI 任务共用同一份积分。</strong> 以 Plus 每月 1,000 积分为例，假设简短问答每次用 2 积分、多文档分析每次用 10 积分，250 次简短问答和 50 次多文档分析各用 500 积分，合计 1,000 积分。实际消耗随资料篇幅、回答长度和追问而变。</li>
+<li><strong>刷新与计量。</strong> 月付和年付都按月刷新，未用积分不结转。积分按实际累计 Token 用量折算。</li>
+<li><strong>分析资料空间。</strong> 首版三档均为 100 MiB，不在套餐卡单列。它是准备 AI 分析资料的当前占用上限，不是每月流量、单文件上限或备份空间。购买前在权益详情说明限制。积分有余额也不能绕过此限制；普通备份和恢复不受影响。</li>
+</ul>
+</details>
+</div>
+<details class="drilldown"><summary>为什么这样定价</summary><ul>
+<li><strong>Plus 原价扩容。</strong> 保留 $5.99/月或 $59.90/年，把托管备份空间从 50 GB 提到 100 GB，验证更大的备份空间能否提升日常使用价值。</li>
+<li><strong>Pro 降价并扩容，先定向测试。</strong> 候选方案从现行目录的 $249.90/年、200 GB 调为 $149.90/年、500 GB。相较 Plus，候选 Pro 的年费约为 2.5 倍，备份空间为 5 倍；用于验证高容量用户是否愿意升级，不代表已降价。</li>
+</ul><p>测试与发布要求见<a href="#validation">上线门槛与商业验证</a>。</p></details></section>
+<section class="report-section " aria-labelledby="market"><span class="section-index" aria-hidden="true">02</span><h2 id="market">竞品参照：区分备份、网盘与存储成本</h2>
+<p><strong>先看同类备份，再看用户有哪些替代选择。</strong> 备份竞品用于比较自动备份与可恢复性的付费价值；国内网盘用于判断容量预期、替代行为和权益表达。国内数字是少数派文章所列渠道与账期的样本，不当作当前结账价。HFL 全部沿用美元定价，不把人民币报价换算成 HFL 价格。<a class="ref" href="#source-10" aria-label="查阅来源 10">[10]</a></p>
+<h3>同类备份</h3>
+<div class="market-grid">
+<article class="market-card"><h4>IDrive Mini / Personal <a class="ref" href="#source-4" aria-label="查阅来源 4">[4]</a></h4><p>Mini 提供 100 GB / 500 GB；Personal 要区分首年与续费。</p><p><strong>HFL 借鉴：</strong>按常规年费比价，首年促销单列。</p></article>
+<article class="market-card"><h4>Backblaze Personal Backup <a class="ref" href="#source-5" aria-label="查阅来源 5">[5]</a></h4><p>按台收费，不限备份容量，含版本历史。</p><p><strong>HFL 借鉴：</strong>Backblaze 按台收费；HFL 的套餐备份空间由同一账户下的设备合计使用，不是每台设备各有一份。</p></article>
+<article class="market-card"><h4>Synology C2 Backup <a class="ref" href="#source-6" aria-label="查阅来源 6">[6]</a></h4><p>多台电脑共享容量，提供文件和整机恢复。</p><p><strong>HFL 借鉴：</strong>HFL 可恢复已备份的文件或文件夹，不含整机或操作系统恢复。</p></article>
+</div>
+<details class="drilldown"><summary>展开同类备份价格与权益明细</summary><div class="table-wrap" role="region" aria-label="同类备份价格与权益明细" tabindex="0"><table>
+<thead><tr><th scope="col">竞品</th><th scope="col">公开价格、容量及权益</th><th scope="col">样本与比较口径</th></tr></thead>
+<tbody>
+<tr><td data-label="竞品"><strong>IDrive Mini / Personal</strong> <a class="ref" href="#source-4" aria-label="查阅来源 4">[4]</a></td><td data-label="公开价格、容量及权益">Mini <strong>100 GB / 500 GB</strong>，年付月均约 <strong>$0.25 / $0.83</strong>；Personal <strong>5 TB</strong> 年付首年 <strong>$83.92</strong>、续费 <strong>$119.88</strong>，另有 <strong>$11.99/月</strong>；<strong>10 TB</strong> 年付首年 <strong>$125.88</strong>、续费 <strong>$179.88</strong>。</td><td data-label="样本与比较口径">Mini 的月均价格由年费折算；Personal 的 $11.99/月是独立的月付选项。</td></tr>
+<tr><td data-label="竞品"><strong>Backblaze Personal Backup</strong> <a class="ref" href="#source-5" aria-label="查阅来源 5">[5]</a></td><td data-label="公开价格、容量及权益"><strong>$9/月、$99/年或约 $189/两年，按台收费</strong>；Mac / Windows 自动备份，不限容量，含 1 年版本历史。</td><td data-label="样本与比较口径">同一账期覆盖两台电脑的费用为 $198/年；比较时先对齐设备数量。</td></tr>
+<tr><td data-label="竞品"><strong>Synology C2 Backup for Individuals</strong> <a class="ref" href="#source-6" aria-label="查阅来源 6">[6]</a></td><td data-label="公开价格、容量及权益">公开档位 <strong>500 GB / 1 TB / 2 TB</strong>；北美西雅图年付页面截图显示 <strong>$34.99/年起</strong>，未含 VAT。</td><td data-label="样本与比较口径">$34.99 是该地区截图的年付起价，不代表三档价格，也不是含税成交价。</td></tr>
+</tbody>
+</table></div></details>
+<h3>网盘与其他替代方案</h3>
+<div class="market-grid">
+<article class="market-card"><h4>百度网盘 <a class="ref" href="#source-10" aria-label="查阅来源 10">[10]</a></h4><p>文章样本：5 TB／¥268 连续包年。</p><p><strong>HFL 借鉴：</strong>看长期价格，不拿首购或扩容促销给 HFL 定价。</p></article>
+<article class="market-card"><h4>阿里云盘／夸克网盘 <a class="ref" href="#source-10" aria-label="查阅来源 10">[10]</a></h4><p>文章样本均有 8 TB 档，渠道和账期不完全相同。</p><p><strong>HFL 借鉴：</strong>大容量网盘可参考用户对空间的预期，但不能按网盘的每 TB 单价给 HFL 定价。</p></article>
+<article class="market-card"><h4>坚果云／123 云盘 <a class="ref" href="#source-10" aria-label="查阅来源 10">[10]</a></h4><p>文章样本覆盖同步类会员和大容量仓储套餐。</p><p><strong>HFL 借鉴：</strong>把历史版本恢复、备份空间和恢复传输分开说明。</p></article>
+<article class="market-card"><h4>Google AI Plus / Pro <a class="ref" href="#source-7" aria-label="查阅来源 7">[7]</a></h4><p>云存储和 AI 服务随套餐提供，但不是主机备份配额。</p><p><strong>HFL 借鉴：</strong>空间和 AI 积分分开列，用具体任务说明积分能做什么。</p></article>
+</div>
+<details class="drilldown"><summary>展开网盘与其他替代方案价格与权益明细</summary><div class="table-wrap" role="region" aria-label="网盘与其他替代方案价格与权益明细" tabindex="0"><table>
+<thead><tr><th scope="col">竞品</th><th scope="col">公开价格、容量及权益</th><th scope="col">样本与比较口径</th></tr></thead>
+<tbody>
+<tr><td data-label="竞品"><strong>百度网盘 SVIP</strong> <a class="ref" href="#source-3" aria-label="查阅来源 3">[3]</a><a class="ref" href="#source-10" aria-label="查阅来源 10">[10]</a></td><td data-label="公开价格、容量及权益">文章样本 <strong>5 TB／¥268 连续包年</strong>，作者首购 <strong>¥174</strong>；独立限时扩容截图：<strong>1 TB／1 年 ¥48、2 TB／1 年 ¥88</strong>。</td><td data-label="样本与比较口径">会员价格来自文章，扩容价格来自限时活动截图；扩容另计，不含在会员报价里。</td></tr>
+<tr><td data-label="竞品"><strong>阿里云盘／夸克网盘</strong> <a class="ref" href="#source-10" aria-label="查阅来源 10">[10]</a></td><td data-label="公开价格、容量及权益">文章样本：阿里云盘超级会员 <strong>8 TB／¥168 连续包年</strong>（单次包年 <strong>¥198</strong>）；夸克 SVIP <strong>8 TB／¥198/年</strong>。</td><td data-label="样本与比较口径">阿里云盘的连续包年与单次包年是不同报价；均为文章样本，不代表当前结账价。</td></tr>
+<tr><td data-label="竞品"><strong>坚果云／123 云盘</strong> <a class="ref" href="#source-10" aria-label="查阅来源 10">[10]</a></td><td data-label="公开价格、容量及权益">文章样本：坚果云个人专业版 <strong>¥199.9/年、42 GB</strong>，高级专业版 <strong>¥399.9/年、96 GB</strong>，容量含年付赠送。123 云盘仓储套餐示例 <strong>50 TB／¥329.9/年</strong>，空间与自用下载流量分别说明。</td><td data-label="样本与比较口径">坚果云示例容量含年付赠送；123 云盘样本是仓储套餐，不与个人同步会员直接比价。</td></tr>
+<tr><td data-label="竞品"><strong>Google AI Plus / Pro（美国）</strong> <a class="ref" href="#source-7" aria-label="查阅来源 7">[7]</a></td><td data-label="公开价格、容量及权益">截图：AI Plus <strong>$4.99/月、400 GB</strong>，AI Pro <strong>$19.99/月、5 TB</strong>；Pro 另列 <strong>$199.99/年</strong>。</td><td data-label="样本与比较口径">美国区截图样本；月付与年付单列，不用月费乘 12 代替实际年付报价。</td></tr>
+</tbody>
+</table></div></details>
+<p class="decision-note"><strong>成本参照不混入零售套餐。</strong> Backblaze B2 截图标价 <strong>$6.95/TB/月</strong>，是对象存储费率，不是 Personal Backup 套餐，也不是 HFL 的实际成本。成本评估以 HFL 的实际仓库占用及恢复账单为准。<a class="ref" href="#source-9" aria-label="查阅来源 9">[9]</a></p>
+<p><strong>定价结论：</strong> Plus 的美元价格保留为测试起点。Pro 的 $149.90/年高于上述 IDrive 5 TB 续费和 Backblaze 单机年费，仅有 500 GB 和更多 Token 不足以证明值得升级。优先验证用户是否愿为<strong>指定目录按计划备份、按历史快照恢复目录、源设备离线时恢复到另一台设备</strong>付费，不把这些能力宣称为独有。<a class="ref" href="#source-2" aria-label="查阅来源 2">[2]</a><a class="ref" href="#source-4" aria-label="查阅来源 4 至 6">[4–6]</a></p>
+<h3 id="credit-research">积分与空间怎么展示</h3>
+<p>这三款用于参考额度的展示方式，不与 HFL 横向比价。</p>
+<div class="market-grid">
+<article class="market-card"><h4>Dropbox Plus <a class="ref" href="#source-14" aria-label="查阅来源 14">[14]</a></h4><p>直接在套餐里列出存储容量。</p><p><strong>HFL 借鉴：</strong>直接写出托管备份空间，并说明适合备份哪些资料，例如日常工作文件或大型项目资料。</p></article>
+<article class="market-card"><h4>Adobe Photography <a class="ref" href="#source-15" aria-label="查阅来源 15">[15]</a></h4><p>云存储与月度生成积分分开列。</p><p><strong>HFL 借鉴：</strong>托管备份空间按 GB 列出，AI 积分按月列出，两种额度不互相折算。</p></article>
+<article class="market-card"><h4>ChatCut <a class="ref" href="#source-11" aria-label="查阅来源 11">[11]</a></h4><p>用视频、图片等产出解释月度积分能做什么。</p><p><strong>HFL 借鉴：</strong>用具体任务解释每月积分，例如大约能做多少次简短问答或多文档分析。</p></article>
+</div>
+<details class="drilldown"><summary>展开补充参考：积分规则与使用限制</summary>
+<div class="table-wrap" role="region" aria-label="权益展示补充参考" tabindex="0"><table>
+<thead><tr><th scope="col">产品</th><th scope="col">权益怎么展示</th><th scope="col">HFL 借鉴什么</th></tr></thead>
+<tbody>
+<tr><th scope="row"><strong>ChatCut</strong> <a class="ref" href="#source-11" aria-label="查阅来源 11">[11]</a></th><td>手动剪辑、上传素材不扣 AI 积分。</td><td>明确哪些操作不扣积分：备份、浏览快照和普通恢复不消耗 AI 积分。</td></tr>
+<tr><th scope="row"><strong>Adobe Firefly</strong> <a class="ref" href="#source-12" aria-label="查阅来源 12">[12]</a></th><td>按任务或模型举例说明生成积分的消耗。</td><td>注明实际消耗随资料篇幅、回答长度和追问而变，示例次数不是保证。</td></tr>
+<tr><th scope="row"><strong>Microsoft 365</strong> <a class="ref" href="#source-13" aria-label="查阅来源 13">[13]</a></th><td>分别说明 Copilot 月度 AI 积分和部分功能的使用限制。</td><td>单独说明 AI 分析的资料空间限制：即使还有积分，也只能分析符合空间限制的资料。</td></tr>
+</tbody></table></div>
+</details>
+<p><strong>选择：独立备份配额＋AI 积分，不做通用积分池。</strong> 备份空间是跨月持续占用，AI 是按任务消耗。合并后，用户要理解已有备份是否每月重新扣分、AI 用尽会不会停备、降级后怎样处理历史快照。独立计量能让用户在购买前确认仓库容量，也能把 AI 积分用尽和备份仓库满额分开处理。</p>
+</section>
+<section class="report-section " aria-labelledby="validation"><span class="section-index" aria-hidden="true">03</span><h2 id="validation">上线门槛与商业验证</h2>
+<h3 class="validation-heading"><span aria-hidden="true">01</span>商业验证：现在可以开始</h3>
+<p>存量订阅尚未核实时，可以继续做用户访谈、套餐样卡测试和测试环境验证，不切换生产价格或配额。测试前先约定目标用户、成功标准和可接受的成本，不把点击或口头意愿当成付费转化。</p>
+<div class="steps" aria-label="候选套餐商业验证">
+<article class="step-card"><span class="step-no">01</span><div><h4>验证 Plus</h4><p>验证用户是否愿按原价 <strong>$5.99/月或 $59.90/年</strong> 购买 100 GB 托管备份。可先用不含 AI 的样卡判断备份本身的购买意愿；该样卡不是另一个候选套餐。</p><p class="step-check"><strong>观察</strong>首次恢复、定时备份、30 天后的仓库实际占用和付费转化。转化不理想时，区分容量不够、恢复价值没讲清和价格偏高。</p></div></article>
+<article class="step-card"><span class="step-no">02</span><div><h4>定向测试 Pro</h4><p>面向 100 GB 确实不够用的用户，验证是否愿为 <strong>500 GB 支付 $149.90/年</strong>，并记录为什么选择 HFL 而非其他备份产品。</p><p class="step-check"><strong>决策</strong>未达到预先约定的购买与成本标准，不发布新版 Pro，也不因此下架现行 Pro。</p></div></article>
+</div>
+<h3 class="validation-heading"><span aria-hidden="true">02</span>上线验收：正式销售前核对</h3>
+<ul>
+<li><strong>报价与到账权益：</strong>核对官网、产品订阅页、计费后端和 Stripe 的报价与账期；用测试订单核验成交金额、实际生效的备份空间和月度 AI 额度。<a class="ref" href="#source-1" aria-label="查阅来源 1">[1]</a><a class="ref" href="#source-8" aria-label="查阅来源 8">[8]</a></li>
+<li><strong>备份与恢复：</strong>逐档核验定时备份、快照与任务状态、文件和文件夹的历史恢复，以及原设备离线时将已备份的文件恢复到替换设备。核验满额、降级超额与到期前后的实际行为。恢复计划在确认个人版各档可用前不列为权益。</li>
+<li><strong>支持平台：</strong>确认个人版 Agent 实际支持的操作系统与架构，并用相应设备验收备份和恢复；对外只列已确认的范围。</li>
+<li><strong>AI 积分：</strong>核验月付和年付均按月刷新、未用不结转、实际扣减正确、失败或重试不重复扣减，以及积分用完不影响备份和普通恢复。按实际任务测量积分消耗，上线前更新估算示例。</li>
+<li><strong>成本：</strong>分别估算正常使用和接近满额时的集中恢复，记录恢复耗时与失败率。以扣除税费和支付手续费后的净收入，减去仓库占用、对象请求、恢复出流、AI 资料准备、模型及支持成本；支付手续费不再计入成本重复扣减。</li>
+</ul>
+<h3 id="subscriber-transition" class="validation-heading"><span aria-hidden="true">03</span>存量订阅与切换规则（拟议）</h3>
+<ul>
+<li><strong>未核实不按零存量处理。</strong> 用生产计费记录与 Stripe 确认受影响的 Plus／Pro 订阅及当前权益。存量核实、切换规则和新购与存量场景验收均完成前，不切换生产价格或配额。</li>
+<li><strong>获准上线后先用于新购。</strong> 现有订阅暂不自动改价或缩减权益；存量续费和升降档是否切换，以及何时生效，须在上线前明确。</li>
+<li><strong>满额或降级超额。</strong> 限制新增备份；已有快照仍按现有规则恢复，不触发 30 天恢复窗口。</li>
+<li><strong>付费到期且无有效付费档。</strong> 沿用自付费权益结束起算的 30 天恢复窗口，期间暂停新增备份。这不是档位差异。</li>
 </ul>
 </section>
-<section class="report-section " aria-labelledby="recovery"><h2 id="recovery">恢复规则：按五种情况核验</h2><p>套餐变化不应模糊用户能否继续找回文件。重点规则与验收动作放在一起：</p><div class="scenario-grid" aria-label="恢复和生命周期场景">
-<article class="scenario-card"><header><span class="scenario-mark">01</span><h3>正常使用</h3></header><p>三档都可定时备份、浏览快照和恢复文件；关闭 AI、Token 用尽或网关满，不影响基本恢复。</p><p class="accept"><strong>验收</strong>三档验证历史恢复，并在原 Agent 离线时恢复到替换设备，核对文件。</p></article>
-<article class="scenario-card"><header><span class="scenario-mark">02</span><h3>仓库已满</h3></header><p>停止新增备份；已有快照仍按普通恢复条件处理。满额不触发 30 天倒计时，也不增加主动通知承诺。</p><p class="accept"><strong>验收</strong>检查写入拦截、已有数据恢复和释放空间后的重新备份。</p></article>
-<article class="scenario-card"><header><span class="scenario-mark">03</span><h3>降级后超过新配额</h3></header><p>新档生效后按新配额管控后续备份；超额降级不会启动 30 天恢复窗口。</p><p class="accept"><strong>验收</strong>以超额仓库检查实际配额、写入拦截与已有快照恢复。</p></article>
-<article class="scenario-card"><header><span class="scenario-mark">04</span><h3>付费到期</h3></header><p>沿用现有 <strong>30 天恢复窗口</strong>，从付费权益结束起算，期间暂停新增备份。付款待确认可能暂停恢复；截止后拒绝恢复，但不等于定时删除。</p><p class="accept"><strong>验收</strong>分别检查到期、待确认、窗口前后及切换免费版；只宣传核验过的行为。</p></article>
-<article class="scenario-card"><header><span class="scenario-mark">05</span><h3>大量恢复</h3></header><p>提前说明适用的流量、速率和操作限制；不承诺不限流量或固定恢复时长，也不应等用户发起恢复后才揭示关键限制。</p><p class="accept"><strong>验收</strong>测试单文件、整目录和接近满额数据集，记录耗时、成本与失败回退。</p></article>
-</div>
+<section class="report-section " aria-labelledby="baseline"><span class="section-index" aria-hidden="true">04</span><h2 id="baseline">当前基线：现行目录与建议值分开看</h2><p>以下是官网展示与仓库正式计费目录，不代表已登录核验生产结账或付款后配额。<a class="ref" href="#source-1" aria-label="查阅来源 1">[1]</a></p>
+<div class="table-wrap baseline-table" role="region" aria-label="当前套餐基线" tabindex="0"><table>
+<thead><tr><th scope="col">套餐</th><th scope="col">月付</th><th scope="col">年付</th><th scope="col">托管空间</th><th scope="col">AI Token / 月</th><th scope="col">公共网关</th></tr></thead>
+<tbody>
+<tr><th scope="row">Free</th><td>免费</td><td>免费</td><td>1 GB</td><td>10 万</td><td>100 MiB</td></tr>
+<tr><th scope="row">Plus</th><td>$5.99</td><td>$59.90</td><td>50 GB</td><td>200 万</td><td>100 MiB</td></tr>
+<tr><th scope="row">Pro</th><td>$24.99</td><td>$249.90</td><td>200 GB</td><td>1,000 万</td><td>100 MiB</td></tr>
+</tbody></table></div>
+<h3 id="ai-quota-baseline">新旧 AI 额度对照</h3>
+<p>按候选方案的 1 积分 = 1,000 Token 换算，Plus 和 Pro 的月度 AI 额度低于现行目录，Free 不变。候选额度获准上线后先用于新购；现有订阅不自动缩减权益，见<a href="#subscriber-transition">存量订阅与切换规则</a>。</p>
+<div class="table-wrap" role="region" aria-label="新旧 AI 额度对照" tabindex="0"><table>
+<thead><tr><th scope="col">套餐</th><th scope="col">现行目录（月度 Token）</th><th scope="col">候选新购（月度积分及对应 Token）</th></tr></thead>
+<tbody>
+<tr><th scope="row">Free</th><td>10 万</td><td>100 积分（10 万 Token）</td></tr>
+<tr><th scope="row">Plus</th><td>200 万</td><td>1,000 积分（100 万 Token）</td></tr>
+<tr><th scope="row">Pro</th><td>1,000 万</td><td>3,000 积分（300 万 Token）</td></tr>
+</tbody></table></div>
+<p><strong>Free 足够试用，Plus 适合少量重要文件，Pro 对低 AI 用户缺少升级理由。</strong> 现有 Pro 比 Plus 贵 <strong>$190/年</strong>，托管空间多 150 GB，Token 是 5 倍，公共网关配额不变；套餐卡没有说明新增容量适合保护哪些资料。问题不是单纯「容量偏小」，而是<strong>价格上涨没有对应到用户能感知的备份结果</strong>。</p>
+<p>产品已支持定时备份、保留快照，以及从快照恢复文件或文件夹。<a class="ref" href="#source-2" aria-label="查阅来源 2">[2]</a></p>
 </section>
-<section class="report-section " aria-labelledby="option-two"><h2 id="option-two">附录：备选方案——按备份与恢复能力分档</h2><p><strong>评审备选，非当前售卖权益。</strong> 正文建议仍是测试阶段首选：只调价格和配额，不新增产品逻辑。此备选仅供后续评审，只有明确决定投入、实现并验收后，才可对外承诺；两套方案不叠加计价。</p>
-<h3>A.1 拟议套餐与价格</h3>
-<details class="drilldown"><summary>展开备选套餐对照</summary><div class="table-wrap" role="region" aria-label="补充方案套餐对照数据表" tabindex="0"><table>
-<thead>
-<tr>
-<th scope="col">档位</th>
-<th scope="col">沿用方案 1</th>
-<th scope="col">方案 2 额外提供</th>
-<th scope="col">为什么值得做</th>
-</tr>
-</thead>
-<tbody><tr>
-<td data-label="档位"><strong>Free · 验证备份</strong></td>
-<td data-label="沿用方案 1">免费、1 GB、每月 10 万 Token</td>
-<td data-label="方案 2 额外提供">引导为首个测试目录配置每日备份和 <strong>7 天默认快照窗口</strong>；完成一次恢复后明确显示结果。</td>
-<td data-label="为什么值得做">免费用户要验证的是能不能找回文件，不是能存多少。降低首次试用的设置成本，同时保留手动恢复和替换设备恢复。</td>
-</tr>
-<tr>
-<td data-label="档位"><strong>Plus · 日常保护</strong></td>
-<td data-label="沿用方案 1"><strong>$5.99/月、$59.90/年</strong>，100 GB、每月 100 万 Token</td>
-<td data-label="方案 2 额外提供"><strong>30 天默认快照窗口</strong>；开通后可启用备份失败、长时间未成功和接近满额的主动提醒。</td>
-<td data-label="为什么值得做">即使不使用 AI，也能为「平时不用盯着备份，出问题会知道」付费。</td>
-</tr>
-<tr>
-<td data-label="档位"><strong>Pro · 多设备保护</strong></td>
-<td data-label="沿用方案 1">500 GB、每月 300 万 Token；基础恢复不收紧</td>
-<td data-label="方案 2 额外提供"><strong>90 天默认快照窗口</strong>、按设备的保护健康总览、可复用的独立目标演练及最近一次可验证结果。通过验收后，才测试 <strong>$19.99/月、$199.90/年</strong>。</td>
-<td data-label="为什么值得做">比纯扩容方案多 <strong>$50/年</strong>，对应的是更长默认历史和真实可感知的多设备管理、恢复准备收益，而不是单靠提高 Token。需求或成本验证不成立就回到方案 1 的定价，或暂不开放 Pro。</td>
-</tr>
-</tbody></table></div></details>
-<h3>A.2 差异清单：已有基础、要做什么、如何验收</h3>
-<p>以下是<strong>方案 2 才需要新增或改造</strong>的能力，以及尚待数据验证的候选项；方案 1 不依赖这些功能。先看“做什么、为什么”，完整验收细节可展开查看。</p>
-<div class="feature-grid" aria-label="备选方案拟新增或改造的功能">
-<article class="feature-card"><header><span class="feature-status">需调整</span><h4>按套餐提供默认保留策略</h4></header><p>提供每日调度与 7／30／90 天默认模板。<strong>原因：</strong>降低新用户配置门槛；默认值不变成硬上限，也不在降级时静默清理快照。</p></article>
-<article class="feature-card"><header><span class="feature-status">需改造</span><h4>个人版主动提醒</h4></header><p>把备份失败、长期未成功和容量达到 80% 纳入可配置通知。<strong>原因：</strong>让用户及时发现保护中断，避免只看到容量却不知道备份状态。</p></article>
-<article class="feature-card"><header><span class="feature-status">需新增</span><h4>Pro 多设备保护总览</h4></header><p>汇总设备最近成功、部分成功、失败或离线状态，并可进入相关任务与快照。<strong>原因：</strong>快速找出哪台设备没有可靠备份，而非单纯增加设备数。</p></article>
-<article class="feature-card"><header><span class="feature-status">需新增</span><h4>独立目标恢复演练与核验记录</h4></header><p>复用恢复执行，在独立目标验证指定快照或文件，并区分成功、未核验与核验失败。<strong>原因：</strong>让用户知道恢复是否实际验证过，同时降低误覆盖原目录的风险。</p></article>
-<article class="feature-card"><header><span class="feature-status">观察项</span><h4>恢复传输与速度权益</h4></header><p>先测恢复传输量、耗时、失败率和出网成本，不承诺固定 Mbps，也不新增人为限速或基础恢复流量硬上限。<strong>原因：</strong>确认瓶颈和成本后，再单独评估 Pro 优先处理或额外流量包；未验证前不纳入方案 2 定价。</p></article>
-</div>
-<details class="drilldown"><summary>展开功能差异与验收明细</summary><div class="table-wrap" role="region" aria-label="备选方案功能差异和验收数据表" tabindex="0"><table>
-<thead>
-<tr>
-<th scope="col">项目</th>
-<th scope="col">目前已有</th>
-<th scope="col">需要新增或调整</th>
-<th scope="col">推荐原因与验收</th>
-</tr>
-</thead>
-<tbody><tr>
-<td data-label="项目"><strong>按档默认保留</strong></td>
-<td data-label="目前已有">备份策略支持定时调度及按日保留，可以手工设定天数。<a class="ref" href="#source-2" aria-label="查阅来源 2">[2]</a></td>
-<td data-label="需要新增或调整"><strong>调整套餐与策略的绑定。</strong> 为新建备份配置提供每日调度及 7／30／90 天模板，明确这是默认值而非硬上限；不在降级时静默重写现有策略或立即清理快照。</td>
-<td data-label="推荐原因与验收">不必懂策略也能开始备份。三档创建配置可看到正确默认值；源离线、任务失败或仓库满额时不误报「每日都有恢复点」。保留历史会占仓库额度，不承诺每个文件都有完整历史。</td>
-</tr>
-<tr>
-<td data-label="项目"><strong>主动提醒</strong></td>
-<td data-label="目前已有">已有任务失败告警及通知链路；配额使用可判定为接近满额，不能等同于已经向用户主动发送通知。</td>
-<td data-label="需要新增或调整"><strong>复用现有告警链路，补齐个人版开通流程与触发规则。</strong> 从 Plus 起提供备份失败、超过策略允许时间未成功及容量达到 80% 的提醒；说明接收渠道、通知开关和去重规则。</td>
-<td data-label="推荐原因与验收">没备上比容量小更容易被忽略。验证失败、设备长期离线、持续部分成功和容量过线等场景；通知只发给对应用户，持续异常不反复轰炸。</td>
-</tr>
-<tr>
-<td data-label="项目"><strong>多设备保护总览</strong></td>
-<td data-label="目前已有">已按备份源记录在线状态、最近备份和恢复任务；可查近期快照与任务。<a class="ref" href="#source-2" aria-label="查阅来源 2">[2]</a><a class="ref" href="#source-8" aria-label="查阅来源 8">[8]</a></td>
-<td data-label="需要新增或调整"><strong>新增 Pro 聚合视图。</strong> 按设备区分未配置、最近成功、长期未成功、部分成功、失败及离线；支持问题筛选，并能点到相应任务和快照。</td>
-<td data-label="推荐原因与验收">多设备的价值不在于能注册几台，而在于能快速发现哪台没备上。用多台不同状态的设备验收；离线但有快照，不应被误判为不可恢复。首版不增加设备硬上限。</td>
-</tr>
-<tr>
-<td data-label="项目"><strong>独立目标恢复演练</strong></td>
-<td data-label="目前已有">恢复计划已支持指定目标设备、目录和冲突策略，可重复执行。手动选择测试目录也能做试恢复。<a class="ref" href="#source-2" aria-label="查阅来源 2">[2]</a><a class="ref" href="#source-8" aria-label="查阅来源 8">[8]</a></td>
-<td data-label="需要新增或调整"><strong>新增专用演练流程，复用恢复执行。</strong> 让用户指定独立目标和快照／文件范围；启动前确认目标，拒绝写入原备份目录或采用覆盖模式。普通手动恢复、替换设备恢复及已有恢复计划继续按现有权限开放。</td>
-<td data-label="推荐原因与验收">降低演练误写原目录的风险，不为分档而关闭现有功能。验证拒绝原路径、目标不可用时给出明确结果、重复运行不会覆盖用户文件。不是自动部署隔离机器，也不是整机恢复。</td>
-</tr>
-<tr>
-<td data-label="项目"><strong>最近一次可验证的演练结果</strong></td>
-<td data-label="目前已有">有时间、任务状态及恢复任务统计；「恢复任务成功」不是独立内容校验。<a class="ref" href="#source-8" aria-label="查阅来源 8">[8]</a></td>
-<td data-label="需要新增或调整"><strong>新增按设备关联的演练记录与核验结果。</strong> 保存演练所用快照、范围、目标、时间及任务结果；对纳入核验的文件与可信参考数据比对。明确区分「已核验通过」「恢复成功但未核验」「核验失败」，并标出抽样与全量范围。</td>
-<td data-label="推荐原因与验收">用户需要知道实际验证过什么，而不只看到绿色状态。测试参考文件一致、不一致、缺失及任务部分成功；不得把抽样结果宣传为全量可恢复。</td>
-</tr>
-<tr>
-<td data-label="项目"><strong>恢复传输与速度权益（观察项）</strong></td>
-<td data-label="目前已有">可查看恢复任务状态与统计；尚未形成可对外承诺的端到端速度指标，也没有足够数据证明应按套餐区分流量。</td>
-<td data-label="需要新增或调整"><strong>先补齐测量，不先做限速。</strong> 记录恢复传输量、耗时、失败率、并发情况与实际出网成本，并尽量区分用户网络、目标设备、存储和网关瓶颈。各档沿用现有恢复能力，不设人为速度上限或基础恢复流量硬上限；数据证明有必要后，再另行评估 Pro 队列优先级或额外流量包。</td>
-<td data-label="推荐原因与验收">固定 Mbps 受端到端环境影响，不能只由套餐保证；恢复也不应在用户故障时被流量门槛挡住。用相近网络、数据量和目标环境对比耗时与失败率，验证计量准确、优先级确实有效且基础恢复不被削弱。未完成测量与验收前，不承诺速度、不单独收费，也不计入方案 2 的 $199.90/年。</td>
-</tr>
-<tr>
-<td data-label="项目"><strong>超额降级恢复过渡</strong></td>
-<td data-label="目前已有">满额已有写入拦截；<strong>付费到期</strong>已有 30 天恢复窗口，但有效付费档降级后超额不会触发该窗口。<a class="ref" href="#source-8" aria-label="查阅来源 8">[8]</a></td>
-<td data-label="需要新增或调整"><strong>仅作为单独评审的生命周期选项。</strong> 若要给超额的新低档提供 30 天只读恢复过渡，应从降级实际生效起算，说明覆盖的快照、停止条件及到期行为。先评估是否只需保留现有恢复权限并解释超额，<strong>不建议仅为营销而给目前可恢复的数据新增截止或清理规则</strong>。</td>
-<td data-label="推荐原因与验收">目的是用户有时间处理超额，不是把恢复能力变得更短。确需新增时，必须验收到期、降级、重新升级、付款待确认和重复事件，确保不会因套餐变化提前清理数据。不是 Pro 独占权益，也不是方案 2 上线前置。</td>
-</tr>
-<tr>
-<td data-label="项目"><strong>公共网关和重度 AI</strong></td>
-<td data-label="目前已有">已有 100 MiB 网关默认值和独立的月度 Token 配额。<a class="ref" href="#source-1" aria-label="查阅来源 1">[1]</a><a class="ref" href="#source-8" aria-label="查阅来源 8">[8]</a></td>
-<td data-label="需要新增或调整"><strong>先测使用瓶颈，再调数值。</strong> 初期沿用方案 1；若实际分析常先触到网关，可试 Plus <strong>500 MiB</strong>、Pro <strong>2 GiB</strong>。只有证实少量用户因用量用完 Token、且愿意单独买单时，才评估 AI 加购；加购涉及独立计费和权益，不是改一个默认值。</td>
-<td data-label="推荐原因与验收">提高未实际用到的 Token 不会改善成功率。对照网关触顶率、分析成功率、Token 剩余额度及处理成本；任何调整都不能影响普通备份和恢复，也不用于证明 Pro 的基本价值。</td>
-</tr>
-</tbody></table></div></details>
-<h3>A.3 建议顺序与放行标准</h3>
-<ol class="step-list">
-<li><strong>现在：按方案 1 测试。</strong> 优先验证 100 GB 的 Plus 能否满足实际用量，以及定时备份、历史恢复、原设备离线后的替换设备恢复是否正常。官网和产品页可先改权益表达：把备份与恢复放在前面，把 Token 和网关放在附带权益，不必等新功能。</li>
-<li><strong>若采纳方案 2，先做默认策略和主动提醒。</strong> 这是低 AI 用户日常能感知的改善。通过三档默认策略与通知验收后再写入套餐；超过配额、较低档位生效和订阅到期各用独立测试，不合并成一条「30 天保护」。</li>
-<li><strong>Pro 的额外收费等健康总览和演练核验就绪。</strong> 用多设备测试者验证能否发现异常、在不碰生产目录的情况下完成演练、解释最近核验结果。再比较纯扩容 <strong>$149.90/年</strong>与带增强权益 <strong>$199.90/年</strong>的付费意愿及成本，不能只看点击或 Token 消耗。</li>
-<li><strong>独立决策：恢复传输、超额降级过渡、网关扩容和 AI 加购。</strong> 不绑在前两阶段。恢复传输先观察量、耗时、失败率与出网成本；数据证明瓶颈后，再评估优先队列或额外流量包，不能先承诺固定速度。降级若涉及快照清理，应先确定保留与恢复合同；容量和 AI 调整则看实际任务受阻原因、使用量和成本。以扣税和支付费用后的净收入核算存储、恢复出流、通知、支持和演练核验成本，特别测试 500 GB 档的集中恢复。</li>
-</ol>
-<p><strong>边界：</strong> 本补充只说明备选方案和验收条件，不授权开发、配置变更或上线。不新增整机恢复、按设备收费、恢复 SLA，也不把基本恢复改成付费权限。两套方案均不假定无存量；上线须满足同样的存量核实与切换验收条件。</p>
-</section>
-<section class="report-section " aria-labelledby="sources"><h2 id="sources">来源与核对口径</h2><ol>
+<section class="report-section " aria-labelledby="sources"><span class="section-index" aria-hidden="true">05</span><h2 id="sources">来源与核对口径</h2><ol>
 <li id="source-1">HyperFileLens <a href="https://hyperfilelens.com/zh/">中文官网</a>、<a href="https://hyperfilelens.com/">英文官网</a>；仓库正式价格 <code>tools/billing/personal-catalog.json</code>、官网权益定义 <code>website/.vitepress/theme/personalPlanCatalog.ts</code>、卡片展示 <code>website/.vitepress/theme/HomeSubscriptionPlans.vue</code>。官网与目录用于核对现状，未使用生产账号验证付款。</li>
 <li id="source-2">HyperFileLens <a href="https://hyperfilelens.com/docs/backup-restore/">备份与恢复</a>、<a href="https://hyperfilelens.com/zh/docs/backup-restore/policies">策略与保留</a>、<a href="https://hyperfilelens.com/docs/backup-restore/restore">文件恢复及恢复计划</a>、<a href="https://hyperfilelens.com/zh/docs/backup-restore/recover-to-new-host">恢复到新主机</a>、<a href="https://hyperfilelens.com/docs/product/">产品与 Insights 工作流</a>。</li>
 <li id="source-3"><a href="https://pan.baidu.com/buy/memberCenter#/privilege">百度网盘会员中心</a>、<a href="https://help.baidu.com/question?class=365&amp;id=1001964&amp;prod_id=29">百度用户服务中心的容量说明</a>，以及用户提供的个人账号扩容截图。扩容价格是截图所示限时促销，不是会员报价；企业网盘报价不计入个人套餐对比。</li>
@@ -365,17 +638,42 @@ footer{border-top:1px solid var(--line);padding:12px 0 24px;color:var(--muted);f
 <li id="source-5">Backblaze <a href="https://www.backblaze.com/cloud-backup/personal">个人备份</a>及<a href="https://www.backblaze.com/cloud-backup/pricing">计算机备份定价</a>（月付、年付、两年付及 1 年版本历史权益）；<a href="https://www.backblaze.com/cloud-backup/features/external-drive-backup">外置盘、NAS 与版本保留说明</a>。</li>
 <li id="source-6"><a href="https://c2.synology.com/en-us/pricing/backup/personal">Synology C2 Backup for Individuals 方案及恢复范围</a>、<a href="https://kb.synology.com/en-br/C2/tutorial/Schedule_backups_C2_Backup">多设备备份策略说明</a>，以及用户提供的年付报价截图。起价不代表每档的成交价。</li>
 <li id="source-7"><a href="https://one.google.com/about/plans?gl=US&amp;hl=en-US">Google One 美国区方案</a>、<a href="https://one.google.com/about/google-ai-plans/?gl=US&amp;hl=en">Google AI 年付价格</a>，以及用户提供的美国区月付报价截图。</li>
-<li id="source-8"><a href="https://github.com/oneprolabs/hyperfilelens/issues/1766">HyperFileLens #1766</a>（套餐与权益变更范围及验收要求）。报告中的配额与恢复规则仍须在上线前验收，不代表生产实测结果。</li>
+<li id="source-8">已核对个人版计费与配额、订阅到期后的恢复判定，以及恢复目标和任务状态的相关源码。生产结账、实际生效的配额及恢复行为仍待上线验收。</li>
 <li id="source-9"><a href="https://www.backblaze.com/cloud-storage/pricing">Backblaze B2 云对象存储定价</a>与用户提供的报价截图；B2 与按电脑授权的 Personal Backup 分列。</li>
 <li id="source-10">少数派<a href="https://sspai.com/post/121117">《一起盘算盘算，2026 到底哪家盘划算？》</a>。国内网盘数字是文章样本，未逐项复核当前结账价；不把首购、连续订阅、单次包年和扩容促销合并排名。</li>
+<li id="source-11"><a href="https://chatcut.io/zh/pricing">ChatCut 套餐价格</a>与<a href="https://chatcut.io/zh/docs/plans-and-credits">套餐与积分说明</a>。</li>
+<li id="source-12"><a href="https://www.adobe.com/products/firefly/plans.html">Adobe Firefly 套餐对比</a>与<a href="https://www.adobe.com/ai/overview/generative-credits">生成积分说明</a>。</li>
+<li id="source-13"><a href="https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products">Microsoft 365 套餐对比</a>与<a href="https://support.microsoft.com/en-us/microsoft-365-copilot/ai-credits-and-limits-for-microsoft-365-subscriptions">个人订阅 AI 积分与限制</a>。</li>
+<li id="source-14"><a href="https://www.dropbox.com/plans">Dropbox 套餐对比</a>。</li>
+<li id="source-15"><a href="https://www.adobe.com/creativecloud/photography/apps.html">Adobe Photography 套餐与应用</a>。</li>
 </ol>
 </section><a class="back" href="#top">回到顶部 ↑</a></main>
 </div>
 <footer><div class="shell">HyperFileLens · 个人版套餐与定价分析报告</div></footer>
 <script>
-document.querySelectorAll('.plan-billing').forEach((billing) => {
-  billing.textContent = billing.textContent.replace(/^也可\s*/, '');
+const planCycle = document.querySelector('.report-billing-shop .billing-cycle-picker');
+const planCyclePrices = document.querySelectorAll('[data-plan-cycle]');
+planCycle.addEventListener('change', (event) => {
+  if (!event.target.matches('input[name="report-plan-cycle"]')) return;
+  for (const price of planCyclePrices) price.hidden = price.dataset.planCycle !== event.target.value;
 });
+const planDetailLinks = Array.from(document.querySelectorAll('.report-billing-shop a[href^="#plan-details-"]'));
+const revealPlanDetails = (hash) => {
+  if (!planDetailLinks.some((link) => link.hash === hash)) return;
+  const heading = document.getElementById(hash.slice(1));
+  heading.closest('details').open = true;
+  heading.focus({ preventScroll: true });
+  heading.scrollIntoView({ block: 'start', inline: 'nearest' });
+};
+for (const link of planDetailLinks) {
+  link.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (link.hash === window.location.hash) revealPlanDetails(link.hash);
+    else document.getElementById(link.hash.slice(1)).closest('details').open = true;
+  });
+}
+window.addEventListener('hashchange', () => revealPlanDetails(window.location.hash));
+revealPlanDetails(window.location.hash);
 const tocLinks = Array.from(document.querySelectorAll('.toc a[href^="#"]'));
 const tocSections = tocLinks.map((link) => document.querySelector(link.getAttribute('href'))).filter(Boolean);
 const updateActiveToc = () => {
