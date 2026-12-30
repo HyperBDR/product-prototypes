@@ -273,8 +273,14 @@ footer{border-top:1px solid var(--line);padding:12px 0 24px;color:var(--muted);f
 }
 .report-billing-shop .billing-shop-plan-heading h3,.report-billing-shop .billing-shop-description,.report-billing-shop .billing-shop-price{margin-bottom:0}
 .report-billing-shop .billing-shop-plan-heading h3{margin-top:0}
-.report-section .report-billing-shop .billing-shop-core{padding:12px;margin:19px 0}
+.report-section .report-billing-shop .billing-shop-core{padding:12px;margin:19px 0 14px}
 .report-section .report-billing-shop .billing-shop-core li+li{margin-top:0}
+.report-billing-shop .shared-plan-benefits{margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fafbfe}
+.report-billing-shop .shared-plan-benefits h3{margin:0 0 8px;color:var(--ink);font-size:15px}
+.report-section .report-billing-shop .plan-included{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px;list-style:none;padding:0;margin:0;color:#505968;font-size:13px;line-height:1.6}
+@media(max-width:760px){.report-section .report-billing-shop .plan-included{grid-template-columns:minmax(0,1fr)}}
+.report-section .report-billing-shop .plan-included li{position:relative;padding-inline-start:19px;margin:0}
+.report-billing-shop .plan-included li::before{content:"";position:absolute;inset-inline-start:2px;top:.32em;width:5px;height:9px;border:solid #5946be;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .report-billing-shop .billing-shop-plan>.btn{display:flex;align-items:center;justify-content:center;margin-top:auto;padding:4px 12px;border:1px solid #dfe1e8;border-radius:5px;background:#fff;color:var(--ink);font:inherit;font-size:13px;text-decoration:none}
 .report-billing-shop .billing-shop-plan>.btn.primary{background:var(--purple);border-color:var(--purple);color:#fff}
 .report-billing-shop .billing-shop-plan>.btn:hover{border-color:var(--purple);color:var(--purple)}
@@ -287,6 +293,10 @@ footer{border-top:1px solid var(--line);padding:12px 0 24px;color:var(--muted);f
 .decision .drilldown.quota-details ul{display:block;list-style:disc;padding:0 0 0 1.25rem}.decision .drilldown.quota-details li{padding:0;border:0;background:none}.decision .drilldown.quota-details li+li{padding-top:.4rem}
 @media(max-width:630px){.decision .quota-details table{display:table;min-width:520px}.decision .quota-details thead{display:table-header-group;position:static;width:auto;height:auto;clip-path:none}.decision .quota-details tbody{display:table-row-group}.decision .quota-details tr{display:table-row}.decision .quota-details td{display:table-cell;padding:9px 10px}.decision .quota-details td:not(:first-child)::before{display:none}}
 .market-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:12px 0}
+.report-section .market-comparison table{min-width:680px}
+.market-comparison tbody th{background:transparent}
+.market-comparison tbody .hfl-option{background:var(--soft)}
+.market-comparison .price-label{display:block;color:var(--muted);font-size:.8em}
 .market-card{min-width:0;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fafbfe;break-inside:avoid}
 .market-card h4{margin:0 0 8px;font-size:1rem}.market-card p{margin:0;font-size:.86rem}.market-card p+p{padding-top:8px;margin-top:8px;border-top:1px solid var(--line)}
 @media (max-width:1500px){.billing-shop-grid{gap:14px}.billing-shop-plan{padding:20px}.billing-shop-price{font-size:26px}}
@@ -375,64 +385,64 @@ footer{border-top:1px solid var(--line);padding:12px 0 24px;color:var(--muted);f
 <header class="hero"><div class="shell hero-inner"><div>
 <div class="brand"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="6" stroke="currentColor" stroke-width="1.5"/><path d="M8 8v10m10-10v10M8 13h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>HYPERFILELENS · 产品策略报告</div>
 <h1>个人版套餐与定价分析</h1>
-<p>用可恢复的文件备份支撑价格，AI 作为附带权益。Plus 主推，Pro 先小范围验证。</p>
-<ul class="meta" aria-label="报告信息"><li><time datetime="2026-12-29">2026 年 12 月 29 日</time></li><li>v1.8</li><li>个人版 SaaS · 定价评审与测试</li><li>定价建议 · 非线上报价</li></ul>
+<p>跨电脑找原文件，重要目录定时备份、需要时能恢复，还能用 AI 对选定的备份文档提问或做汇总。</p>
+<ul class="meta" aria-label="报告信息"><li><time datetime="2026-12-30">2026 年 12 月 30 日</time></li><li>v1.22</li><li>个人版 SaaS · 定价评审与测试</li><li>定价建议 · 非线上报价</li></ul>
 </div><svg class="hero-art" viewBox="0 0 280 164" fill="none" aria-hidden="true"><rect x="12" y="24" width="256" height="120" rx="20" fill="#eeebfa"/><g fill="none" stroke="#6d5aab" stroke-width="2" stroke-linejoin="round"><path d="M51 66h24l9 10h35v37H51z" fill="#faf9ff"/><path d="M121 94h26m-7-7 7 7-7 7"/><rect x="159" y="61" width="64" height="54" rx="8" fill="#faf9ff"/><path d="M170 75h41m-41 12h23m1 12 6 6 11-12"/></g><circle cx="237" cy="46" r="4" fill="#8e79d6"/><circle cx="38" cy="123" r="3" fill="#8e79d6"/></svg>
 </div></header>
 <div class="layout shell">
 <nav class="toc" aria-label="报告目录"><strong>报告目录</strong><ol><li><a href="#recommendation">结论与套餐</a></li><li><a href="#market">竞品参照</a></li><li><a href="#validation">上线门槛</a></li><li><a href="#baseline">当前基线</a></li><li><a href="#sources">来源与口径</a></li></ol></nav>
-<main id="main" tabindex="-1"><section class="report-section decision" aria-labelledby="recommendation"><span class="section-index" aria-hidden="true">01</span><h2 id="recommendation">结论先看：Plus 主推，Pro 先验证</h2><p>建议沿用现有备份与恢复能力，先验证价格和配额。<strong>存量订阅待核实</strong>；以下是待验证的方案，不是当前线上报价或已批准变更。</p>
+<main id="main" tabindex="-1"><section class="report-section decision" aria-labelledby="recommendation"><span class="section-index" aria-hidden="true">01</span><h2 id="recommendation">结论先看：Plus 主推，Pro 先验证</h2><p><strong>备份解决「出事后拿得回来」，AI 解决「平时不用一份份翻资料」。</strong> 先用 Plus 候选价验证两者合在一起是否更有购买吸引力，不因为加入 AI 卖点就涨价。<strong>存量订阅待核实</strong>；以下是待验证的方案，不是当前线上报价或已批准变更。</p>
 <div class="decision-summary" aria-label="定价决策摘要"><article class="decision-point"><strong><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>建议怎么卖</strong><p><b>Plus $5.99/月 · 100 GB</b><br>作为主推档；Free 保持免费试用。</p></article><article class="decision-point risk"><strong><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2.8 19h18.4L12 3Z"/><path d="M12 9v4m0 3h.01"/></svg>最大不确定性</strong><p><b>Pro $14.99/月 · 500 GB</b><br>购买意愿和实际成本都尚未验证。</p></article><article class="decision-point gate"><strong><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 20 6v5c0 5.1-3.4 8.2-8 10-4.6-1.8-8-4.9-8-10V6l8-3Z"/><path d="m8.5 12 2.3 2.3 4.8-5"/></svg>上线门槛</strong><p><b>先核对计费与配额</b><br>确认存量切换规则并完成验收。</p></article></div>
-<p>三档拟沿用相同的基础备份与恢复能力。</p>
+<p>三档主要区别是托管备份空间和月度 AI 积分。</p>
 <div class="report-billing-shop">
 <fieldset class="billing-cycle-picker"><legend class="billing-sr">计费周期</legend><label><input type="radio" name="report-plan-cycle" value="monthly"><span><span class="billing-cycle-name">月付</span></span></label><label><input type="radio" name="report-plan-cycle" value="yearly" checked><span><span class="billing-cycle-name">年付</span><small class="yearly-savings-badge">省 2 个月费用</small></span></label></fieldset>
 <div class="billing-shop-grid">
 <article class="billing-card billing-shop-plan is-free">
 <div class="billing-shop-plan-heading"><h3>Free</h3></div>
-<p class="billing-shop-description">体验基础备份和历史恢复。</p>
+<p class="billing-shop-description">先试一次备份和恢复。</p>
 <div><div class="billing-shop-price">$0</div><div class="billing-shop-interval"><p>无需支付方式</p></div></div>
-<ul class="billing-shop-core">
-<li>定时备份指定文件夹</li>
-<li>从历史备份恢复单个文件或整个文件夹</li>
-<li>原设备离线时，将已备份的文件恢复到另一台已配置的在线设备</li>
+<ul class="billing-shop-core" role="list" aria-label="备份空间与 AI 积分">
 <li><strong>1 GB</strong> 托管备份空间<span class="plan-quota-note">适合备份少量重要文档，体验历史版本恢复。</span></li>
-<li>每月 <strong>100</strong> AI 积分<span class="plan-quota-note">示例：约 50 次简短问答，或约 10 次多文档分析。</span></li>
+<li>试着问一份备份文档：「这份会议纪要有哪些待办？」<span class="plan-quota-note">每月 <strong>100</strong> AI 积分：约 50 次简短问答，或约 10 次多文档分析。</span></li>
 </ul>
 <a class="btn" href="#plan-details-free">查看试用权益</a>
 </article>
 <article class="billing-card billing-shop-plan is-recommended">
 <div class="billing-shop-plan-heading"><h3>Plus</h3><span class="bundle-popular">推荐</span></div>
-<p class="billing-shop-description">持续保护日常工作目录。</p>
+<p class="billing-shop-description">长期保护日常工作目录。</p>
 <div aria-live="polite">
 <div data-plan-cycle="yearly"><div class="billing-shop-price">$4.99<span> / 月（折合）</span></div><div class="billing-shop-interval"><p>每年收取 $59.90</p><p class="plan-yearly-savings">比按月支付省 $11.98</p></div></div>
 <div data-plan-cycle="monthly" hidden><div class="billing-shop-price">$5.99<span> / 月</span></div><div class="billing-shop-interval"><p>每月收取 $5.99</p></div></div>
 </div>
-<ul class="billing-shop-core">
-<li>定时备份指定文件夹</li>
-<li>从历史备份恢复单个文件或整个文件夹</li>
-<li>原设备离线时，将已备份的文件恢复到另一台已配置的在线设备</li>
+<ul class="billing-shop-core" role="list" aria-label="备份空间与 AI 积分">
 <li><strong>100 GB</strong> 托管备份空间<span class="plan-quota-note">适合备份日常工作资料，并为历史版本预留空间。</span></li>
-<li>每月 <strong>1,000</strong> AI 积分<span class="plan-quota-note">示例：约 500 次简短问答，或约 100 次多文档分析。</span></li>
+<li>问上次会议定了哪些交付项，或把几份周报合成一份项目进度。<span class="plan-quota-note">每月 <strong>1,000</strong> AI 积分：约 500 次简短问答，或约 100 次多文档分析。</span></li>
 </ul>
 <a class="btn primary" href="#plan-details-plus">查看 Plus 方案</a>
 </article>
 <article class="billing-card billing-shop-plan">
 <div class="billing-shop-plan-heading"><h3>Pro</h3></div>
-<p class="billing-shop-description">适合备份大型项目，或集中保护同一账户下多台设备的重要目录。</p>
+<p class="billing-shop-description">适合大型项目，或同一账户下多台设备合计需要超过 100 GB 备份空间的情况。</p>
 <div aria-live="polite">
 <div data-plan-cycle="yearly"><div class="billing-shop-price">$12.49<span> / 月（折合）</span></div><div class="billing-shop-interval"><p>每年收取 $149.90</p><p class="plan-yearly-savings">比按月支付省 $29.98</p></div></div>
 <div data-plan-cycle="monthly" hidden><div class="billing-shop-price">$14.99<span> / 月</span></div><div class="billing-shop-interval"><p>每月收取 $14.99</p></div></div>
 </div>
-<ul class="billing-shop-core">
-<li>定时备份指定文件夹</li>
-<li>从历史备份恢复单个文件或整个文件夹</li>
-<li>原设备离线时，将已备份的文件恢复到另一台已配置的在线设备</li>
+<ul class="billing-shop-core" role="list" aria-label="备份空间与 AI 积分">
 <li><strong>500 GB</strong> 托管备份空间<span class="plan-quota-note">适合备份较大的项目资料，并为历史版本预留空间。</span></li>
-<li>每月 <strong>3,000</strong> AI 积分<span class="plan-quota-note">示例：约 1,500 次简短问答，或约 300 次多文档分析。</span></li>
+<li>经常整理项目资料？用 AI 汇总选定的会议纪要、周报和交付清单。<span class="plan-quota-note">每月 <strong>3,000</strong> AI 积分：约 1,500 次简短问答，或约 300 次多文档分析。</span></li>
 </ul>
 <a class="btn" href="#plan-details-pro">查看 Pro 方案</a>
 </article>
 </div>
+<section class="shared-plan-benefits" aria-labelledby="shared-plan-benefits">
+<h3 id="shared-plan-benefits">三档均拟包含的备份与恢复权益</h3>
+<ul class="plan-included" role="list">
+<li>定时备份指定文件夹</li>
+<li>从历史备份恢复单个文件或整个文件夹</li>
+<li>原设备离线时，将已备份的文件恢复到另一台已配置的在线设备</li>
+</ul>
+</section>
+<p class="gateway-note">AI 仅处理你选定并符合使用条件的备份资料，不会搜索整台电脑。示例次数为估算；积分用完不影响备份与恢复。</p>
 </div>
 <div class="quota-help">
 <h3 id="quota-examples">套餐权益详情</h3>
@@ -524,7 +534,7 @@ footer{border-top:1px solid var(--line);padding:12px 0 24px;color:var(--muted);f
 </tbody></table></div>
 <ul>
 <li><strong>多台设备共用一份备份空间。</strong> 以 Plus 候选方案为例，同一账户下两台电脑的备份分别占用 40 GB 和 35 GB，合计占用 75 GB，还剩 25 GB；不是每台电脑各有 100 GB，也不与其他账户共用。</li>
-<li><strong>备份看实占。</strong> 示例中的已用空间包含保留的历史版本；托管备份空间是仓库使用上限，不是源文件大小或网盘空间。仓库超额只限制新增备份，不因配额变化删除已有备份。</li>
+<li><strong>备份看实占。</strong> 示例中的已用空间包含保留的历史版本；托管备份空间是仓库使用上限，不等于源文件大小。仓库超额只限制新增备份，不因配额变化删除已有备份。</li>
 <li><strong>不同 AI 任务共用同一份积分。</strong> 以 Plus 每月 1,000 积分为例，假设简短问答每次用 2 积分、多文档分析每次用 10 积分，250 次简短问答和 50 次多文档分析各用 500 积分，合计 1,000 积分。实际消耗随资料篇幅、回答长度和追问而变。</li>
 <li><strong>刷新与计量。</strong> 月付和年付都按月刷新，未用积分不结转。积分按实际累计 Token 用量折算。</li>
 <li><strong>分析资料空间。</strong> 首版三档均为 100 MiB，不在套餐卡单列。它是准备 AI 分析资料的当前占用上限，不是每月流量、单文件上限或备份空间。购买前在权益详情说明限制。积分有余额也不能绕过此限制；普通备份和恢复不受影响。</li>
@@ -534,64 +544,53 @@ footer{border-top:1px solid var(--line);padding:12px 0 24px;color:var(--muted);f
 <details class="drilldown"><summary>为什么这样定价</summary><ul>
 <li><strong>Plus 原价扩容。</strong> 保留 $5.99/月或 $59.90/年，把托管备份空间从 50 GB 提到 100 GB，验证更大的备份空间能否提升日常使用价值。</li>
 <li><strong>Pro 降价并扩容，先定向测试。</strong> 候选方案从现行目录的 $249.90/年、200 GB 调为 $149.90/年、500 GB。相较 Plus，候选 Pro 的年费约为 2.5 倍，备份空间为 5 倍；用于验证高容量用户是否愿意升级，不代表已降价。</li>
-</ul><p>测试与发布要求见<a href="#validation">上线门槛与商业验证</a>。</p></details></section>
-<section class="report-section " aria-labelledby="market"><span class="section-index" aria-hidden="true">02</span><h2 id="market">竞品参照：区分备份、网盘与存储成本</h2>
-<p><strong>先看同类备份，再看用户有哪些替代选择。</strong> 备份竞品用于比较自动备份与可恢复性的付费价值；国内网盘用于判断容量预期、替代行为和权益表达。国内数字是少数派文章所列渠道与账期的样本，不当作当前结账价。HFL 全部沿用美元定价，不把人民币报价换算成 HFL 价格。<a class="ref" href="#source-10" aria-label="查阅来源 10">[10]</a></p>
-<h3>同类备份</h3>
-<div class="market-grid">
-<article class="market-card"><h4>IDrive Mini / Personal <a class="ref" href="#source-4" aria-label="查阅来源 4">[4]</a></h4><p>Mini 提供 100 GB / 500 GB；Personal 要区分首年与续费。</p><p><strong>HFL 借鉴：</strong>按常规年费比价，首年促销单列。</p></article>
-<article class="market-card"><h4>Backblaze Personal Backup <a class="ref" href="#source-5" aria-label="查阅来源 5">[5]</a></h4><p>按台收费，不限备份容量，含版本历史。</p><p><strong>HFL 借鉴：</strong>Backblaze 按台收费；HFL 的套餐备份空间由同一账户下的设备合计使用，不是每台设备各有一份。</p></article>
-<article class="market-card"><h4>Synology C2 Backup <a class="ref" href="#source-6" aria-label="查阅来源 6">[6]</a></h4><p>多台电脑共享容量，提供文件和整机恢复。</p><p><strong>HFL 借鉴：</strong>HFL 可恢复已备份的文件或文件夹，不含整机或操作系统恢复。</p></article>
-</div>
-<details class="drilldown"><summary>展开同类备份价格与权益明细</summary><div class="table-wrap" role="region" aria-label="同类备份价格与权益明细" tabindex="0"><table>
-<thead><tr><th scope="col">竞品</th><th scope="col">公开价格、容量及权益</th><th scope="col">样本与比较口径</th></tr></thead>
+</ul><p>测试与发布要求见<a href="#validation">上线门槛与商业验证</a>。</p></details>
+<details class="drilldown" id="credit-research"><summary>展开套餐展示参考：积分与空间怎么讲</summary><ul>
+<li><strong>Adobe Photography：</strong>参考它将空间与月度生成积分分开列的做法。HFL 的备份空间持续占用，AI 积分按月发放、按任务消耗，两者不互相折算。<a class="ref" href="#source-15" aria-label="查阅来源 15">[15]</a></li>
+<li><strong>ChatCut：</strong>用具体任务解释积分大概能做什么，也写清哪些操作不扣积分。HFL 的备份、浏览快照和普通恢复不消耗 AI 积分。<a class="ref" href="#source-11" aria-label="查阅来源 11">[11]</a></li>
+<li><strong>Adobe Firefly、Microsoft 365：</strong>分别借鉴按任务举例和单列使用限制的做法。HFL 的用量示例不是保证；即使有积分，分析资料仍须符合空间限制。<a class="ref" href="#source-12" aria-label="查阅来源 12">[12]</a><a class="ref" href="#source-13" aria-label="查阅来源 13">[13]</a></li>
+</ul></details></section>
+<section class="report-section " aria-labelledby="market"><span class="section-index" aria-hidden="true">02</span><h2 id="market">竞品参照：为什么选 HFL？</h2>
+<h3 id="market-comparison-title">备份套餐比价</h3>
+<p>用 Duplicati 对照 100 GB 按台分配，用 Arq 对照多台设备共用大容量。HFL 列候选价，不按套餐承诺固定设备数；竞品列公开报价样本。</p>
+<div class="table-wrap market-comparison" role="region" aria-labelledby="market-comparison-title" tabindex="0"><table>
+<thead><tr><th scope="col">套餐</th><th scope="col">年费（美元）</th><th scope="col">设备与空间</th><th scope="col">备份与恢复</th><th scope="col">备份文档问答与汇总</th></tr></thead>
 <tbody>
-<tr><td data-label="竞品"><strong>IDrive Mini / Personal</strong> <a class="ref" href="#source-4" aria-label="查阅来源 4">[4]</a></td><td data-label="公开价格、容量及权益">Mini <strong>100 GB / 500 GB</strong>，年付月均约 <strong>$0.25 / $0.83</strong>；Personal <strong>5 TB</strong> 年付首年 <strong>$83.92</strong>、续费 <strong>$119.88</strong>，另有 <strong>$11.99/月</strong>；<strong>10 TB</strong> 年付首年 <strong>$125.88</strong>、续费 <strong>$179.88</strong>。</td><td data-label="样本与比较口径">Mini 的月均价格由年费折算；Personal 的 $11.99/月是独立的月付选项。</td></tr>
-<tr><td data-label="竞品"><strong>Backblaze Personal Backup</strong> <a class="ref" href="#source-5" aria-label="查阅来源 5">[5]</a></td><td data-label="公开价格、容量及权益"><strong>$9/月、$99/年或约 $189/两年，按台收费</strong>；Mac / Windows 自动备份，不限容量，含 1 年版本历史。</td><td data-label="样本与比较口径">同一账期覆盖两台电脑的费用为 $198/年；比较时先对齐设备数量。</td></tr>
-<tr><td data-label="竞品"><strong>Synology C2 Backup for Individuals</strong> <a class="ref" href="#source-6" aria-label="查阅来源 6">[6]</a></td><td data-label="公开价格、容量及权益">公开档位 <strong>500 GB / 1 TB / 2 TB</strong>；北美西雅图年付页面截图显示 <strong>$34.99/年起</strong>，未含 VAT。</td><td data-label="样本与比较口径">$34.99 是该地区截图的年付起价，不代表三档价格，也不是含税成交价。</td></tr>
+<tr class="hfl-option"><th scope="row">HFL Plus</th><td><strong>$59.90</strong><span class="price-label">候选价 · 按账户</span></td><td>同账户设备共用 <strong>100 GB</strong></td><td>定时备份目录；从历史快照恢复文件或目录，也可恢复到另一台已配置的在线电脑。<a class="ref" href="#source-2" aria-label="查阅来源 2">[2]</a></td><td>对选定的备份文档提问、做汇总；每月 <strong>1,000 AI 积分</strong>。</td></tr>
+<tr class="hfl-option"><th scope="row">HFL Pro</th><td><strong>$149.90</strong><span class="price-label">候选价 · 按账户</span></td><td>同账户设备共用 <strong>500 GB</strong></td><td>同 Plus。</td><td>同 Plus；每月 <strong>3,000 AI 积分</strong>。</td></tr>
+<tr><th scope="row">Duplicati Pro <a class="ref" href="#source-17" aria-label="查阅来源 17">[17]</a></th><td><strong>$24/台</strong><span class="price-label">两台 $48 · 按年付报价折算</span></td><td><strong>每台各有 100 GB</strong></td><td>文件备份与恢复，包含漏备提醒和远程管理。</td><td>未确认。公开权益列出的 AI 用于分析备份任务。</td></tr>
+<tr><th scope="row">Arq Premium <a class="ref" href="#source-16" aria-label="查阅来源 16">[16]</a></th><td><strong>$69.99</strong><span class="price-label">含托管存储</span></td><td>最多 5 台 Windows 或 Mac 共用 <strong>1 TB</strong></td><td>可以在网页打开备份副本，不是浏览在线电脑的原文件。</td><td>未确认。</td></tr>
 </tbody>
-</table></div></details>
-<h3>网盘与其他替代方案</h3>
-<div class="market-grid">
-<article class="market-card"><h4>百度网盘 <a class="ref" href="#source-10" aria-label="查阅来源 10">[10]</a></h4><p>文章样本：5 TB／¥268 连续包年。</p><p><strong>HFL 借鉴：</strong>看长期价格，不拿首购或扩容促销给 HFL 定价。</p></article>
-<article class="market-card"><h4>阿里云盘／夸克网盘 <a class="ref" href="#source-10" aria-label="查阅来源 10">[10]</a></h4><p>文章样本均有 8 TB 档，渠道和账期不完全相同。</p><p><strong>HFL 借鉴：</strong>大容量网盘可参考用户对空间的预期，但不能按网盘的每 TB 单价给 HFL 定价。</p></article>
-<article class="market-card"><h4>坚果云／123 云盘 <a class="ref" href="#source-10" aria-label="查阅来源 10">[10]</a></h4><p>文章样本覆盖同步类会员和大容量仓储套餐。</p><p><strong>HFL 借鉴：</strong>把历史版本恢复、备份空间和恢复传输分开说明。</p></article>
-<article class="market-card"><h4>Google AI Plus / Pro <a class="ref" href="#source-7" aria-label="查阅来源 7">[7]</a></h4><p>云存储和 AI 服务随套餐提供，但不是主机备份配额。</p><p><strong>HFL 借鉴：</strong>空间和 AI 积分分开列，用具体任务说明积分能做什么。</p></article>
-</div>
-<details class="drilldown"><summary>展开网盘与其他替代方案价格与权益明细</summary><div class="table-wrap" role="region" aria-label="网盘与其他替代方案价格与权益明细" tabindex="0"><table>
-<thead><tr><th scope="col">竞品</th><th scope="col">公开价格、容量及权益</th><th scope="col">样本与比较口径</th></tr></thead>
+</table></div>
+<p>「未确认」只指该套餐的公开资料；备份任务分析不等于备份文档问答。</p>
+<p><strong>只想备份：</strong>两台电脑各需 70 GB，Duplicati 两台 <strong>$48/年</strong>、每台各有 100 GB，够用；HFL Plus 候选价 <strong>$59.90/年</strong>、合计 100 GB，不够。只想要更大的共享空间，Arq 的 1 TB 比 HFL Pro 更大、年费更低。</p>
+<h3 id="market-alternatives-title">按需求选：其他替代方案</h3>
+<p>这些产品只和 HFL 对照具体用途，不比较备份年费或容量。</p>
+<div class="table-wrap" role="region" aria-labelledby="market-alternatives-title" tabindex="0"><table>
+<thead><tr><th scope="col">用户想做什么</th><th scope="col">可以选谁</th><th scope="col">什么时候考虑 HFL</th></tr></thead>
 <tbody>
-<tr><td data-label="竞品"><strong>百度网盘 SVIP</strong> <a class="ref" href="#source-3" aria-label="查阅来源 3">[3]</a><a class="ref" href="#source-10" aria-label="查阅来源 10">[10]</a></td><td data-label="公开价格、容量及权益">文章样本 <strong>5 TB／¥268 连续包年</strong>，作者首购 <strong>¥174</strong>；独立限时扩容截图：<strong>1 TB／1 年 ¥48、2 TB／1 年 ¥88</strong>。</td><td data-label="样本与比较口径">会员价格来自文章，扩容价格来自限时活动截图；扩容另计，不含在会员报价里。</td></tr>
-<tr><td data-label="竞品"><strong>阿里云盘／夸克网盘</strong> <a class="ref" href="#source-10" aria-label="查阅来源 10">[10]</a></td><td data-label="公开价格、容量及权益">文章样本：阿里云盘超级会员 <strong>8 TB／¥168 连续包年</strong>（单次包年 <strong>¥198</strong>）；夸克 SVIP <strong>8 TB／¥198/年</strong>。</td><td data-label="样本与比较口径">阿里云盘的连续包年与单次包年是不同报价；均为文章样本，不代表当前结账价。</td></tr>
-<tr><td data-label="竞品"><strong>坚果云／123 云盘</strong> <a class="ref" href="#source-10" aria-label="查阅来源 10">[10]</a></td><td data-label="公开价格、容量及权益">文章样本：坚果云个人专业版 <strong>¥199.9/年、42 GB</strong>，高级专业版 <strong>¥399.9/年、96 GB</strong>，容量含年付赠送。123 云盘仓储套餐示例 <strong>50 TB／¥329.9/年</strong>，空间与自用下载流量分别说明。</td><td data-label="样本与比较口径">坚果云示例容量含年付赠送；123 云盘样本是仓储套餐，不与个人同步会员直接比价。</td></tr>
-<tr><td data-label="竞品"><strong>Google AI Plus / Pro（美国）</strong> <a class="ref" href="#source-7" aria-label="查阅来源 7">[7]</a></td><td data-label="公开价格、容量及权益">截图：AI Plus <strong>$4.99/月、400 GB</strong>，AI Pro <strong>$19.99/月、5 TB</strong>；Pro 另列 <strong>$199.99/年</strong>。</td><td data-label="样本与比较口径">美国区截图样本；月付与年付单列，不用月费乘 12 代替实际年付报价。</td></tr>
+<tr><th scope="row">从另一台在线电脑取原文件</th><td>AnyDesk 这类远程访问工具。<a class="ref" href="#source-3" aria-label="查阅来源 3">[3]</a></td><td>除了平时取文件，还想给重要目录定时备份，让原电脑离线后也能恢复已备份的文件。</td></tr>
+<tr><th scope="row">对文档提问、做汇总</th><td>资料已在 Google Drive，可以考虑 Google AI Plus / Pro，具体 Gemini 功能以套餐和地区为准。<a class="ref" href="#source-7" aria-label="查阅来源 7">[7]</a></td><td>资料散在几台电脑上，想在管理目录备份的同一个地方，对选定的备份文档提问或做汇总。</td></tr>
+<tr><th scope="row">把系统和软件一起恢复</th><td>Synology C2 Backup 或 Acronis True Image。<a class="ref" href="#source-6" aria-label="查阅来源 6">[6]</a><a class="ref" href="#source-18" aria-label="查阅来源 18">[18]</a></td><td>如果只需找回已备份的文件和目录，可以考虑 HFL；需要整机恢复则不适合。</td></tr>
 </tbody>
-</table></div></details>
-<p class="decision-note"><strong>成本参照不混入零售套餐。</strong> Backblaze B2 截图标价 <strong>$6.95/TB/月</strong>，是对象存储费率，不是 Personal Backup 套餐，也不是 HFL 的实际成本。成本评估以 HFL 的实际仓库占用及恢复账单为准。<a class="ref" href="#source-9" aria-label="查阅来源 9">[9]</a></p>
-<p><strong>定价结论：</strong> Plus 的美元价格保留为测试起点。Pro 的 $149.90/年高于上述 IDrive 5 TB 续费和 Backblaze 单机年费，仅有 500 GB 和更多 Token 不足以证明值得升级。优先验证用户是否愿为<strong>指定目录按计划备份、按历史快照恢复目录、源设备离线时恢复到另一台设备</strong>付费，不把这些能力宣称为独有。<a class="ref" href="#source-2" aria-label="查阅来源 2">[2]</a><a class="ref" href="#source-4" aria-label="查阅来源 4 至 6">[4–6]</a></p>
-<h3 id="credit-research">积分与空间怎么展示</h3>
-<p>这三款用于参考额度的展示方式，不与 HFL 横向比价。</p>
-<div class="market-grid">
-<article class="market-card"><h4>Dropbox Plus <a class="ref" href="#source-14" aria-label="查阅来源 14">[14]</a></h4><p>直接在套餐里列出存储容量。</p><p><strong>HFL 借鉴：</strong>直接写出托管备份空间，并说明适合备份哪些资料，例如日常工作文件或大型项目资料。</p></article>
-<article class="market-card"><h4>Adobe Photography <a class="ref" href="#source-15" aria-label="查阅来源 15">[15]</a></h4><p>云存储与月度生成积分分开列。</p><p><strong>HFL 借鉴：</strong>托管备份空间按 GB 列出，AI 积分按月列出，两种额度不互相折算。</p></article>
-<article class="market-card"><h4>ChatCut <a class="ref" href="#source-11" aria-label="查阅来源 11">[11]</a></h4><p>用视频、图片等产出解释月度积分能做什么。</p><p><strong>HFL 借鉴：</strong>用具体任务解释每月积分，例如大约能做多少次简短问答或多文档分析。</p></article>
-</div>
-<details class="drilldown"><summary>展开补充参考：积分规则与使用限制</summary>
-<div class="table-wrap" role="region" aria-label="权益展示补充参考" tabindex="0"><table>
-<thead><tr><th scope="col">产品</th><th scope="col">权益怎么展示</th><th scope="col">HFL 借鉴什么</th></tr></thead>
-<tbody>
-<tr><th scope="row"><strong>ChatCut</strong> <a class="ref" href="#source-11" aria-label="查阅来源 11">[11]</a></th><td>手动剪辑、上传素材不扣 AI 积分。</td><td>明确哪些操作不扣积分：备份、浏览快照和普通恢复不消耗 AI 积分。</td></tr>
-<tr><th scope="row"><strong>Adobe Firefly</strong> <a class="ref" href="#source-12" aria-label="查阅来源 12">[12]</a></th><td>按任务或模型举例说明生成积分的消耗。</td><td>注明实际消耗随资料篇幅、回答长度和追问而变，示例次数不是保证。</td></tr>
-<tr><th scope="row"><strong>Microsoft 365</strong> <a class="ref" href="#source-13" aria-label="查阅来源 13">[13]</a></th><td>分别说明 Copilot 月度 AI 积分和部分功能的使用限制。</td><td>单独说明 AI 分析的资料空间限制：即使还有积分，也只能分析符合空间限制的资料。</td></tr>
-</tbody></table></div>
+</table></div>
+<h3>为什么买 HFL：平时少翻资料，出事后还能接着工作</h3>
+<p class="decision-note">如果项目资料散在几台电脑上，你可以从在线电脑找原文件，定时备份重要目录，再问 AI「这几份已备份的会议纪要有哪些待办？」原电脑坏了，就把已备份的项目目录恢复到另一台已配置的在线电脑。<strong>HFL 要卖的是在同一个地方找文件、用文档、出故障后恢复工作；不是更多 GB，也不是独家 AI。</strong><a class="ref" href="#source-2" aria-label="查阅来源 2">[2]</a></p>
+<p>如果现有的备份、远程访问和 AI 工具已经够用，就没有明显理由再买一份。需要验证的是：把这几件事放在同一个地方做，是否比继续用现有工具更省事，值得目标用户为 Plus 付 <strong>$59.90/年</strong>。<a href="#validation">查看实际使用和付费验证</a>。</p>
+<details class="drilldown"><summary>展开报价样本与来源说明</summary><ul>
+<li><strong>IDrive：</strong>Mini 100 / 500 GB 样本为 $2.95 / $9.95 年付。Personal 5 TB / 10 TB 年付首年样本为 $83.92 / $125.88，续费样本为 $119.88 / $179.88；$11.99/月是 5 TB 的独立月付选项。官方定价页复查曾返回 403，Personal 不是已复核的结账价。<a class="ref" href="#source-4" aria-label="查阅来源 4">[4]</a></li>
+<li><strong>Backblaze Personal Backup：</strong>备份不限容量，按台收费。年付样本为 $99/台，两台 $198/年；另有 $9/月或约 $189/两年，均按台计费。<a class="ref" href="#source-5" aria-label="查阅来源 5">[5]</a></li>
+<li><strong>Synology：</strong>起价来自北美西雅图年付页面截图，不代表每档成交价。<a class="ref" href="#source-6" aria-label="查阅来源 6">[6]</a></li>
+<li><strong>Arq 与 Duplicati：</strong>Arq 只比较含托管空间的 Premium，不混入自备存储的 Arq 7。Duplicati 年付按 $2/台/月折算，额外存储不计入两台电脑的算例；算例只比较套餐空间，不假设不同产品的备份实占相同。<a class="ref" href="#source-16" aria-label="查阅来源 16">[16]</a><a class="ref" href="#source-17" aria-label="查阅来源 17">[17]</a></li>
+<li><strong>Acronis：</strong>500 GB 只对照容量和恢复流程，不用首年促销推算常规续费。<a class="ref" href="#source-18" aria-label="查阅来源 18">[18]</a></li>
+</ul>
 </details>
-<p><strong>选择：独立备份配额＋AI 积分，不做通用积分池。</strong> 备份空间是跨月持续占用，AI 是按任务消耗。合并后，用户要理解已有备份是否每月重新扣分、AI 用尽会不会停备、降级后怎样处理历史快照。独立计量能让用户在购买前确认仓库容量，也能把 AI 积分用尽和备份仓库满额分开处理。</p>
 </section>
 <section class="report-section " aria-labelledby="validation"><span class="section-index" aria-hidden="true">03</span><h2 id="validation">上线门槛与商业验证</h2>
 <h3 class="validation-heading"><span aria-hidden="true">01</span>商业验证：现在可以开始</h3>
 <p>存量订阅尚未核实时，可以继续做用户访谈、套餐样卡测试和测试环境验证，不切换生产价格或配额。测试前先约定目标用户、成功标准和可接受的成本，不把点击或口头意愿当成付费转化。</p>
 <div class="steps" aria-label="候选套餐商业验证">
-<article class="step-card"><span class="step-no">01</span><div><h4>验证 Plus</h4><p>验证用户是否愿按原价 <strong>$5.99/月或 $59.90/年</strong> 购买 100 GB 托管备份。可先用不含 AI 的样卡判断备份本身的购买意愿；该样卡不是另一个候选套餐。</p><p class="step-check"><strong>观察</strong>首次恢复、定时备份、30 天后的仓库实际占用和付费转化。转化不理想时，区分容量不够、恢复价值没讲清和价格偏高。</p></div></article>
+<article class="step-card"><span class="step-no">01</span><div><h4>验证 Plus：为什么买，买后还用不用？</h4><p><strong>先测怎么讲：</strong>用同为 <strong>$59.90/年、100 GB</strong> 的两张样卡，一张讲找文件和备份恢复，另一张也讲 AI 问答与汇总。实际体验和购买条件一致；样卡只能验证怎么讲更有效，不能证明用户愿为 AI 多付钱。</p><p><strong>再测为什么买：</strong>让经常跨电脑找资料的用户，用自己选定的资料完成找原文件、定时备份、换电脑恢复和 AI 问答。记录他们考虑过的替代方案、在获准付费测试后是否按候选价实际购买、为什么买或不买，以及买后 30 天是否继续跨电脑找文件、用 AI。同期记录定时备份、首次恢复与实际空间占用。</p><p class="step-check"><strong>判断</strong>如果付费用户只用备份，就不能说找文件和 AI 的组合撑住了价差。点击、口头意愿和一次试用都不算付费证据。</p></div></article>
 <article class="step-card"><span class="step-no">02</span><div><h4>定向测试 Pro</h4><p>面向 100 GB 确实不够用的用户，验证是否愿为 <strong>500 GB 支付 $149.90/年</strong>，并记录为什么选择 HFL 而非其他备份产品。</p><p class="step-check"><strong>决策</strong>未达到预先约定的购买与成本标准，不发布新版 Pro，也不因此下架现行 Pro。</p></div></article>
 </div>
 <h3 class="validation-heading"><span aria-hidden="true">02</span>上线验收：正式销售前核对</h3>
@@ -602,6 +601,7 @@ footer{border-top:1px solid var(--line);padding:12px 0 24px;color:var(--muted);f
 <li><strong>AI 积分：</strong>核验月付和年付均按月刷新、未用不结转、实际扣减正确、失败或重试不重复扣减，以及积分用完不影响备份和普通恢复。按实际任务测量积分消耗，上线前更新估算示例。</li>
 <li><strong>成本：</strong>分别估算正常使用和接近满额时的集中恢复，记录恢复耗时与失败率。以扣除税费和支付手续费后的净收入，减去仓库占用、对象请求、恢复出流、AI 资料准备、模型及支持成本；支付手续费不再计入成本重复扣减。</li>
 </ul>
+<p>Backblaze B2 的截图标价 <strong>$6.95/TB/月</strong> 只作为对象存储费率参照，不是个人备份套餐价，也不是 HFL 的实际成本。<a class="ref" href="#source-9" aria-label="查阅来源 9">[9]</a></p>
 <h3 id="subscriber-transition" class="validation-heading"><span aria-hidden="true">03</span>存量订阅与切换规则（拟议）</h3>
 <ul>
 <li><strong>未核实不按零存量处理。</strong> 用生产计费记录与 Stripe 确认受影响的 Plus／Pro 订阅及当前权益。存量核实、切换规则和新购与存量场景验收均完成前，不切换生产价格或配额。</li>
@@ -630,22 +630,25 @@ footer{border-top:1px solid var(--line);padding:12px 0 24px;color:var(--muted);f
 <p><strong>Free 足够试用，Plus 适合少量重要文件，Pro 对低 AI 用户缺少升级理由。</strong> 现有 Pro 比 Plus 贵 <strong>$190/年</strong>，托管空间多 150 GB，Token 是 5 倍，公共网关配额不变；套餐卡没有说明新增容量适合保护哪些资料。问题不是单纯「容量偏小」，而是<strong>价格上涨没有对应到用户能感知的备份结果</strong>。</p>
 <p>产品已支持定时备份、保留快照，以及从快照恢复文件或文件夹。<a class="ref" href="#source-2" aria-label="查阅来源 2">[2]</a></p>
 </section>
-<section class="report-section " aria-labelledby="sources"><span class="section-index" aria-hidden="true">05</span><h2 id="sources">来源与核对口径</h2><ol>
+<section class="report-section " aria-labelledby="sources"><span class="section-index" aria-hidden="true">05</span><h2 id="sources">来源与核对口径</h2>
+<p>竞品对比依据厂商公开资料及文中标注的价格样本，仅比较套餐价格、权益和功能范围，不包含实际使用体验或恢复性能评测。</p>
+<ol>
 <li id="source-1">HyperFileLens <a href="https://hyperfilelens.com/zh/">中文官网</a>、<a href="https://hyperfilelens.com/">英文官网</a>；仓库正式价格 <code>tools/billing/personal-catalog.json</code>、官网权益定义 <code>website/.vitepress/theme/personalPlanCatalog.ts</code>、卡片展示 <code>website/.vitepress/theme/HomeSubscriptionPlans.vue</code>。官网与目录用于核对现状，未使用生产账号验证付款。</li>
-<li id="source-2">HyperFileLens <a href="https://hyperfilelens.com/docs/backup-restore/">备份与恢复</a>、<a href="https://hyperfilelens.com/zh/docs/backup-restore/policies">策略与保留</a>、<a href="https://hyperfilelens.com/docs/backup-restore/restore">文件恢复及恢复计划</a>、<a href="https://hyperfilelens.com/zh/docs/backup-restore/recover-to-new-host">恢复到新主机</a>、<a href="https://hyperfilelens.com/docs/product/">产品与 Insights 工作流</a>。</li>
-<li id="source-3"><a href="https://pan.baidu.com/buy/memberCenter#/privilege">百度网盘会员中心</a>、<a href="https://help.baidu.com/question?class=365&amp;id=1001964&amp;prod_id=29">百度用户服务中心的容量说明</a>，以及用户提供的个人账号扩容截图。扩容价格是截图所示限时促销，不是会员报价；企业网盘报价不计入个人套餐对比。</li>
-<li id="source-4"><a href="https://www.idrive.com/pricing">IDrive 官方定价页</a>（复查时直接访问返回 HTTP 403）。<a href="https://www.idrive.com/idrive/signup">IDrive 官方注册页</a>可交叉核对 Mini 年付报价（100 GB $2.95/年、500 GB $9.95/年），但也可能返回 403，且不完整覆盖表中的 Personal 报价。Mini 月均价为折算值，不是月度扣款；Personal 列原采集时的年付总额，$11.99/月是另列的月付选项，不视为本次已复核的结账价。</li>
+<li id="source-2">HyperFileLens <a href="https://hyperfilelens.com/zh/docs/backup-restore/prepare">接入主机与浏览源端目录</a>、<a href="https://hyperfilelens.com/docs/backup-restore/">备份与恢复</a>、<a href="https://hyperfilelens.com/zh/docs/backup-restore/policies">策略与保留</a>、<a href="https://hyperfilelens.com/docs/backup-restore/restore">文件恢复及恢复计划</a>、<a href="https://hyperfilelens.com/zh/docs/backup-restore/recover-to-new-host">恢复到新主机</a>、<a href="https://hyperfilelens.com/zh/docs/insights/copilot">选定快照文件后使用 AI Copilot</a>。</li>
+<li id="source-3"><a href="https://support.anydesk.com/docs/file-manager-and-file-transfer">AnyDesk 官方文件管理器与文件传输文档</a>，只用于核对远程文件访问场景。</li>
+<li id="source-4"><a href="https://www.idrive.com/pricing">IDrive 官方定价页</a>（复查时直接访问返回 HTTP 403）。<a href="https://www.idrive.com/idrive/signup">IDrive 官方注册页</a>可交叉核对 Mini 年付报价（100 GB $2.95/年、500 GB $9.95/年），但也可能返回 403，且不完整覆盖表中的 Personal 报价。Personal 列原采集时的年付总额，$11.99/月是另列的月付选项，不视为本次已复核的结账价。<a href="https://www.idrive.com/idrive-mcp-for-ai-agents">IDrive 的 AI 工具接入说明</a>不作为 Mini 或 Personal 自带权益的依据。</li>
 <li id="source-5">Backblaze <a href="https://www.backblaze.com/cloud-backup/personal">个人备份</a>及<a href="https://www.backblaze.com/cloud-backup/pricing">计算机备份定价</a>（月付、年付、两年付及 1 年版本历史权益）；<a href="https://www.backblaze.com/cloud-backup/features/external-drive-backup">外置盘、NAS 与版本保留说明</a>。</li>
 <li id="source-6"><a href="https://c2.synology.com/en-us/pricing/backup/personal">Synology C2 Backup for Individuals 方案及恢复范围</a>、<a href="https://kb.synology.com/en-br/C2/tutorial/Schedule_backups_C2_Backup">多设备备份策略说明</a>，以及用户提供的年付报价截图。起价不代表每档的成交价。</li>
-<li id="source-7"><a href="https://one.google.com/about/plans?gl=US&amp;hl=en-US">Google One 美国区方案</a>、<a href="https://one.google.com/about/google-ai-plans/?gl=US&amp;hl=en">Google AI 年付价格</a>，以及用户提供的美国区月付报价截图。</li>
-<li id="source-8">已核对个人版计费与配额、订阅到期后的恢复判定，以及恢复目标和任务状态的相关源码。生产结账、实际生效的配额及恢复行为仍待上线验收。</li>
+<li id="source-7"><a href="https://one.google.com/about/google-ai-plans/">Google AI Plus / Pro 官方套餐说明</a>，用于核对 Gemini 的文档处理场景，不作为 HFL 备份定价依据；具体可用功能以对应套餐和地区为准。</li>
+<li id="source-8" value="8">已核对个人版计费与配额、订阅到期后的恢复判定，以及恢复目标和任务状态的相关源码。生产结账、实际生效的配额及恢复行为仍待上线验收。</li>
 <li id="source-9"><a href="https://www.backblaze.com/cloud-storage/pricing">Backblaze B2 云对象存储定价</a>与用户提供的报价截图；B2 与按电脑授权的 Personal Backup 分列。</li>
-<li id="source-10">少数派<a href="https://sspai.com/post/121117">《一起盘算盘算，2026 到底哪家盘划算？》</a>。国内网盘数字是文章样本，未逐项复核当前结账价；不把首购、连续订阅、单次包年和扩容促销合并排名。</li>
-<li id="source-11"><a href="https://chatcut.io/zh/pricing">ChatCut 套餐价格</a>与<a href="https://chatcut.io/zh/docs/plans-and-credits">套餐与积分说明</a>。</li>
+<li id="source-11" value="11"><a href="https://chatcut.io/zh/pricing">ChatCut 套餐价格</a>与<a href="https://chatcut.io/zh/docs/plans-and-credits">套餐与积分说明</a>。</li>
 <li id="source-12"><a href="https://www.adobe.com/products/firefly/plans.html">Adobe Firefly 套餐对比</a>与<a href="https://www.adobe.com/ai/overview/generative-credits">生成积分说明</a>。</li>
 <li id="source-13"><a href="https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products">Microsoft 365 套餐对比</a>与<a href="https://support.microsoft.com/en-us/microsoft-365-copilot/ai-credits-and-limits-for-microsoft-365-subscriptions">个人订阅 AI 积分与限制</a>。</li>
-<li id="source-14"><a href="https://www.dropbox.com/plans">Dropbox 套餐对比</a>。</li>
-<li id="source-15"><a href="https://www.adobe.com/creativecloud/photography/apps.html">Adobe Photography 套餐与应用</a>。</li>
+<li id="source-15" value="15"><a href="https://www.adobe.com/creativecloud/photography/apps.html">Adobe Photography 套餐与应用</a>。</li>
+<li id="source-16"><a href="https://www.arqbackup.com/pricing/">Arq 官方价格页</a>。Premium 含备份存储；Arq 7 是自备存储的软件授权。</li>
+<li id="source-17"><a href="https://duplicati.com/pricing">Duplicati 官方价格与权益页</a>列出 Pro 的 AI 备份分析。年付金额按官网年付月均价折算，存储额度按台计算。</li>
+<li id="source-18"><a href="https://www.acronis.com/en/products/true-image/features/online-backup/">Acronis 官方个人云备份与 Advanced 套餐页</a>用于核对容量和恢复权益，页面促销不作为固定配置的续费报价。<a href="https://www.acronis.com/en/products/true-image/features/active-protection/">Active Protection 说明</a>用于核对勒索软件防护用途。</li>
 </ol>
 </section><a class="back" href="#top">回到顶部 ↑</a></main>
 </div>
