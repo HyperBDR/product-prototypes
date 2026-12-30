@@ -1,7 +1,7 @@
 {
   "id": "aws-marketplace-onboarding",
   "name": "AWS Marketplace SaaS 订阅开通",
-  "description": "当前多产品订阅开通原型的独立 HTML 导出：保留源页面布局、样式、文案、帮助、按钮、预览数据和交互。仅内嵌资源并将网络传输替换为本地 Mock。",
+  "description": "独立的中英文交互原型，演示 HyperBDR、HyperMotion 和 HyperFileLens 的 AWS Marketplace 订阅接收、订阅与账号审核及权益发放。账号授权和发放结果均为本地模拟。",
   "status": "review",
   "tags": [
     "aws-marketplace",
