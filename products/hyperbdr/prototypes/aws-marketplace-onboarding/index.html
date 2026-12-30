@@ -62,7 +62,6 @@ globalThis.I18n = (() => {
     "The product sign-in window was blocked. Allow pop-ups for this site and try again.": "产品登录窗口被浏览器拦截，请允许此站点打开新窗口后重试。",
     "Purchase credentials stay on the server. Review the verified product account before confirming.": "购买凭证仅在服务端处理。请在确认前核对已验证的产品账号。",
     "Review subscription and account": "核对订阅与账号",
-    "Confirm entitlement delivery": "发放权益",
     "Issue entitlements": "发放权益",
     "Entitlement recipient account": "权益接收账号",
     "Review your AWS subscription, then sign in on the product site. Check the verified account that comes back before confirming license issuance.": "核对 AWS 订阅后，前往产品网站登录。确认发放授权前，请核对返回的已验证账号。",
@@ -161,7 +160,7 @@ globalThis.I18n = (() => {
     "Cloud subscriptions.": "云上订阅，",
     "Company / Tenant name": "企业 / 租户名称",
     "Complete onboarding": "完成接入",
-    "Confirm and issue entitlements": "确认发放权益",
+    "Confirm issuance": "确认发放权益",
     "Confirm account email": "确认账号邮箱",
     ". Confirm that this is the registered product account email.": "。请确认这是产品账号的已注册邮箱。",
     "Confirm link": "确认绑定",
@@ -1276,13 +1275,6 @@ input[type=checkbox], input[type=radio] { accent-color: var(--color-primary); cu
 .recipient-summary { background: var(--color-primary-tint); border: 1px solid var(--color-primary-border); border-radius: 8px; padding: 16px; margin: 22px 0; }
 .recipient-summary span { display: block; color: #8896a8; font-size: 10px; margin-bottom: 7px; }
 .recipient-summary strong { color: #526b85; font-size: 14px; font-weight: 500; overflow-wrap: anywhere; }
-.email-stage-actions {
-  display: flex; flex: 0 0 auto; align-items: stretch; justify-content: flex-start; gap: var(--account-actions-gap);
-  padding-block: 14px 22px;
-  border-block-start: 1px solid var(--line);
-  background: #fff;
-}
-.email-stage-actions .secondary { min-inline-size: 0; text-align: center; }
 .formal-stage-navigation {
   flex: 0 0 auto;
   display: grid;
@@ -1327,14 +1319,6 @@ input[type=checkbox], input[type=radio] { accent-color: var(--color-primary); cu
 .formal-stage-actions .secondary { min-height: 36px; padding: 8px 14px; font-size: 11px; white-space: nowrap; }
 .formal-stage-actions .primary { min-width: 116px; }
 .formal-stage-actions .secondary { min-width: 80px; }
-.issuance-recipient {
-  margin: 0 0 var(--review-inset);
-}
-.issuance-recipient .email-stage-actions {
-  border-block-start: 0;
-  background: transparent;
-  padding: 0;
-}
 .subscription-review-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
 .subscription-review-heading h2 { margin: 0; }
 .subscription-review-heading .text-button { white-space: nowrap; }
@@ -1351,8 +1335,6 @@ input[type=checkbox], input[type=radio] { accent-color: var(--color-primary); cu
 }
 .email-purchase-details { margin-top: 16px; }
 @media (max-width: 640px) {
-  .email-stage-actions { flex-direction: column-reverse; align-items: center; gap: 9px; padding-block: 12px; }
-  .email-stage-actions .secondary { inline-size: min(100%, var(--stage-primary-width)); }
   .prototype-subscription-action, .prototype-account-link-action, .subscription-inline-action, .account-link-action {
     margin-block-start: 32px;
   }
@@ -1363,18 +1345,6 @@ input[type=checkbox], input[type=radio] { accent-color: var(--color-primary); cu
   .prototype-subscription-action .primary, .prototype-account-link-action .primary, .subscription-inline-action .primary, .account-link-action .primary {
     min-height: 44px; padding: 11px 16px;
   }
-  .email-panel.subscription-stage .purchase-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-column: 1 / -1; grid-row: 2; gap: 13px 16px; margin: 10px 0 0; text-align: left; }
-  .email-panel.subscription-stage .purchase-facts > div { display: block; margin: 0; }
-  .email-panel.subscription-stage .purchase-facts dt { display: block; margin-bottom: 4px; }
-  .email-panel.subscription-stage .purchase-facts dd { text-align: left; font-size: var(--panel-small, 11px); }
-}
-@media (max-width: 640px) and (max-height: 700px) {
-  .email-stage-actions {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: stretch; gap: 8px; padding-block: 8px;
-  }
-  .email-stage-actions .secondary { inline-size: 100%; }
-  .email-stage-actions :is(.primary, .secondary) { padding-inline: 8px; text-wrap: balance; }
 }
 .timeline-title { font-size: 12px; font-weight: 500; margin: 26px 0 18px; }
 .timeline { list-style: none; padding: 0; margin: 0; }
@@ -1631,13 +1601,22 @@ input[type=checkbox], input[type=radio] { accent-color: var(--color-primary); cu
 .token-receipt-facts { margin: 24px 0; text-align: left; }
 .token-receipt-facts dd { overflow-wrap: anywhere; }
 .aws-direct-code { overflow-wrap: anywhere; }
-/* Scale the shared onboarding content without changing the outer shell or preview controls. */
+/* Size the shared frame from the space left by the actual header and footer,
+   including the preview dock clearance. Keep a usable scroll area at high zoom. */
+body:has(.three-step-panel) { block-size: 100dvh; }
+#app:has(.three-step-panel) { align-items: stretch; min-block-size: 432px; }
+.onboarding-layout:has(> .three-step-panel) {
+  display: grid;
+  grid-template-rows: min(620px, 100%);
+  align-content: center;
+}
+/* Shared onboarding content; nothing in a step sets the frame dimensions. */
 .three-step-panel {
   --panel-small: 13px;
   --panel-text: 15px;
   --panel-muted: #626f83;
   --review-inset: 16px;
-  --review-gap: 16px;
+  --review-gap: clamp(10px, 1.5dvh, 16px);
   --review-width: 700px;
   --account-card-padding: clamp(14px, 2vw, 20px);
   --account-card-gap: 14px;
@@ -1647,8 +1626,8 @@ input[type=checkbox], input[type=radio] { accent-color: var(--color-primary); cu
   --step-size: 30px;
   display: flex;
   flex-direction: column;
-  /* Use the contract-review frame as the shared size for every step. */
-  height: clamp(480px, calc(100dvh - 144px), 800px);
+  align-self: stretch;
+  min-block-size: 0;
 }
 /* Give each marker its own centered column, independent of the label length. */
 .three-step-panel > .stepper {
@@ -1681,7 +1660,7 @@ input[type=checkbox], input[type=radio] { accent-color: var(--color-primary); cu
 .three-step-panel .receipt-product strong { font-size: 21px; }
 .three-step-panel .receipt-product small,
 .three-step-panel .purchase-facts dt,
-.three-step-panel .receipt-bottom { font-size: var(--panel-small); color: var(--panel-muted); }
+.three-step-panel .receipt-bottom { margin-block-start: 0; font-size: var(--panel-small); color: var(--panel-muted); }
 .three-step-panel .purchase-facts dd { font-size: 14px; color: #526177; }
 .three-step-panel .receipt-status { font-size: 14px; color: var(--panel-muted); }
 .three-step-panel .receipt-status.ready { color: #217a62; }
@@ -1710,7 +1689,7 @@ input[type=checkbox], input[type=radio] { accent-color: var(--color-primary); cu
   overflow-wrap: anywhere;
 }
 
-/* Reserve one responsive frame for all three steps; long content scrolls inside it. */
+/* Keep the stepper in place when a panel needs to scroll. */
 .three-step-panel > .stepper, .three-step-panel > .brand-notice { flex-shrink: 0; }
 .three-step-panel > .panel-body { flex: 1; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; }
 .three-step-panel .work-area {
@@ -1718,72 +1697,60 @@ input[type=checkbox], input[type=radio] { accent-color: var(--color-primary); cu
   align-items: stretch;
 }
 .three-step-panel .fulfillment-screen > .product-account-card:first-child { margin-block-start: 0; }
-/* Dock the issuance controls outside the review's scroll region. */
-.three-step-panel > .panel-body:has(.issuance-form) {
+
+/* Extra entitlements scroll inside their own row, not behind the account card. */
+.three-step-panel > .panel-body:has(:is(.subscription-review, .issuance-form)) {
   grid-template-rows: minmax(0, 1fr);
-  overflow: clip;
-  scrollbar-gutter: auto;
 }
-.three-step-panel > .panel-body > .work-area:has(> .issuance-form) {
-  flex: 1 1 0;
+.three-step-panel .work-area:has(> :is(.subscription-review, .issuance-form)) {
+  flex: 1 1 auto;
   min-block-size: 0;
-  padding-block: var(--review-inset) 0;
+  padding-block: var(--review-inset);
 }
-.issuance-form { display: flex; flex-direction: column; width: 100%; max-width: var(--review-width); min-width: 0; }
-.issuance-review-content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--review-gap);
-  flex: 1 1 0;
-  min-block-size: 0;
-  padding-block-end: var(--review-gap);
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
-  scroll-padding-block: 8px;
-}
-.issuance-review-content > * { flex-shrink: 0; margin: 0; }
-.issuance-review-content:focus-visible { outline-offset: -3px; }
-@media (min-width: 641px) {
-  .three-step-panel > .panel-body:has(.issuance-form) > .receipt { overflow-y: auto; }
-}
-/* Constrain the review to the panel so long entitlement lists do not push
-   the account card out of the bottom slot. */
-.three-step-panel:has(.subscription-review) { min-block-size: min-content; }
-.three-step-panel > .panel-body:has(.subscription-review) {
-  grid-template-rows: minmax(min-content, 1fr);
-  min-block-size: auto;
-  overflow: visible;
-}
-.three-step-panel .subscription-review {
-  display: flex;
-  flex-direction: column;
-  gap: var(--review-gap);
+.three-step-panel :is(.subscription-review, .issuance-form) {
+  --entitlement-row-min: 0px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows:
+    [refresh] max-content [summary] max-content
+    [entitlements] minmax(var(--entitlement-row-min), max-content)
+    [messages] max-content [account] max-content;
+  align-content: start;
+  width: 100%;
   max-width: var(--review-width);
-  container-type: inline-size;
+  min-width: 0;
 }
-.three-step-panel .subscription-review > * { flex-shrink: 0; }
-.three-step-panel .subscription-review > :is(.subscription-contents, .subscription-review-heading) { margin: 0; }
-.three-step-panel :is(.subscription-review, .issuance-review-content) > .subscription-contents:has(> .subscription-contents-viewport) {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 0;
+.three-step-panel :is(.subscription-review, .issuance-form):has(.subscription-contents-rows) {
+  --entitlement-row-min: 61px; /* Leave 60px to scroll above the bottom border. */
+}
+.three-step-panel .subscription-review-heading {
+  grid-row: refresh;
+  margin: 0 0 var(--review-gap);
+}
+.issuance-review-content {
+  display: grid;
+  grid-row: summary / account;
+  grid-template-rows: subgrid;
+}
+.issuance-messages { grid-row: messages; }
+.issuance-messages:has(> :not([hidden])) { display: grid; gap: 8px; padding-block-start: var(--review-gap); }
+.issuance-messages > * { margin: 0; }
+.three-step-panel :is(.subscription-review, .issuance-review-content) > .subscription-contents {
+  grid-row: summary / messages;
+  margin: 0;
+}
+.subscription-contents:has(> .subscription-contents-rows) {
+  display: grid;
+  grid-template-rows: subgrid;
   border: 0;
   background: none;
   overflow: visible;
 }
-.subscription-contents:has(> .subscription-contents-viewport) > .subscription-contents-header {
-  flex-shrink: 0;
+.subscription-contents:has(> .subscription-contents-rows) > .subscription-contents-header {
   border: 1px solid var(--line);
   border-radius: 12px 12px 0 0;
 }
-.subscription-contents-viewport {
-  /* A long list must not raise the frame's intrinsic minimum height. */
-  flex: 1 1 0;
-  min-block-size: 73px;
-  contain: size;
-}
 .subscription-contents-rows {
-  max-block-size: 100%;
   overflow-y: auto;
   overscroll-behavior-y: contain;
   background: #fff;
@@ -1792,14 +1759,11 @@ input[type=checkbox], input[type=radio] { accent-color: var(--color-primary); cu
   border-radius: 0 0 12px 12px;
 }
 .subscription-contents-rows:focus-visible { outline-offset: -3px; }
-/* Keep a consistent account slot for typical copy, without a second scrollbar. */
-.three-step-panel .subscription-review > .product-account-card {
-  min-block-size: 190px;
-  margin: auto 0 0;
-  padding-block: 16px;
-}
-.three-step-panel .issuance-recipient {
-  min-block-size: 190px;
+/* The account follows the visible list, even when the left receipt is taller. */
+.three-step-panel :is(.subscription-review > .product-account-card, .issuance-recipient) {
+  grid-row: account;
+  min-block-size: 174px;
+  margin: var(--review-gap) 0 0;
   padding-block: 16px;
 }
 .three-step-panel .subscription-review .product-account-content {
@@ -1818,27 +1782,32 @@ input[type=checkbox], input[type=radio] { accent-color: var(--color-primary); cu
   font-size: var(--panel-small);
   margin-block-start: 7px;
 }
-.three-step-panel .subscription-review .product-account-actions { margin-block-start: 10px; }
-.three-step-panel .issuance-recipient .product-account-actions { margin-block-start: 10px; }
-/* Paired actions keep the same visual weight while leaving room for the
-   account card and the issuance review content. */
-.three-step-panel .subscription-review .product-account-actions > :is(.primary, .secondary),
-.three-step-panel .issuance-form .email-stage-actions > :is(.primary, .secondary) {
-  flex: 0 0 clamp(160px, 12vw, 190px);
-  inline-size: clamp(160px, 12vw, 190px);
-  min-inline-size: 0;
+.three-step-panel :is(.subscription-review, .issuance-recipient) .product-account-actions {
+  --review-action-width: 204px;
+  margin-block-start: 10px;
 }
-@media (max-width: 640px), (min-height: 701px) {
-  @container (max-width: 510px) {
-    .three-step-panel :is(.subscription-review > .product-account-card, .issuance-recipient) { min-block-size: 240px; }
-  }
+/* Wrap whole buttons instead of their labels when there is not room for a pair. */
+.three-step-panel :is(.subscription-review, .issuance-recipient) .product-account-actions > :is(.primary, .secondary) {
+  flex: 0 0 auto;
+  inline-size: min(100%, var(--review-action-width));
+  min-inline-size: 0;
+  padding-inline: 12px;
+  gap: 8px;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.three-step-panel :is(.subscription-review, .issuance-recipient) .product-account-actions .icon { flex-shrink: 0; }
+@media (min-width: 901px) and (max-height: 700px) {
+  .three-step-panel :is(.subscription-review > .product-account-card, .issuance-recipient) { min-block-size: 0; padding-block: 12px; }
+  .three-step-panel :is(.subscription-review, .issuance-review-content) .subscription-contents-header { gap: 10px; padding-block: 12px; }
+  .three-step-panel :is(.subscription-review, .issuance-review-content) .entitlement-card { padding-block: 10px; }
 }
 @media (min-width: 641px) and (max-height: 700px) {
-  .three-step-panel:has(.subscription-review), .three-step-panel:has(.issuance-form) { --review-inset: 10px; }
-  .three-step-panel:has(.subscription-review) > .stepper, .three-step-panel:has(.issuance-form) > .stepper { padding-block-end: 8px; }
-  .three-step-panel > .panel-body:has(.subscription-review) .purchase-facts { margin-block: 16px 12px; row-gap: 12px; }
-  .three-step-panel > .panel-body:has(.subscription-review) .receipt-status { margin-block-end: 6px; }
-  .three-step-panel > .panel-body:has(.subscription-review) .receipt-bottom { line-height: 1.55; }
+  .three-step-panel { --review-inset: 10px; }
+  .three-step-panel > .stepper { padding-block-end: 8px; }
+  .three-step-panel .receipt-verified .purchase-facts { margin-block: 16px 12px; row-gap: 12px; }
+  .three-step-panel .receipt-verified .receipt-status { margin-block-end: 6px; }
+  .three-step-panel .receipt-verified .receipt-bottom { line-height: 1.55; }
 }
 .three-step-panel > .token-receipt-body {
   display: flex;
@@ -1894,37 +1863,29 @@ html[data-prototype-navigation="true"] .toast { bottom: calc(var(--prototype-doc
   .onboarding-panel:not(.three-step-panel):not(:has(.tenant-card:nth-child(3))) > .panel-body { min-height: 0; overflow-y: auto; scrollbar-gutter: stable; }
 }
 @media (min-width: 641px) {
-  /* Match the account card's text inset, reducing it if the button row is tight. */
-  .issuance-form > .email-stage-actions {
-    padding-inline-start: clamp(0px, calc(100% - 288px),
-      calc(1px + var(--account-card-padding) + var(--account-icon-size) + var(--account-card-gap)));
-  }
-  .three-step-panel .issuance-form .email-stage-actions > :is(.primary, .secondary) {
-    flex-shrink: 1;
-    overflow-wrap: anywhere;
-  }
   .three-step-panel > .panel-body { grid-template-columns: clamp(254px, 22.5vw, 296px) minmax(0, 1fr); }
-  /* Anchor the Marketplace identity and the first content card to one row. */
   .three-step-panel > .panel-body > :is(.receipt, .work-area) { padding-block-start: clamp(24px, 2.05vw, 40px); }
-  .three-step-panel > .panel-body:has(.subscription-review) > :is(.receipt, .work-area) { padding-block: var(--review-inset); }
-  .three-step-panel > .panel-body:has(.issuance-form) > .receipt { padding-block: var(--review-inset); }
+  /* Verified purchase details use the review inset regardless of the current screen. */
+  .three-step-panel > .panel-body > .receipt-verified { align-self: start; padding-block: var(--review-inset); }
+  .three-step-panel > .panel-body > .work-area:has(> :is(.subscription-review, .issuance-form)) { padding-block: var(--review-inset); }
+}
+@media (max-width: 1100px) {
+  .onboarding-layout:has(> .three-step-panel) { grid-template-columns: minmax(0, 1fr); }
 }
 @media (min-width: 641px) and (max-width: 900px) {
-  /* The header becomes two rows before the main layout switches to mobile. */
-  .three-step-panel {
-    --stage-primary-width: clamp(160px, calc(50vw - 160px), 240px);
-    height: clamp(420px, calc(100dvh - 220px), 760px);
-  }
+  .three-step-panel { --stage-primary-width: clamp(160px, calc(50vw - 160px), 240px); }
+}
+@media (max-width: 900px) {
+  /* Allow for wrapped text and stacked actions in the narrower frame. */
+  .onboarding-layout:has(> .three-step-panel) { grid-template-rows: min(660px, 100%); }
 }
 @media (max-width: 640px) {
+  #app:has(.three-step-panel) { min-block-size: 340px; }
+  .onboarding-layout:has(> .three-step-panel) { align-content: start; }
   .three-step-panel {
     --step-size: 28px;
     --review-gap: 12px;
     --stage-primary-width: clamp(168px, calc(50vw - 12px), 280px);
-    height: max(480px, calc(100dvh - 120px));
-  }
-  html[data-prototype-navigation="true"] .three-step-panel:has(.issuance-form) {
-    height: max(480px, calc(100dvh - 120px - var(--prototype-dock-clearance)));
   }
   .three-step-panel > .stepper { padding-block: 14px; }
   .three-step-panel > .stepper > li { font-size: 14px; }
@@ -1932,10 +1893,15 @@ html[data-prototype-navigation="true"] .toast { bottom: calc(var(--prototype-doc
   .three-step-panel .receipt-product { gap: 8px; }
   .three-step-panel .receipt-product strong { font-size: 18px; }
   .three-step-panel > .panel-body > * { flex-shrink: 0; }
-  .three-step-panel.subscription-stage .receipt { padding-block: 14px; }
-  .three-step-panel.subscription-stage .purchase-facts { row-gap: 10px; margin-top: 7px; }
-  .three-step-panel .work-area:has(> .subscription-review) { flex: 1 1 0; padding-block: var(--review-inset); }
-  .three-step-panel .work-area:has(> .issuance-form) { padding-block-end: 0; }
+  .three-step-panel .receipt-verified { padding-block: 14px; }
+  .three-step-panel .receipt-verified .purchase-facts { margin-block-start: 7px; }
+  .email-panel .receipt-verified .purchase-facts {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-column: 1 / -1; grid-row: 2;
+    gap: 10px 16px; text-align: left;
+  }
+  .email-panel .receipt-verified .purchase-facts > div { display: block; }
+  .email-panel .receipt-verified .purchase-facts dt { display: block; margin-bottom: 4px; }
+  .email-panel .receipt-verified .purchase-facts dd { text-align: left; font-size: var(--panel-small); }
   .subscription-contents-header { gap: 10px; padding-block: 12px; }
   .contract-overview { column-gap: 16px; }
   .entitlement-card { padding-block: 12px; }
@@ -1966,15 +1932,8 @@ html[data-prototype-navigation="true"] .toast { bottom: calc(var(--prototype-doc
 }
 @media (max-width: 480px) {
   .three-step-panel { --review-gap: 8px; --review-inset: 8px; }
-  .three-step-panel .work-area:has(.product-account-card):not(:has(> .subscription-review)) { padding-block: 8px; }
-  .three-step-panel .product-account-actions { justify-content: center; }
-  .three-step-panel .product-account-actions:has(.primary) .secondary { inline-size: min(100%, var(--stage-primary-width)); }
-  .three-step-panel .work-area:has(> .issuance-form) { padding-block-end: 0; }
-  .three-step-panel .work-area:has(> .issuance-form):not(:has(> .subscription-review)) { padding-block-end: 0; }
-  .three-step-panel .subscription-review .product-account-actions > :is(.primary, .secondary),
-  .three-step-panel .issuance-form .email-stage-actions > :is(.primary, .secondary) {
-    flex: 1 1 100%;
-    inline-size: 100%;
+  .three-step-panel :is(.subscription-review, .issuance-recipient) .product-account-actions {
+    --review-action-width: 100%;
   }
 }
 .oauth-provider {
@@ -2437,7 +2396,7 @@ function receipt(view = state) {
   const context = view.context;
   const purchase = view.poc && !context?.verification?.resolved ? null : context?.purchase;
   const ready = context?.status === 'ready' || context?.verification?.resolved === true;
-  return `<aside class="receipt">
+  return `<aside class="receipt${ready ? ' receipt-verified' : ''}">
     <div class="receipt-heading"><span class="aws-wordmark">aws<span aria-hidden="true"></span></span><span>Marketplace</span></div>
     <div class="receipt-product"><div class="product-icon">${productMark()}</div><div><strong>${productName()}</strong><small>${t("SaaS Contract")}</small></div></div>
     <dl class="purchase-facts">
@@ -2505,7 +2464,7 @@ function productAccountCard(view, { preview = false, failure = '' } = {}) {
       ${error ? `<div class="form-error" role="alert">${escapeHTML(error)}</div>` : ''}`,
     actions: `${homepageLink}${signInButton}
       ${view === state && !oauthAvailable && !account ? `<button type="button" class="text-button" data-action="support">${t("Contact support")}</button>` : ''}
-      ${canReviewDelivery ? `<button type="button" class="primary" data-action="review-recipient">${t("Confirm entitlement delivery")} ${icon('arrow')}</button>` : ''}`,
+      ${canReviewDelivery ? `<button type="button" class="primary" data-action="review-recipient">${t("Issue entitlements")} ${icon('arrow')}</button>` : ''}`,
   });
 }
 function accountIdentity(account) {
@@ -2716,10 +2675,12 @@ function emailFulfillment({
   if (stage === 'confirm' && email) {
     const canSubmit = preview || (available && view.productOAuthAvailable === true && Boolean(view.context?.submissionToken));
     return `<form class="fulfillment-screen issuance-form" id="${preview ? 'preview-fulfillment-form' : 'fulfillment-form'}">
-      <div class="issuance-review-content" role="region" aria-labelledby="issuance-title" tabindex="0">
+      <div class="issuance-review-content" role="region" aria-labelledby="issuance-title">
         ${subscriptionContents(view, { scrollable: true, headingId: 'issuance-title' })}
-        ${failure ? `<div class="form-error" role="alert" tabindex="-1">${escapeHTML(failure)}</div>` : formError()}
-        ${canSubmit ? '' : `<div class="info-box fulfillment-unavailable" role="status">${icon('info')}<p>${available ? errors.invalid_purchase_token : t("The licensing service is unavailable. Issuance cannot be submitted yet. Try again later or contact support.")}</p></div>`}
+        <div class="issuance-messages">
+          ${failure ? `<div class="form-error" role="alert" tabindex="-1">${escapeHTML(failure)}</div>` : formError()}
+          ${canSubmit ? '' : `<div class="info-box fulfillment-unavailable" role="status">${icon('info')}<p>${available ? errors.invalid_purchase_token : t("The licensing service is unavailable. Issuance cannot be submitted yet. Try again later or contact support.")}</p></div>`}
+        </div>
       </div>
       <section class="product-account-card issuance-recipient" aria-labelledby="issuance-recipient-title">
         <div class="product-account-icon">${icon('check')}</div>
@@ -2729,7 +2690,7 @@ function emailFulfillment({
             ${account.username ? `<dt>${t("Username:")}</dt><dd class="confirmed-username">${escapeHTML(account.username)}</dd>` : ''}
             <dt>${t("Email:")}</dt><dd class="confirmed-email">${escapeHTML(email)}</dd>
           </dl>
-          <div class="email-stage-actions product-account-actions"><button type="button" class="secondary" data-action="recipient-back">${icon('arrowLeft')} ${t("Back: Review account")}</button><button class="primary" type="submit" ${canSubmit ? '' : 'disabled'}>${t("Confirm and issue entitlements")}</button></div>
+          <div class="email-stage-actions product-account-actions"><button type="button" class="secondary" data-action="recipient-back">${icon('arrowLeft')} ${t("Back: Review account")}</button><button class="primary" type="submit" ${canSubmit ? '' : 'disabled'}>${t("Confirm issuance")}</button></div>
         </div>
       </section>
     </form>`;
@@ -2827,7 +2788,7 @@ function subscriptionContents(view = state, { scrollable = false, headingId = ''
       ${contractOverview(view.context?.purchase)}
     </header>
     ${!list ? `<p class="entitlement-empty" role="status">${escapeHTML(entitlementEmptyMessage(view))}</p>`
-      : scrollable ? `<div class="subscription-contents-viewport"><div class="subscription-contents-rows" role="region" aria-label="${t("Entitlement list")}" tabindex="0">${list}</div></div>` : list}
+      : scrollable ? `<div class="subscription-contents-rows" role="region" aria-label="${t("Entitlement list")}" tabindex="0">${list}</div>` : list}
   </section>`;
 }
 function entitlementValue(value) {
@@ -3029,11 +2990,11 @@ function prototypeView() {
     },
   };
 }
-function publicOnboardingPanel({ screen, view = state, token = false, preview = false, subscription = false, current = step(), label }) {
+function publicOnboardingPanel({ screen, view = state, token = false, preview = false, current = step(), label }) {
   const body = token
     ? `<div class="panel-body token-receipt-body">${screen}</div>`
     : `<div class="panel-body">${receipt(!preview && ENTRY_ERROR ? { ...view, context: null } : view)}<div class="work-area">${screen}</div></div>`;
-  return `<div class="onboarding-layout">${hero()}<section class="onboarding-panel three-step-panel${preview ? ' prototype-preview-panel' : ''}${view.awsDirectFlow || token ? '' : ' email-panel'}${subscription ? ' subscription-stage' : ''}" aria-label="${label}">${preview ? '' : brandNotice()}${progress(current)}${body}</section></div>`;
+  return `<div class="onboarding-layout">${hero()}<section class="onboarding-panel three-step-panel${preview ? ' prototype-preview-panel' : ''}${view.awsDirectFlow || token ? '' : ' email-panel'}" aria-label="${label}">${preview ? '' : brandNotice()}${progress(current)}${body}</section></div>`;
 }
 function renderPrototype() {
   const view = prototypeView();
@@ -3041,7 +3002,7 @@ function renderPrototype() {
   const screen = token ? tokenReceiptScreen({ context: null }, '', '/', true)
     : emailFulfillment({ view, stage: prototypePage, preview: true });
   $('#app').innerHTML = publicOnboardingPanel({
-    screen, view, token, preview: true, subscription: prototypePage === 'subscription',
+    screen, view, token, preview: true,
     current: prototypePages.indexOf(prototypePage),
     label: t("Subscription onboarding"),
   });
@@ -3066,13 +3027,13 @@ function render() {
   }
   if (state.awsDirectFlow) {
     $('#app').innerHTML = publicOnboardingPanel({
-      screen: awsDirectScreen(), subscription: !ENTRY_ERROR && state.context?.verification?.resolved === true, label: t("AWS subscription onboarding"),
+      screen: awsDirectScreen(), label: t("AWS subscription onboarding"),
     });
     return;
   }
   if (state.poc) {
     $('#app').innerHTML = publicOnboardingPanel({
-      screen: subscriptionStatus(), subscription: !ENTRY_ERROR && state.context?.verification?.resolved === true && publicStage === 'subscription', label: t("AWS subscription onboarding"),
+      screen: subscriptionStatus(), label: t("AWS subscription onboarding"),
     });
     return;
   }
@@ -3239,10 +3200,16 @@ async function redirectToProductSignIn(button, endpoint, data) {
     throw error;
   }
 }
+function focusStageHeading(selector) {
+  const heading = $(selector);
+  if (!heading) return;
+  heading.focus({ preventScroll: true });
+  heading.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+}
 function movePreview(page, focusSelector) {
   prototypePage = page;
   render();
-  if (focusSelector) $(focusSelector)?.focus();
+  if (focusSelector) focusStageHeading(focusSelector);
 }
 function startPreview(page) {
   previewProductId = brand.id || globalThis.ProductCatalog.defaultProduct;
@@ -3320,7 +3287,7 @@ async function action(name, button) {
       || publicStage !== 'subscription') return;
     publicStage = 'confirm';
     render();
-    $('#issuance-title')?.focus();
+    focusStageHeading('#issuance-title');
     return;
   }
   if (name === 'recipient-back') {
@@ -3329,7 +3296,7 @@ async function action(name, button) {
       || ['purchase_already_fulfilled', 'purchase_expired', 'invalid_purchase'].includes(delivery?.error)) return;
     publicStage = 'subscription';
     render();
-    $('#product-account-title')?.focus();
+    focusStageHeading('#product-account-title');
     return;
   }
   if (name === 'refresh-fulfillment') {
@@ -3532,7 +3499,7 @@ function refreshLanguage() {
     form: box.closest?.('form')?.id, text: box.textContent, hidden: box.hidden
   }));
   const disclosures = [...document.querySelectorAll('#app details')].map(node => node.open);
-  const scrollSelector = '#app :is(.panel-body, .subscription-contents-rows, .issuance-review-content), #overlay .modal-body';
+  const scrollSelector = '#app :is(.panel-body, .subscription-contents-rows), #overlay .modal-body';
   const contentScroll = [...document.querySelectorAll(scrollSelector)]
     .map(node => ({ top: node.scrollTop, left: node.scrollLeft }));
   const dialogAction = $('.modal')?.open ? activeDialogAction : null;

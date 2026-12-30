@@ -60,7 +60,7 @@
     <text x="542" y="383" fill="#1b2941" font-size="14" font-weight="700">Product account verified</text>
     <text x="542" y="405" fill="#435b76" font-size="10">demo-user@example.com</text>
     <rect x="710" y="408" width="176" height="28" rx="6" fill="#457ab0"/>
-    <text x="798" y="426" text-anchor="middle" fill="#fff" font-size="10" font-weight="650">Confirm entitlement delivery →</text>
+    <text x="798" y="426" text-anchor="middle" fill="#fff" font-size="10" font-weight="650">Issue entitlements →</text>
     <rect x="692" y="484" width="234" height="35" rx="9" fill="#fff"/>
     <text x="706" y="506" fill="#2f598a" font-size="10" font-weight="650">Prototype preview · Step 2 of 3</text>
     <text x="911" y="506" text-anchor="end" fill="#566b83" font-size="10">Exit preview</text>
