@@ -45,7 +45,7 @@ globalThis.I18n = (() => {
     "Continue to {product} to sign in. Your verified account email will be filled in automatically.": "前往 {product} 登录，系统会自动读取已验证的账号邮箱，无需手动填写。",
     "Go to {product}": "前往 {product}",
     "Open the official {product} homepage in a new tab. Visiting the site does not verify an account here.": "在新标签页打开 {product} 官网。访问官网不会验证此处的账号。",
-    "This Demo shows the OAuth authorization flow. For production integration, sign in and authorize on the product website, then return here.": "本 Demo 仅用于展示 OAuth 授权流程。正式接入时，请前往产品官网完成登录与授权，再返回此页面。",
+    "Try the OAuth sign-in flow. This tab will return here after authorization.": "体验 OAuth 登录流程。授权后，此标签页将返回当前订阅页面。",
     "Authorize product account": "授权产品账号",
     "Go to {product} and follow the instructions to verify your account. When you return, this page will show the verified account email automatically. No manual entry is required.": "前往 {product}，按页面提示完成账号验证。返回后，本页会自动显示已验证的账号邮箱，无需手动填写。",
     "Entitlements go to the confirmed product account": "权益将发放至您确认的产品账号",
@@ -1993,6 +1993,10 @@ html[data-prototype-navigation="true"] .toast { bottom: calc(var(--prototype-doc
   .oauth-provider-promo { display: none; }
 }
 </style>
+  <style>
+    body:has(> #static-provider) { block-size: auto; }
+    body:has(> #static-provider) > :not(#static-provider) { display: none; }
+  </style>
 </head>
 <body>
   <div class="page-grain" aria-hidden="true"></div>
@@ -2085,7 +2089,7 @@ async function staticRequest(route, data) {
   const ok = value => ({ ok: true, json: async () => structuredClone(value) });
   if (route === '/api/state' && data === undefined) return ok(staticFixture());
   if (route === previewOAuthStart && prototypePage === 'subscription' &&
-      data?.demo === true && data.popup === true && data.productId === previewProductId) {
+      data?.demo === true && data.popup !== true && data.productId === previewProductId) {
     return ok({ mockProvider: true });
   }
   if (route === '/api/fulfillment/refresh' && prototypePage === null &&
@@ -2093,28 +2097,45 @@ async function staticRequest(route, data) {
   return { ok: false, json: async () => ({ error: 'license_server_required' }) };
 }
 
-function renderStaticProvider(popup, productId) {
-  // Use the already-open blank tab and inline assets. No OAuth endpoint needed,
-  // and the fake provider never asks reviewers to type or submit credentials.
-  const doc = popup.document;
-  doc.open();
-  doc.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body class="oauth-provider"></body></html>');
-  doc.close();
-  doc.documentElement.lang = I18n.locale;
-  doc.documentElement.style.cssText = document.documentElement.style.cssText;
-  doc.head.append(doc.importNode(document.querySelector('style'), true));
-  const lang = (en, zh) => doc.documentElement.lang === 'zh-CN' ? zh : en;
+function openStaticProvider(productId) {
+  const url = new URL(location.href);
+  url.searchParams.set('offline-demo', 'account');
+  history.pushState({ ...history.state, staticDemoProduct: productId }, '', url.href);
+  renderStaticProvider(productId);
+}
+function handleStaticProviderHistory() {
+  const productId = history.state?.staticDemoProduct;
+  if (productId && productId === brand.id && new URLSearchParams(location.search).get('offline-demo') === 'account') {
+    renderStaticProvider(productId);
+    return true;
+  }
+  const provider = document.querySelector('#static-provider');
+  if (!provider) return false;
+  provider.remove();
+  startPreview('subscription');
+  focusStageHeading('#product-account-title');
+  return true;
+}
+function renderStaticProvider(productId) {
+  // Render a separate screen in the current document so it also works at file://.
+  // Use only sample profiles; never request credentials or contact an OAuth endpoint.
+  if (document.querySelector('#static-provider')) return;
+  const lang = (en, zh) => I18n.language === 'zh' ? zh : en;
   const name = escapeHTML(ProductCatalog.products[productId].displayName);
   const title = lang('Offline account demo', '离线账号演示');
-  doc.title = `${title} · ${ProductCatalog.products[productId].displayName}`;
-  doc.body.innerHTML = `<header class="oauth-provider-brand"><img src="${document.querySelector('.company-logo').src}" alt="OneProCloud"></header>
+  document.title = `${title} · ${ProductCatalog.products[productId].displayName}`;
+  const provider = document.createElement('div');
+  provider.id = 'static-provider';
+  provider.className = 'oauth-provider';
+  provider.innerHTML = `<header class="oauth-provider-brand"><img src="${document.querySelector('.company-logo').src}" alt="OneProCloud"></header>
     <main class="oauth-provider-layout">
       <aside class="oauth-provider-promo" aria-label="${name}">
         <div class="oauth-provider-mark">${productMark()}</div><strong>${name}</strong>
       </aside>
       <section class="oauth-provider-panel" aria-labelledby="demo-title"></section>
     </main>`;
-  const panel = doc.querySelector('.oauth-provider-panel');
+  document.body.append(provider);
+  const panel = provider.querySelector('.oauth-provider-panel');
   const actionButton = (action, label, cls = 'primary full') => `<button type="button" class="${cls}" data-demo="${action}">${label}</button>`;
   const note = `<p class="oauth-provider-note">${lang(
     'This demo uses sample accounts only. No email is sent and no account or license is created.',
@@ -2135,14 +2156,18 @@ function renderStaticProvider(popup, productId) {
     panel.querySelector('h1').focus();
   }
   async function finish(cancelled) {
-    stopProductOAuthPopupWatch();
-    productOAuthPopup = null;
-    popup.close();
-    if (prototypePage !== 'subscription' || previewProductId !== productId) return;
     const selected = cancelled ? (history.state?.previewOAuthProduct === productId ? history.state.staticPreview?.profile : null) : profile;
-    history.replaceState({ ...history.state, previewOAuthProduct: productId,
-      staticPreview: { productId, profile: selected, cancelled } }, '');
+    const returnURL = new URL(location.href);
+    returnURL.searchParams.delete('offline-demo');
+    returnURL.searchParams.set('preview', 'account');
+    const entry = { ...history.state, previewOAuthProduct: productId, staticPreview: { productId, profile: selected, cancelled } };
+    delete entry.staticDemoProduct;
+    history.replaceState(entry, '', returnURL.href);
+    provider.remove();
+    previewProductId = productId;
+    prototypePage = 'subscription';
     await refreshAfterProductOAuth({ productId, status: cancelled ? 'error' : 'success', error: cancelled ? 'oauth_cancelled' : null });
+    focusStageHeading('#product-account-title');
   }
   panel.addEventListener('submit', event => event.preventDefault());
   panel.addEventListener('click', event => {
@@ -2452,7 +2477,7 @@ function productAccountCard(view, { preview = false, failure = '' } = {}) {
     ? `<a class="primary product-home-link" href="${escapeHTML(homepage)}" target="_blank" rel="noopener noreferrer">${escapeHTML(t("Go to {product}", { product }))} ${icon('arrow')}</a>`
     : '';
   const signInButton = demoAvailable
-    ? `<button type="button" class="secondary product-demo-button" data-action="preview-demo" title="${escapeHTML(t("This Demo shows the OAuth authorization flow. For production integration, sign in and authorize on the product website, then return here."))}">${account ? signInContent : 'Demo'}</button>`
+    ? `<button type="button" class="secondary product-demo-button" data-action="preview-demo" title="${escapeHTML(t("Try the OAuth sign-in flow. This tab will return here after authorization."))}">${account ? signInContent : 'Demo'}</button>`
     : !homepage || oauthAvailable
       ? `<button type="button" class="${account || homepage ? 'secondary' : 'primary'}" data-action="product-sign-in" ${oauthAvailable ? '' : 'disabled'}>${signInContent}</button>`
       : '';
@@ -3161,23 +3186,21 @@ async function handleProductOAuthMessage(event) {
   }
 }
 async function redirectToProductSignIn(button, endpoint, data) {
-  if (productOAuthPopup && !productOAuthPopup.closed) {
+  // The local Demo leaves and returns in this tab; other sign-ins keep their separate window.
+  const usePopup = !data.demo;
+  if (usePopup && productOAuthPopup && !productOAuthPopup.closed) {
     productOAuthPopup.focus();
     return;
   }
   button.disabled = true;
-  // Use a regular browser tab for the optional preview OAuth flow.
-  const popup = openProductOAuthPopup(endpoint === previewOAuthStart);
-  const popupMode = Boolean(popup);
+  const popup = usePopup ? openProductOAuthPopup(endpoint === previewOAuthStart) : null;
   try {
-    if (!popup && (data.demo || typeof window.open === 'function')) {
+    if (usePopup && !popup && typeof window.open === 'function') {
       throw Object.assign(new Error(errors.oauth_popup_blocked), { code: 'oauth_popup_blocked' });
     }
-    const result = await api(endpoint, popupMode ? { ...data, popup: true } : data);
+    const result = await api(endpoint, popup ? { ...data, popup: true } : data);
     if (endpoint === previewOAuthStart && data.demo && result.mockProvider) {
-      productOAuthPopup = popup;
-      renderStaticProvider(popup, data.productId);
-      watchProductOAuthPopup();
+      openStaticProvider(data.productId);
       return;
     }
     const target = new URL(result.authorizationUrl);
@@ -3185,7 +3208,7 @@ async function redirectToProductSignIn(button, endpoint, data) {
       && target.protocol === 'http:' && target.hostname === '127.0.0.1'
       && target.origin === state.previewLocalOAuthOrigin && target.pathname === '/oauth/authorize';
     if ((!local && (data.demo || target.protocol !== 'https:')) || target.username || target.password) throw new Error(errors.oauth_failed);
-    if (popupMode) {
+    if (popup) {
       productOAuthPopup = popup;
       popup.location.href = target.href;
       watchProductOAuthPopup();
@@ -3475,6 +3498,7 @@ window.addEventListener('message', event => {
   handleProductOAuthMessage(event).catch(error => toast(error.message));
 });
 window.addEventListener('popstate', () => {
+  if (handleStaticProviderHistory()) return;
   closeDialog();
   syncBrand();
   authMode = appPath() === '/register' ? 'register' : 'login';
@@ -3564,7 +3588,7 @@ async function boot() {
     updateState(next);
     verifyStep = Boolean(state.registration);
     render();
-    if (state.awsDirectFlow) await resolvePurchase().catch(error => toast(error.message));
+    if (!handleStaticProviderHistory() && state.awsDirectFlow) await resolvePurchase().catch(error => toast(error.message));
   } catch (error) {
     bootErrorMessage = error.message;
     renderBootError(bootErrorMessage);
