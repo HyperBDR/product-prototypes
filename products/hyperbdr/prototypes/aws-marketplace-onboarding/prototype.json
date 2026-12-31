@@ -1,7 +1,7 @@
 {
   "id": "aws-marketplace-onboarding",
   "name": "AWS Marketplace SaaS 订阅开通",
-  "description": "独立的中英文交互原型，演示 HyperBDR 公开 SaaS 合同的模拟购买和协议回填，以及三个产品的账号验证、发放确认和权益交付结果。不会发起真实购买或发放授权。",
+  "description": "独立的中英文交互原型，演示 HyperBDR 与 HyperMotion 公开 SaaS 合同的模拟购买和协议回填，以及三个产品的账号验证、发放确认和权益交付结果。不会发起真实购买或发放授权。",
   "status": "review",
   "tags": [
     "aws-marketplace",
